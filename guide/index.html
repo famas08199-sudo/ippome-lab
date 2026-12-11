@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二歩目ガイド</title>
+<meta name="description" content="二歩目ガイドは、一歩目を踏み出したあと、慣れるところまでを段階ごとに案内するページです。ゲーミングPC、臓器提供の意思表示、運動習慣、お金の基礎、防災の備え、家計簿、海外旅行の7つのテーマがあり、それぞれ4つの段階のチェックリストを一つずつ進められます。進み具合はその人のブラウザに残り、駅を進むような道のりの図で今どこにいるかがわかります。入門ガイド、続けるための手順、チェックリスト。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<style>
+/* VOICE everyday, calm and encouraging: a guide walking beside you after the first step
+   IDEA a train route map: each stage is a station, each task a stop you check off
+   PICTURE the route itself, large: stations on a line that fills in as you go
+   COLOUR white ground, ink black, emerald #00a86b for done (sibling of 一歩目ラボ), coral #ff5a36 for "now"; night #0b1210
+   TYPE Schibsted Grotesk for numbers, Zen Kaku Gothic New for Japanese
+   LAYOUT theme tabs, header with progress + route; then one band per station; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#0f1412,#e9f3ee);--mut:light-dark(#56615c,#9bb0a6);--line:light-dark(#dde4e0,#1f332a);--soft:light-dark(#f2f7f4,#111d18);--em:light-dark(#00a86b,#2fd193);--now:light-dark(#ff5a36,#ff7d5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Schibsted Grotesk","Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tabsband{background:var(--soft);border-bottom:1px solid var(--line);padding-block:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{flex:none;align-self:center;font-size:13px;font-weight:700;color:var(--mut);padding:0 2px 0 4px;white-space:nowrap}
+.tg2{margin-left:12px;padding-left:14px;border-left:2px solid var(--line)}
+header{padding-block:28px 28px;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.kicker{font-size:14px;color:var(--mut);margin:0 0 4px}
+h1{font:900 clamp(30px,4.6vw,46px)/1.1 "Zen Kaku Gothic New",sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:34em}
+.prog{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}
+.prog b{font-size:clamp(40px,6vw,56px);line-height:1}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--em);transition:width .3s}
+.nextbtn{margin-top:14px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--now);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-align:left}
+.nextbtn:disabled{background:var(--em);cursor:default}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:6px}
+.route::before{content:"";position:absolute;left:12.5%;right:12.5%;top:34px;height:8px;border-radius:4px;background:var(--line)}
+.route .fill{position:absolute;left:12.5%;top:34px;height:8px;border-radius:4px;background:var(--em);transition:width .4s}
+.st{position:relative;text-align:center;text-decoration:none;color:inherit;padding:0 4px 8px;border-radius:12px}
+.st .dot{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:6px solid var(--line);font-weight:800;font-size:20px;position:relative}
+.st.done .dot{background:var(--em);border-color:var(--em);color:#fff}
+.st.now .dot{border-color:var(--now);color:var(--now);box-shadow:0 0 0 6px color-mix(in srgb,var(--now) 18%,transparent)}
+.st b{display:block;font-size:15px;line-height:1.35}
+.st small{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.st .dot{width:52px;height:52px;font-size:17px;border-width:5px}.route::before,.route .fill{top:28px}.st b{font-size:13px}}
+</style>
+<div class="tabsband band"><div class="wrap"><div class="tabs" role="tablist" id="tabs" aria-label="テーマ"></div></div></div>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <p class="kicker">二歩目ガイド</p>
+      <h1 id="title">ゲーミングPCが届いてから、快適に遊べるまで</h1>
+      <p class="lead" id="lead"></p>
+      <div class="prog"><b class="num" id="pct">0%</b><span id="cnt"></span></div>
+      <div class="bar"><i id="barFill" style="width:0"></i></div>
+      <button class="nextbtn" id="goNext" type="button">次にやることへ</button>
+    </div>
+    <nav class="route" id="route" aria-label="道のり"></nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:12px 40px}
+.stage{padding-block:28px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}
+.sh h2{font:900 clamp(22px,3vw,28px)/1.25 "Zen Kaku Gothic New",sans-serif;margin:0}
+.sh .tag{font-size:14px;color:var(--mut)}
+.sh .tag b{color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:start;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);scroll-margin-top:16px}
+.step.now{border-color:var(--now);box-shadow:0 0 0 2px var(--now)}
+.step.done{background:var(--soft)}
+.step.done h3{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.step h3{font-size:17px;margin:0 0 4px;line-height:1.45}
+.step .opt{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px;vertical-align:2px;color:var(--mut)}
+.step .nowtag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--now);color:#fff;margin-right:6px;vertical-align:2px}
+.step p{margin:0}
+.step .why{color:var(--mut);font-size:15px;margin-top:4px}
+.step .tip{margin-top:8px;font-size:15px;padding:8px 12px;border-left:4px solid var(--now);background:var(--soft);border-radius:0 8px 8px 0}
+.step.done .tip{display:none}
+.step .how{margin-top:6px;font-size:15px}
+.chk{min-height:44px;min-width:7.5em;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.chk[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.note{margin:20px 0 0;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.chk{width:100%}}
+</style>
+<main class="band"><div class="wrap"><p class="note" id="themeNote" hidden></p><div id="stages"></div></div></main>
+
+<style>
+.goal{margin-top:28px;padding:22px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.goal h2{font:900 clamp(22px,3vw,28px)/1.25 "Zen Kaku Gothic New",sans-serif;margin:0 0 8px}
+.goal p{margin:0}
+.goal.clear{background:color-mix(in srgb,var(--em) 14%,var(--bg));border-color:var(--em)}
+.goal ul{margin:8px 0 0;padding-left:1.2em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+footer{font-size:13px;color:var(--mut);margin-top:28px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+footer p{margin:0}
+</style>
+<div class="band"><div class="wrap">
+  <section class="goal" id="goal">
+    <h2>ここまで来たら大丈夫</h2>
+    <p id="goalTxt"></p>
+    <ul id="goalNext"></ul>
+  </section>
+  <div class="tools">
+    <button type="button" id="reset">このテーマのチェックを全部外す</button>
+  </div>
+  <footer>
+    <p id="srcs"></p>
+    <p>チェックした内容は、このブラウザの中だけに残ります。どこにも送られません。別の端末やブラウザでは引き継がれません。</p>
+    <p>ここに書いた手順や目安は、2026年12月時点の一般的な内容です。画面の名前や制度は変わることがあります。医療・お金・防災・旅行について実際に決めるときは、それぞれの公式の情報で確かめてください。</p>
+    <p id="labLink"></p>
+    <p>更新日：2026年12月11日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+  </footer>
+</div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LAB = "../";
+
+const THEMES = [
+{
+  id:"pc", name:"ゲーミングPC", lab:"pc",
+  title:"ゲーミングPCが届いてから、快適に遊べるまで",
+  lead:"届いた日の設置から、最初の1週間の確認まで。上から順に進めて、終わったら「できた」を押してください。",
+  stages:[
+    {id:"day", t:"届いた日", sub:"設置して電源を入れる", time:"約30分", steps:[
+      {id:"box", t:"箱と中身を確かめる", why:"電源ケーブル、説明書、保証書がそろっているか、本体にへこみや傷がないかを見ます。", tip:"箱はしばらく捨てないでください。初期不良で送り返すときに使います。"},
+      {id:"foam", t:"ケースの中の緩衝材を取り出す", why:"運ぶときにグラボなどを守るため、ケースの中にスポンジや袋状の緩衝材が入っていることがあります。", how:"ケースの横のガラスやパネルを外して中を見ます。付属の説明書に取り出し方が書いてあれば、それにしたがいます。", tip:"入れたまま電源を入れると、熱がこもったりファンに当たったりします。必ず電源を入れる前に確かめましょう。"},
+      {id:"place", t:"置き場所を決める", why:"PCは前や横から空気を吸って、後ろや上から熱を出します。", tip:"壁にぴったりつけたり、吸気口をふさいだりしないこと。床に直接置くと、ほこりを吸いやすくなります。"},
+      {id:"cable", t:"モニターのケーブルを、グラボ側に挿す", why:"グラボの端子は、背面の下のほうに横向きに並んでいます。", tip:"上のほうにあるマザーボードの端子に挿すと、映らないか、映ってもグラボが使われません。", link:{href:LAB + "#pc", t:"一歩目ラボで挿す場所を試す"}},
+      {id:"power", t:"電源を入れる", why:"電源ケーブルを挿して、本体の電源ボタンを押します。", tip:"何も起きないときは、本体の背面にある電源ユニットのスイッチがオフになっていないか見てください。"}
+    ]},
+    {id:"boot", t:"はじめての起動", sub:"Windowsとドライバーを整える", time:"約1時間", steps:[
+      {id:"setup", t:"Windowsの初期設定をする", why:"画面の案内にそって、言語、ネットの接続、アカウントを設定します。Microsoftアカウントを求められるので、メールアドレスを用意しておくとスムーズです。", tip:"広告やおすすめの設定は、あとからでも変えられます。迷ったら「後で」を選んで先に進んでかまいません。"},
+      {id:"update", t:"Windows Updateをする", why:"届いたPCは、更新が少したまっていることが多いです。", how:"設定 →「Windows Update」→「更新プログラムのチェック」", tip:"再起動を何回か求められます。時間に余裕があるときにやりましょう。"},
+      {id:"driver", t:"グラボのドライバーを新しくする", why:"ドライバーは、グラボを動かすためのソフトです。新しいほど、ゲームが安定しやすくなります。", how:"AMDのグラボなら「AMD Software: Adrenalin Edition」、NVIDIAなら「NVIDIA App」を、それぞれの公式サイトから入れます。", tip:"検索して出てくる非公式のサイトからは入れないでください。"},
+      {id:"spec", t:"注文どおりの中身か確かめる", why:"CPU、メモリ、グラボが、注文したものと同じかを見ます。", how:"設定 →「システム」→「バージョン情報」でCPUとメモリ。タスクマネージャーの「パフォーマンス」でグラボ。", tip:"違っていたら、すぐにお店に連絡しましょう。"}
+    ]},
+    {id:"play", t:"快適に遊ぶ設定", sub:"買った性能をきちんと出す", time:"約30分", steps:[
+      {id:"hz", t:"リフレッシュレートを、モニターが出せる一番高い値にする", opt:"60Hzより高いモニターの人", why:"144Hzや165Hz、240Hzなどのモニターでも、つないだだけでは60Hzのままになっていることがあります。", how:"設定 →「システム」→「ディスプレイ」→「ディスプレイの詳細設定」→「リフレッシュレートの選択」で、一番大きい数字を選びます。", tip:"モニターが60Hzまでなら、この手順はいりません。高い数字が出てこないときは、ケーブルがグラボ側に挿さっているか見てください。モニターによってはHDMIだと高い数字が選べないことがあるので、そのときはDisplayPortのケーブルでつなぎます。"},
+      {id:"games", t:"遊びたいゲームを入れる", why:"ゲームごとに、入れるためのアプリが違います。", how:"VALORANTはRiot Client、オーバーウォッチはBattle.netかSteam、ApexはSteamかEA app。", tip:"ゲームは公式サイトか、公式のアプリから入れましょう。"},
+      {id:"ingame", t:"ゲームの中の設定を見直す", why:"画面の表示は「フルスクリーン」にして、画質は低〜中から始めると、動きが安定しやすいです。", tip:"画質を上げるのは、なめらかに動くのを確かめてからで大丈夫です。"},
+      {id:"vrr", t:"モニターのなめらか機能をオンにする", opt:"余裕があれば", why:"FreeSyncやG-SYNCに対応したモニターなら、画面のちらつきやずれが減ります。", how:"モニターのメニューと、ドライバーのソフトの両方でオンにします。", tip:"モニターが対応していなければ、飛ばしてかまいません。"}
+    ]},
+    {id:"week", t:"最初の1週間", sub:"遊びながら確かめる", time:"遊びながら", steps:[
+      {id:"test", t:"たくさん遊んで、おかしなところがないか見る", why:"ゲーム中に落ちる、画面が消える、変な音がする、といったことがないかを見ます。", tip:"おかしいと思ったら、早めにお店に連絡してください。初期不良として対応してもらえる期間は、お店ごとに決まっています。"},
+      {id:"temp", t:"温度を一度見ておく", why:"熱がこもると、動きが重くなったり、急に落ちたりします。", how:"タスクマネージャーの「パフォーマンス」→ GPU で、グラボの温度が見られます。", tip:"ファンがずっと全開で回る、いつもより極端に熱い、と感じたら、置き場所を見直すか、お店に相談しましょう。"},
+      {id:"paper", t:"保証書と注文番号をまとめておく", why:"困ったときに、すぐ問い合わせできるようにします。", tip:"注文確認のメールは消さずに残しておきましょう。お店の保証ページで、保証の期間も確かめておくと安心です。"},
+      {id:"dust", t:"ほこり掃除の日を決める", opt:"余裕があれば", why:"吸気口のフィルターにほこりがたまると、冷えにくくなります。", tip:"月に1回くらい、電源を切ってからフィルターのほこりを取るのがおすすめです。"}
+    ]}
+  ],
+  goal:"設定を自分で変えられて、困ったときに何を見ればいいかわかる。ここまで来れば、もう一人で大丈夫です。",
+  next:["マウスやヘッドセットなど、周辺機器を見直す","遊んでいるところを録画・配信してみる","ゲームごとの細かい設定を、調べながら詰めていく"],
+  src:[]
+},
+{
+  id:"organ", name:"臓器提供の意思表示", lab:"organ",
+  title:"意思を決めてから、家族に伝わるまで",
+  lead:"知る、決めて書く、家族に伝える、持ち歩く。「提供する」も「提供しない」も、どちらも大切な意思です。どちらを選んでも、このとおりに進められます。",
+  note:"このページは、どちらかの意思をすすめるものではありません。迷っているあいだは、決めないままでもかまいません。",
+  stages:[
+    {id:"know", t:"知る", sub:"選べることを確かめる", time:"約15分", steps:[
+      {id:"three", t:"選べるのは3つだと知る", why:"「脳死後と心臓が止まった死後のどちらでも提供する」「心臓が止まった死後に限り提供する」「提供しない」の3つから選びます。", tip:"「提供しない」と書いておくと、家族が希望しても提供されることはありません。"},
+      {id:"diff", t:"脳死と、心臓が止まった死の違いを知る", why:"脳死は、脳のすべての働きが止まり、どんな治療をしても回復しない状態です。回復することがある植物状態とは違います。", how:"心臓が止まった死後に提供できるのは腎臓・膵臓・眼球。脳死後は、心臓・肺・肝臓・腎臓・膵臓・小腸・眼球です。", tip:"提供したくない臓器だけ×をつける、という選び方もできます。"},
+      {id:"age", t:"年齢の決まりを知る", why:"「提供する」意思表示は15歳以上で有効です。「提供しない」意思表示は、年齢に関係なく有効です。", tip:"意思表示をすることに、年齢の上限はありません。"}
+    ]},
+    {id:"write", t:"決めて書く", sub:"方法を1つ選んで書く", time:"約5分", steps:[
+      {id:"way", t:"書く方法を1つ選ぶ", why:"マイナンバーカード（表の右下）、運転免許証（裏）、資格確認書（裏）、意思表示カード、インターネット登録のどれでもかまいません。", link:{href:LAB + "#organ", t:"一歩目ラボで手順を体験する"}, tip:"いくつかの方法で書いて内容がちがうときは、日付がいちばん新しいものが使われます。"},
+      {id:"circle", t:"番号に○をつける", why:"1〜3から、自分の意思に合う番号にひとつだけ○をつけます。1か2を選んで、提供したくない臓器があれば×をつけます。", tip:"迷ったまま無理に書く必要はありません。決まってから書けば大丈夫です。"},
+      {id:"sign", t:"署名と日付を書く", why:"本人の自筆の署名と、書いた日付を書きます。", tip:"意思表示カードには家族の署名欄もあります。書くのは家族と話してからで大丈夫です。"},
+      {id:"seal", t:"見られたくなければ保護シールを貼る", opt:"必要な人だけ", why:"マイナンバーカードや資格確認書は、上から保護シールを貼って記入した内容を隠せます。", tip:"シールは役所の窓口などでもらえます。"}
+    ]},
+    {id:"tell", t:"家族に伝える", sub:"いちばん大事なところ", time:"数日以内に", steps:[
+      {id:"talk", t:"家族に、どれを選んだか話す", why:"本人の意思がわからないときは、家族が決めることになります。家族が知っていれば、急に重い決断を迫られずにすみます。", tip:"「〇〇に書いたよ」と場所を伝えるだけでも十分です。長い話にしなくてかまいません。"},
+      {id:"hear", t:"家族の考えも聞いてみる", opt:"余裕があれば", why:"家族それぞれの意思を知っておくと、おたがいに後悔しにくくなります。", tip:"答えを急がせないこと。考えるきっかけになれば十分です。"}
+    ]},
+    {id:"keep", t:"持ち歩く・見直す", sub:"意思を生かすために", time:"ふだんから", steps:[
+      {id:"carry", t:"いつも持ち歩く", why:"書いたカードや免許証は、財布など、ふだん持ち歩くものに入れておきます。", tip:"インターネット登録をした人は、届いた登録カードに署名して持ち歩きましょう。"},
+      {id:"change", t:"気持ちが変わったら書き直せると知る", why:"書いたあとに意思が変わったら、取消線で消して新しい意思を書き直せます。インターネット登録は、あとから変更や削除ができます。", tip:"書き直したら、家族にもう一度伝えましょう。"}
+    ]}
+  ],
+  goal:"自分の意思が形になっていて、家族もそれを知っている。ここまで来れば、意思はきちんと生かされます。",
+  next:["インターネットでも登録しておく（特に「提供しない」意思の人や、親族への優先提供を希望する人）","友だちと話すきっかけに、この体験をシェアする"],
+  src:[{t:"厚生労働省：臓器提供の意思表示について", href:"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/zouki_ishoku/intention.html"},{t:"日本臓器移植ネットワーク", href:"https://www.jotnw.or.jp/"}]
+},
+{
+  id:"exercise", name:"運動習慣", lab:"exercise",
+  title:"運動を始めてから、週2回・30分に届くまで",
+  lead:"1回10分から始めて、4週間かけて「週2回、1回30分」に近づけます。これを1年続けると、国の調査でいう「運動習慣がある人」です。",
+  note:"持病がある人や、体に痛みがある人は、始める前に医師に相談してください。運動中に痛みや気分の悪さを感じたら、すぐにやめましょう。",
+  stages:[
+    {id:"w1", t:"1週目", sub:"始める", time:"1回10分", steps:[
+      {id:"pick", t:"やる運動を1つだけ決める", why:"散歩、自転車、軽い筋トレ、ストレッチなど、道具がいらず、すぐできるものがおすすめです。", tip:"最初から何種類もやろうとしないこと。1つに決めたほうが続きます。"},
+      {id:"when", t:"曜日と時間を2つ決める", why:"「火曜と土曜の夜9時」のように、具体的に決めておきます。", tip:"「時間があるときに」だと、ほとんどの場合やらなくなります。"},
+      {id:"ten", t:"1回10分やってみる", why:"最初は物足りないくらいでちょうどいいです。", tip:"ここで頑張りすぎると、筋肉痛で次が続かなくなります。"},
+      {id:"log", t:"記録する場所を決める", why:"カレンダーに○をつける、スマホのメモに書く、など簡単な方法で十分です。", tip:"○が並ぶのを見るだけで、続ける力になります。"}
+    ]},
+    {id:"w2", t:"2週目", sub:"続ける形をつくる", time:"1回15分", steps:[
+      {id:"plus5", t:"1回の時間を5分のばす", why:"体が慣れてきたら、少しずつのばします。", tip:"きつければ10分のままでかまいません。続けることのほうが大切です。"},
+      {id:"rain", t:"雨の日の代わりを決めておく", why:"外でやる運動なら、家の中でできるもの（ストレッチやその場足踏みなど）を決めておきます。", tip:"「雨だから休み」が2回続くと、そのままやめてしまいがちです。"}
+    ]},
+    {id:"w3", t:"3週目", sub:"週2回をそろえる", time:"1回20分", steps:[
+      {id:"twice", t:"週2回、決めた日にやる", why:"時間より、決めた日にやることを優先します。", tip:"できなかった日は、次の日にずらせばOKです。週の合計で考えましょう。"},
+      {id:"twenty", t:"1回20分までのばす", why:"20分続けられれば、30分まであと少しです。", tip:"話しながらできるくらいの強さが目安です。"}
+    ]},
+    {id:"w4", t:"4週目", sub:"基準に届く", time:"1回30分", steps:[
+      {id:"thirty", t:"1回30分を、週2回やる", why:"「週2回以上、1回30分以上」が、国の調査で運動習慣を数えるときの基準です。", link:{href:LAB + "#exercise", t:"一歩目ラボで自分の1週間を確かめる"}, tip:"届かなくても、4週間続けたこと自体が大きな前進です。"},
+      {id:"look", t:"4週間の記録を見返す", why:"何回できたか、どの曜日が続けやすかったかを見ます。", tip:"続かなかった曜日は、次の月から別の曜日に変えましょう。"}
+    ]}
+  ],
+  goal:"決めた曜日に、30分の運動を週2回できている。あとはこれを続けていけば、1年後には運動習慣がある人です。",
+  next:["もう1種類、別の運動を足してみる","友だちや家族を誘って、一緒にやる日をつくる"],
+  src:[{t:"厚生労働省：国民健康・栄養調査（運動習慣の定義）", href:"https://www.mhlw.go.jp/content/10900000/001338334.pdf"}]
+},
+{
+  id:"money", name:"お金の基礎", lab:"money",
+  title:"お金の勉強を始めてから、自分の仕組みができるまで",
+  lead:"今のお金の流れを知って、守りのお金をつくり、学び方と増やす仕組みを知るところまで。1〜2か月で進めるのが目安です。",
+  note:"このページは、特定の商品や投資をすすめるものではありません。投資は元本を下回ることがあります。実際に始めるときは、公式の情報を読んで、自分で判断してください。",
+  stages:[
+    {id:"now", t:"今を知る", sub:"お金の流れをつかむ", time:"約1か月", steps:[
+      {id:"inout", t:"1か月の収入と支出を、ざっくり出す", why:"細かくなくて大丈夫です。入ってくるお金と、出ていくお金の大まかな額をつかみます。", link:{href:"#kakeibo", t:"家計簿のテーマで、記録のしかたを見る"}, tip:"1円単位で合わせようとすると続きません。だいたいで十分です。"},
+      {id:"fixed", t:"毎月決まって出ていくお金を書き出す", why:"家賃、スマホ代、サブスクなど、毎月かならずかかるお金です。", tip:"使っていないサブスクが見つかったら、それだけで一歩前進です。"}
+    ]},
+    {id:"guard", t:"守りをつくる", sub:"急な出費に備える", time:"少しずつ", steps:[
+      {id:"emerg", t:"すぐ使えるお金の目安を決める", why:"急な出費に備えて手元に置いておくお金（生活防衛資金）は、生活費の3〜6か月分がよく言われる目安です。", tip:"学生や一人暮らしなど、状況によって必要な額は変わります。まずは1か月分から目指してもかまいません。"},
+      {id:"first", t:"先に分けておく仕組みをつくる", why:"お金が入ったら、使う前に決まった額を別の口座などに分けておきます。", tip:"残ったら貯める、だと残らないことが多いです。先に分けるのがコツです。"}
+    ]},
+    {id:"learn", t:"学ぶ", sub:"だまされない力をつける", time:"週に少しずつ", steps:[
+      {id:"jflec", t:"公的な無料の教材で学ぶ", why:"金融経済教育推進機構（J-FLEC）では、無料の講座や教材が用意されています。", tip:"お金の勉強は、商品を売りたい人が開くセミナーより、まず公的なものから始めると安心です。"},
+      {id:"scam", t:"よくある詐欺の手口を知る", why:"「必ずもうかる」「今だけ」「元本保証で高利回り」は、詐欺でよく使われる言葉です。", tip:"SNSで知り合った人からの投資の誘いは、まず疑いましょう。"},
+      {id:"quiz", t:"お金の基礎クイズを解き直す", opt:"余裕があれば", why:"最初にまちがえた問題が、今わかるようになっているか確かめます。", link:{href:LAB + "#money", t:"一歩目ラボのクイズを解く"}, tip:"全問わかれば、基礎はしっかり身についています。"}
+    ]},
+    {id:"grow", t:"増やす仕組みを知る", sub:"始めるかどうかは自分で決める", time:"約1週間", steps:[
+      {id:"nisa", t:"NISAの仕組みを公式のページで読む", why:"金融庁のNISA特設サイトに、仕組みや注意点がまとまっています。", tip:"SNSやまとめサイトより先に、公式の説明を読みましょう。"},
+      {id:"fee", t:"手数料の見方を知る", why:"投資信託には、持っているあいだずっとかかる手数料があります。中身が同じなら、低いほうが有利です。", tip:"手数料は毎年かかるので、長く持つほど差が大きくなります。"},
+      {id:"spare", t:"使うなら「余裕のあるお金」だけと決める", why:"投資は値下がりすることもあります。生活費や守りのお金とは分けて考えます。", tip:"始めるかどうか、いつ始めるかは、守りのお金ができてから考えても遅くありません。"}
+    ]}
+  ],
+  goal:"お金の流れがわかっていて、守りのお金の目安と、それを貯める仕組みがある。増やす方法も、自分で調べて判断できる。",
+  next:["FP3級など、お金の資格の勉強をしてみる","1年に1回、お金の流れと目標を見直す日を決める"],
+  src:[{t:"金融経済教育推進機構（J-FLEC）", href:"https://www.j-flec.go.jp/"},{t:"金融庁：NISA特設ウェブサイト", href:"https://www.fsa.go.jp/policy/nisa2/"}]
+},
+{
+  id:"bousai", name:"防災の備え", lab:"bousai",
+  title:"備えを始めてから、1週間分そろうまで",
+  lead:"まずは3日分、そこから1週間分へ。1か月かけて、少しずつそろえていきます。",
+  stages:[
+    {id:"wk1", t:"今週", sub:"いちばん困るものから", time:"買い物1回", steps:[
+      {id:"check", t:"家にあるものを確かめる", why:"懐中電灯、電池、水、食べ物など、すでにあるものを確かめます。", link:{href:LAB + "#bousai", t:"一歩目ラボで、足りないものを確かめる"}, tip:"懐中電灯があっても、電池が切れていることがよくあります。"},
+      {id:"water", t:"水を3日分そろえる", why:"飲み水と料理に使う水で、1人1日3リットルが目安です。3日分なら1人9リットル（2リットルのペットボトル5本）です。", tip:"一度に買うと重いので、買い物のたびに1〜2本ずつ足していく方法もあります。"},
+      {id:"light", t:"明かりとスマホの電源を用意する", why:"停電すると、夜は真っ暗になり、スマホの電池も切れます。", how:"懐中電灯やランタンと、モバイルバッテリーを用意します。", tip:"モバイルバッテリーは、ふだんから充電しておきましょう。"}
+    ]},
+    {id:"wk2", t:"来週", sub:"食べる・トイレ", time:"買い物1回", steps:[
+      {id:"food", t:"食べ物を3日分そろえる", why:"ふだん食べているレトルト食品、缶詰、カップ麺などを少し多めに買っておきます。", tip:"食べたら買い足す「ローリングストック」にすると、賞味期限切れを防げます。"},
+      {id:"toilet", t:"簡易トイレを用意する", why:"断水すると、トイレの水が流せなくなります。", tip:"トイレをがまんするために飲食を減らすと、体調をくずす原因になります。"},
+      {id:"stove", t:"カセットコンロを用意する", opt:"余裕があれば", why:"ガスや電気が止まっても、お湯をわかして温かいものが食べられます。", tip:"ボンベの予備も一緒に用意しましょう。"}
+    ]},
+    {id:"wk3", t:"調べる", sub:"逃げる場所と連絡のしかた", time:"約30分", steps:[
+      {id:"map", t:"自宅近くの避難場所を確かめる", why:"国のハザードマップポータルサイトで、自宅のまわりの危険と避難場所を調べられます。", tip:"学校や職場の近くの避難場所も、一緒に調べておきましょう。"},
+      {id:"contact", t:"家族との連絡方法を決める", why:"災害のときは電話がつながりにくくなります。災害用伝言ダイヤル（171）などの使い方を知っておきます。", tip:"「つながらなかったら、ここに集まる」という場所も決めておくと安心です。"}
+    ]},
+    {id:"wk4", t:"1か月後", sub:"1週間分へのばす", time:"買い物1〜2回", steps:[
+      {id:"week", t:"水と食べ物を1週間分にのばす", why:"大きな災害では、お店で食べ物が手に入らない状態が1週間ほど続くこともあると考えられています。", how:"水は1人21リットル（2リットルのペットボトル11本）が目安です。", tip:"置き場所がなければ、まずは5日分などでもかまいません。"},
+      {id:"date", t:"見直す日を決める", why:"半年に1回など、賞味期限や電池をまとめて確かめる日を決めます。", tip:"防災の日（9月1日）など、覚えやすい日にすると忘れにくくなります。"}
+    ]}
+  ],
+  goal:"水と食べ物が1週間分あって、明かりとトイレの備えがあり、逃げる場所と連絡のしかたがわかっている。",
+  next:["非常用の持ち出し袋をつくる","住んでいる地域の防災訓練に参加してみる"],
+  src:[{t:"農林水産省：大事な水、どうやって備えますか？", href:"https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html"},{t:"国土交通省：ハザードマップポータルサイト", href:"https://disaportal.gsi.go.jp/"},{t:"NTT東日本：災害用伝言ダイヤル（171）", href:"https://www.ntt-east.co.jp/saigai/voice171/"}]
+},
+{
+  id:"kakeibo", name:"家計簿", lab:"kakeibo",
+  title:"家計簿をつけ始めてから、1か月振り返るまで",
+  lead:"細かく分けない、毎日つけなくていい。続けることだけを目標に、1か月進めます。",
+  stages:[
+    {id:"start", t:"始める", sub:"つけ方を決める", time:"約10分", steps:[
+      {id:"tool", t:"つける方法を1つ決める", why:"家計簿アプリ、ノート、表計算ソフトのどれでもかまいません。いちばん手間が少ないと思えるものを選びます。", tip:"迷ったら、いつも持っているスマホのアプリがおすすめです。"},
+      {id:"three", t:"分け方は3つだけにする", why:"「食費」「遊び」「その他」くらいで十分です。", link:{href:LAB + "#kakeibo", t:"一歩目ラボで3つに分けて記録してみる"}, tip:"最初から細かく分けると、どこに入れるか迷って面倒になります。"}
+    ]},
+    {id:"wk1", t:"1週目", sub:"とにかく記録する", time:"1日1分", steps:[
+      {id:"rec", t:"使ったお金を記録する", why:"レシートをためておいて、まとめて記録してもかまいません。", tip:"毎日つけようとしなくて大丈夫です。週に2〜3回まとめてでも十分続きます。"},
+      {id:"miss", t:"わからない出費は「その他」に入れる", why:"何に使ったか思い出せないお金は、悩まず「その他」にします。", tip:"金額が合わなくても気にしないこと。合わせようとすると、それだけで嫌になります。"}
+    ]},
+    {id:"wk2", t:"2〜4週目", sub:"週に1回だけ見る", time:"週5分", steps:[
+      {id:"weekly", t:"週に1回、合計を見る", why:"曜日を決めて、その週にいくら使ったかだけ見ます。", tip:"見るだけでOKです。反省会にしないことが続けるコツです。"},
+      {id:"top", t:"いちばん多い分類を知る", why:"3つのうち、どれにいちばん使っているかを見ます。", tip:"それがわかれば、家計簿のいちばん大事な目的は果たせています。"}
+    ]},
+    {id:"month", t:"1か月", sub:"振り返って、1つだけ変える", time:"約15分", steps:[
+      {id:"review", t:"1か月の合計を振り返る", why:"3つの分類ごとの合計と、全体の合計を見ます。", tip:"思っていたより多かったもの、少なかったものを1つずつ見つけるだけで十分です。"},
+      {id:"one", t:"来月、1つだけ変えることを決める", why:"「遊びを月〇円まで」「コンビニは週3回まで」など、1つだけ決めます。", tip:"いくつも決めると続きません。1つで十分です。"},
+      {id:"split", t:"いちばん多い分類だけ、少し細かく分ける", opt:"余裕があれば", why:"たとえば食費を「外食」と「自炊」に分けるなど、気になるところだけ分けます。", tip:"ほかの分類は3つのままでかまいません。"}
+    ]}
+  ],
+  goal:"1か月記録が続いて、何にいちばん使っているかがわかっている。来月変えることも1つ決まっている。",
+  next:["毎月決まって出ていくお金を見直す","お金の基礎のテーマに進んで、守りのお金をつくる"],
+  src:[]
+},
+{
+  id:"travel", name:"海外旅行", lab:"travel",
+  title:"パスポートを取ってから、はじめての海外旅行まで",
+  lead:"パスポートを取る、行き先と予算を決める、予約して準備する、出発する。上から順に進めれば、はじめてでも迷わずにすみます。",
+  note:"入国の条件や手数料は、国や時期によって変わります。出発の前に、かならず公式の情報で確かめてください。",
+  stages:[
+    {id:"pass", t:"パスポートを取る", sub:"申請から受け取りまで", time:"スマホで申請", steps:[
+      {id:"apply", t:"マイナポータルからオンラインで申請する", why:"マイナンバーカードとスマホがあれば、家から申請できます。窓口より手数料が安く、戸籍謄本もいりません。", link:{href:LAB + "#travel", t:"一歩目ラボで申請の手順を体験する"}, tip:"インカメラで撮った顔写真は左右が反転していることがあり、撮り直しになります。影や背景の映り込みにも気をつけましょう。"},
+      {id:"watch", t:"交付予定日の通知まで、マイナポータルを見る", why:"写真や入力に不備があると、直してほしいというお知らせがマイナポータルに届きます。", tip:"お知らせに気づかずに直さないと、審査が止まったままになります。"},
+      {id:"receive", t:"本人が窓口で受け取る", why:"交付予定日の通知が届いたら、選んだ窓口へ受け取りに行き、手数料を払います。", tip:"発行から6か月たっても受け取らないと、そのパスポートは使えなくなります。"}
+    ]},
+    {id:"plan", t:"行き先と予算", sub:"どこへ、いくらで", time:"約1時間", steps:[
+      {id:"where", t:"行き先を1つ決める", why:"はじめてなら、飛行機の時間が短い近くの国にすると、費用も移動の疲れも小さくすみます。", tip:"外務省の「海外安全ホームページ」で、その国の危険レベルを先に確かめましょう。"},
+      {id:"entry", t:"その国に入るための条件を調べる", why:"ビザがいるか、パスポートの残りの有効期間が何か月必要か、事前の電子申請がいるかは、国によって違います。", how:"外務省の海外安全ホームページや、行き先の国の大使館のサイトで確かめます。", tip:"まとめサイトやSNSの情報は古いことがあります。公式の情報で確かめましょう。"},
+      {id:"budget", t:"予算を出して、毎月貯める額を決める", why:"航空券、宿、現地での食事や移動に、いくらかかるかを足します。", link:{href:LAB + "#travel", t:"一歩目ラボで旅費を計算する"}, tip:"現地で使うお金は、為替で上下します。少し余裕を持たせておきましょう。"}
+    ]},
+    {id:"prep", t:"予約と準備", sub:"出発までにそろえる", time:"予約のころ", steps:[
+      {id:"book", t:"航空券と宿を予約する", why:"航空券の名前は、パスポートと同じローマ字のつづりで入れます。", tip:"つづりが違うと、飛行機に乗れないことがあります。予約の前にパスポートを見ながら確かめましょう。"},
+      {id:"insure", t:"海外旅行保険を決める", why:"海外では、病気やけがの治療費が高くなることがあります。", tip:"クレジットカードに付いている保険は、使える条件や補償の額がカードごとに違います。頬る前に確かめましょう。"},
+      {id:"tabireg", t:"たびレジに登録する", why:"外務省の無料のサービスです。旅行の日程と行き先を登録すると、現地の安全情報がメールで届きます。", tip:"家族のメールアドレスも一緒に登録できます。"},
+      {id:"net", t:"現地での通信手段を決める", why:"海外用のeSIM、Wi-Fiルーターのレンタル、携帯会社の海外ローミングなどがあります。", tip:"何も決めないまま現地でデータ通信をすると、思ったより高い料金がかかることがあります。出発前にスマホの設定も確かめましょう。"}
+    ]},
+    {id:"go", t:"出発から帰国まで", sub:"当日あわてないために", time:"出発の前日まで", steps:[
+      {id:"pack", t:"持ち物を確かめる", why:"パスポート、航空券の控え、クレジットカード、少しの現地のお金、スマホの充電器があれば、たいてい何とかなります。", tip:"国によってコンセントの形が違います。変換プラグがいるか調べておきましょう。"},
+      {id:"copy", t:"パスポートの顔写真のページを控えておく", why:"なくしたときに、番号や発行日がすぐわかるようにします。", tip:"スマホで撮っておくか、コピーを別のかばんに入れておきます。"},
+      {id:"vjw", t:"帰りの税関申告をVisit Japan Webで準備する", opt:"余裕があれば", why:"日本に帰るときの税関申告を、前もってスマホで登録できます。空港ではコードを読み取らせるだけです。", tip:"使わなくても、空港にある紙の申告書で手続きできます。"}
+    ]}
+  ],
+  goal:"パスポートがあって、入国の条件を自分で調べられ、予約と保険と通信の備えができている。ここまで来れば、2回目からは一人で計画できます。",
+  next:["少し遠い国や、長めの旅行を計画してみる","旅の記録を、noteやSNSに残してみる"],
+  src:[{t:"外務省：パスポート", href:"https://www.mofa.go.jp/mofaj/toko/passport/"},{t:"外務省：海外安全ホームページ", href:"https://www.anzen.mofa.go.jp/"},{t:"外務省：たびレジ", href:"https://www.ezairyu.mofa.go.jp/tabireg/"},{t:"デジタル庁：Visit Japan Web", href:"https://services.digital.go.jp/visit-japan-web/"}]
+}
+];
+
+const byId = Object.fromEntries(THEMES.map(t => [t.id, t]));
+let theme = THEMES[0], done = new Set();
+const keyOf = t => "sonosaki-" + t.id;
+function load() { done = new Set(); try { done = new Set(JSON.parse(localStorage.getItem(keyOf(theme)) || "[]")); } catch (e) {} }
+const save = () => { try { localStorage.setItem(keyOf(theme), JSON.stringify([...done])); } catch (e) {} };
+
+const GROUPS = [{t:"暮らしのこと", ids:["money","kakeibo","bousai","exercise","organ"]}, {t:"趣味・遊び", ids:["pc","travel"]}];
+$("tabs").innerHTML = GROUPS.map((g, gi) => `<span class="tg${gi ? " tg2" : ""}">${esc(g.t)}</span>` + g.ids.map(id => `<button role="tab" type="button" data-t="${id}" aria-selected="false">${esc(byId[id].name)}</button>`).join("")).join("");
+
+const allSteps = () => theme.stages.flatMap(s => s.steps.map(x => ({...x, stage:s.id})));
+const mustSteps = () => allSteps().filter(x => !x.opt);
+const current = () => mustSteps().find(x => !done.has(x.id)) || null;
+
+function render() {
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.t === theme.id)));
+  $("title").textContent = theme.title;
+  $("lead").textContent = theme.lead;
+  const nt = $("themeNote"); nt.hidden = !theme.note; nt.textContent = theme.note || "";
+  const must = mustSteps(), cur = current();
+  const n = must.filter(x => done.has(x.id)).length;
+  const pct = Math.round(n / must.length * 100);
+  $("pct").textContent = pct + "%";
+  $("cnt").textContent = `必ずやること ${n} / ${must.length}`;
+  $("barFill").style.width = pct + "%";
+  $("goNext").textContent = cur ? `次にやること：${cur.t}` : "全部終わりました";
+  $("goNext").disabled = !cur;
+
+  const S = theme.stages;
+  const stDone = S.map(s => s.steps.filter(x => !x.opt).every(x => done.has(x.id)));
+  const nowIdx = cur ? S.findIndex(s => s.id === cur.stage) : S.length;
+  const fillTo = Math.max(0, Math.min(nowIdx, S.length - 1));
+  $("route").innerHTML = `<div class="fill" style="width:${fillTo / (S.length - 1) * 75}%"></div>` +
+    S.map((s, i) => `<a class="st ${stDone[i] ? "done" : i === nowIdx ? "now" : ""}" href="#${theme.id}" data-go="st-${s.id}"><span class="dot num">${stDone[i] ? "✓" : i + 1}</span><b>${esc(s.t)}</b><small>${esc(s.time)}</small></a>`).join("");
+
+  $("stages").innerHTML = S.map((s, i) => `
+    <section class="stage" id="st-${s.id}">
+      <div class="sh"><h2><span class="num">${i + 1}.</span> ${esc(s.t)}</h2><span class="tag">${esc(s.sub)}　<b>${esc(s.time)}</b></span></div>
+      <ol class="steps">${s.steps.map(x => {
+        const d = done.has(x.id), now = cur && cur.id === x.id;
+        return `<li class="step ${d ? "done" : ""} ${now ? "now" : ""}" id="sp-${x.id}">
+          <div>
+            <h3>${now ? '<span class="nowtag">次はこれ</span>' : ""}${esc(x.t)}${x.opt ? `<span class="opt">${esc(x.opt)}</span>` : ""}</h3>
+            <p class="why">${esc(x.why)}</p>
+            ${x.how ? `<p class="how"><b>やり方：</b>${esc(x.how)}</p>` : ""}
+            <p class="tip"><b>つまずきやすいところ：</b>${esc(x.tip)}</p>
+            ${x.link ? `<p class="how"><a href="${esc(x.link.href)}">${esc(x.link.t)}</a></p>` : ""}
+          </div>
+          <button class="chk" type="button" data-id="${x.id}" aria-pressed="${d}">${d ? "できた ✓" : "できた"}</button>
+        </li>`;
+      }).join("")}</ol>
+    </section>`).join("");
+
+  const clear = !cur;
+  $("goal").classList.toggle("clear", clear);
+  $("goalTxt").textContent = clear ? "おつかれさまでした。" + theme.goal + "　次の一歩の例：" : "目安：" + theme.goal;
+  $("goalNext").innerHTML = (clear ? theme.next : []).map(t => `<li>${esc(t)}</li>`).join("");
+  $("srcs").innerHTML = theme.src.length ? "参考：" + theme.src.map(s => `<a href="${esc(s.href)}">${esc(s.t)}</a>`).join("、") : "";
+  $("labLink").innerHTML = `始める前の体験は、<a href="${LAB}#${esc(theme.lab)}">一歩目ラボ</a>で試せます。`;
+}
+
+function fromHash() { const h = location.hash.slice(1); return byId[h] || byId.money; }
+function setTheme(t) { theme = t; load(); render(); }
+
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const t = byId[b.dataset.t];
+  setTheme(t);
+  try { if (location.hash !== "#" + t.id) location.hash = t.id; } catch (err) {}
+  window.scrollTo(0, 0);
+});
+addEventListener("hashchange", () => { const t = fromHash(); if (t !== theme) setTheme(t); });
+$("stages").addEventListener("click", e => {
+  const a = e.target.closest('a[href="#kakeibo"]');
+  if (a) { e.preventDefault(); setTheme(byId.kakeibo); try { location.hash = "kakeibo"; } catch (err) {} window.scrollTo(0, 0); return; }
+  const b = e.target.closest(".chk"); if (!b) return;
+  const id = b.dataset.id;
+  done.has(id) ? done.delete(id) : done.add(id);
+  save(); render();
+  const nb = document.querySelector(`.chk[data-id="${id}"]`); if (nb) nb.focus();
+});
+$("route").addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  e.preventDefault();
+  const el = $(a.dataset.go); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+$("goNext").addEventListener("click", () => { const c = current(); if (c) $("sp-" + c.id).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"}); });
+$("reset").addEventListener("click", () => { done.clear(); save(); render(); });
+setTheme(fromHash());
+}
+</script>
+</body>
+</html>
