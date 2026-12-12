@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>一歩目ラボ</title>
-<meta name="description" content="興味はあるけどまだ始めていないことを、先に少しだけ体験できるページです。60Hzと144Hzの見え方の違いやモニターケーブルの挿し場所、臓器提供の意思表示の手順、運動習慣の基準までの距離、お金の基礎クイズ、停電した夜をしのぐ防災の備え、三つに分けるだけの家計簿、パスポートのオンライン申請の手順と海外旅行の旅費の計算を、自分で触って試せます。各体験には公的な調査の「思っている人」と「やっている人」の差が添えてあります。体験型の入門ガイド、お試しシミュレーター。">
+<meta name="description" content="興味はあるけどまだ始めていないことを、先に少しだけ体験できるページです。60Hzと144Hzの見え方の違いやモニターケーブルの挿し場所、臓器提供の意思表示の手順、やれていない理由に合わせた運動の一歩目、円のままと積立運用を比べる資産形成シミュレーター、停電した夜をしのぐ防災の備え、三つに分けるだけの家計簿、パスポートのオンライン申請の手順と海外旅行の旅費の計算を、自分で触って試せます。各体験には公的な調査の「思っている人」と「やっている人」の差が添えてあります。体験型の入門ガイド、お試しシミュレーター。">
 <style>body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",
 .num{font-family:"Schibsted Grotesk","Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
-header{background:var(--em);color:#fff;padding-block:28px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+header{background:#00a86b;color:#fff;padding-block:28px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
 header h1{font:900 clamp(32px,5vw,48px)/1.05 "Zen Kaku Gothic New",sans-serif;margin:0;letter-spacing:-.02em}
 header p{margin:6px 0 18px;font-size:16px;max-width:60ch}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -54,10 +54,10 @@ button.btn:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:
 <header class="band">
   <div class="wrap">
     <h1>一歩目ラボ</h1>
-    <p>やってみたらどうなるかを、始める前に少しだけ試せます。気になるものから触ってみてください。</p>
+    <p>20代の「気になってはいるけど、まだやっていないこと」を、始める前に少しだけ試せるページです。気になるものから触ってみてください。</p>
     <div class="tabs" role="tablist" id="tabs">
       <span class="tg">暮らしのこと</span>
-      <button role="tab" data-t="money" aria-selected="true">お金の基礎</button>
+      <button role="tab" data-t="money" aria-selected="true">資産形成</button>
       <button role="tab" data-t="kakei" aria-selected="false">家計簿</button>
       <button role="tab" data-t="prep" aria-selected="false">防災の備え</button>
       <button role="tab" data-t="move" aria-selected="false">運動習慣</button>
@@ -182,21 +182,30 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em)}
 .runner svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
 .mtype{margin-top:12px}
 .mtype .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-bottom:12px}
+.why .way{min-height:56px}
+.pres{background:var(--bg);border:2px solid var(--em);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.pres .lbl{font-size:13px;color:var(--mut);margin:0}
+.pres h3{font-size:clamp(19px,2.4vw,23px);line-height:1.4;margin:2px 0 6px}
+.pres p{margin:0;font-size:15px}
 @media(max-width:760px){.mv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="p-move" role="tabpanel" hidden>
   <div class="find">
-    <h2>20代で運動習慣がある人は、男性で約4人に1人です</h2>
+    <h2>週1日は運動したい人が3人に2人。でも、やれているのは半分ほどです</h2>
     <div class="bars">
-      <div class="bar"><span>20代 男性</span><i style="width:26.5%;background:var(--em)"></i><b class="num">26.5%</b></div>
-      <div class="bar"><span>20代 女性</span><i style="width:14.5%;background:var(--em)"></i><b class="num">14.5%</b></div>
-      <p class="src"><a href="https://www.mhlw.go.jp/content/10900000/001338334.pdf">厚生労働省「国民健康・栄養調査」（2023年）</a>。運動習慣＝週2回以上、1回30分以上を1年以上続けていること</p>
+      <div class="bar"><span>やりたい</span><i style="width:66.6%;background:var(--pk)"></i><b class="num">66.6%</b></div>
+      <div class="bar"><span>やっている</span><i style="width:52.5%;background:var(--em)"></i><b class="num">52.5%</b></div>
+      <p class="src"><a href="https://www.mext.go.jp/sports/b_menu/houdou/jsa_00202.html">スポーツ庁「スポーツの実施状況等に関する世論調査」（2024年度）</a>。20歳以上、どちらも週1日以上。この差は、20〜40代の女性で特に大きくなっています</p>
     </div>
   </div>
   <div class="stage">
+    <p style="margin:0 0 10px;font-weight:700">やれていない理由に近いものを選んでください。</p>
+    <div class="why" id="mWhy"></div>
+    <div class="pres" id="mPres" aria-live="polite"></div>
     <div class="mv">
       <div class="ctl">
-        <p style="margin:0">「これくらいならできそう」を選んでみてください。</p>
+        <p style="margin:0">時間と回数は、自分に合わせて変えられます。</p>
         <div class="row mtype" id="mType"><button class="btn" data-m="walk" aria-pressed="true">歩く</button><button class="btn" data-m="run" aria-pressed="false">軽く走る</button></div>
         <label for="mMin">1回の時間 <b class="num" id="mMinV"></b></label>
         <input type="range" id="mMin" min="5" max="60" step="5" value="10">
@@ -232,47 +241,88 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em)}
         <div class="tot" id="tot"></div>
       </div>
     </div>
-    <div class="next"><b>次の一歩</b>まずは選んだ時間を1週間だけ続けてみる。ウォーキングや軽い体操でもかまいません。続いたら、1回の時間を5分ずつ伸ばしていきます。<br><a class="cont" href="guide/#exercise">4週間の進め方は、二歩目ガイドへ →</a></div>
+    <div class="next"><b>次の一歩</b>上に出た一歩目を、今週1回だけやってみる。やる曜日を今のうちに1つ決めておくと、忘れにくくなります。続いたら、1回の時間を5分ずつ伸ばしていきます。<br><a class="cont" href="guide/#exercise">4週間の進め方は、二歩目ガイドへ →</a></div>
   </div>
 </section>
 
 <style>
-.quiz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
-.qcard{background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:clamp(16px,3vw,26px)}
-.qcard .qn{font-size:14px;color:var(--mut)}
-.qcard h3{font-size:clamp(19px,2.4vw,23px);line-height:1.45;margin:6px 0 14px}
-.opts{display:grid;gap:8px}
-.opt{text-align:left;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
-.opt.right{border-color:var(--em);background:color-mix(in srgb,var(--em) 14%,var(--bg))}
-.opt.wrong{border-color:var(--warn)}
-.exp{margin:14px 0 0;font-size:15px}
-.dots{display:flex;gap:8px;margin-bottom:12px}
-.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
-.dots i.r{background:var(--em)}.dots i.w{background:var(--warn)}.dots i.c{background:var(--ink)}
-.score{font-size:56px;font-weight:800;line-height:1}
-@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.ctl2{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:16px}
+.ctl2>div{flex:1 1 200px}
+.ctl2 label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:15px}
+.ctl2 label output{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:21px;color:var(--em);white-space:nowrap}
+.cmp{display:flex;flex-wrap:wrap;gap:14px}
+.cbox{flex:1 1 300px;border:2px solid var(--ink);border-radius:14px;padding:18px 20px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.cbox.inv{border-color:var(--em);background:color-mix(in srgb,var(--em) 9%,var(--bg))}
+.cbox h3{font-size:17px;margin:0}
+.cbox .sb{margin:0;font-size:13px;color:var(--mut)}
+.cbig{font-size:clamp(38px,5.5vw,54px);line-height:1;font-weight:800;white-space:nowrap}
+.inv h3,.inv .cbig{color:var(--em)}
+.meter{height:16px;background:var(--line);border-radius:8px;overflow:hidden;display:flex;margin-top:4px}
+.meter div{height:100%;transition:width .3s}
+.cbox .nt{margin:0;font-size:14px;color:var(--mut)}
+.cbox .nt b{color:var(--em)}
+.mverd{background:#0b0f0d;color:#fff;border-radius:12px;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 8px;font-size:16px;font-weight:700}
+.mverd .num{font-size:clamp(28px,4vw,38px);line-height:1;font-weight:800;color:#2fd193}
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px;margin-top:16px}
+.know div{border-top:3px solid var(--ink);padding-top:8px;font-size:14px}
+.know b{display:block;font-size:15px}
+.stage details{margin-top:14px;font-size:14px}
+.stage summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.stage details ul{margin:4px 0 0;padding-left:1.2em;color:var(--mut)}
 </style>
 <section id="p-money" role="tabpanel" hidden>
   <div class="find">
-    <h2>お金の教育を受けたことがある人は、1割にも届いていません</h2>
+    <h2>NISAの口座を作っても、4割は1年間で1円も買っていません</h2>
     <div class="bars">
-      <div class="bar"><span>受けたことはないが受けたい</span><i style="width:20%;background:var(--pk)"></i><b class="num">約2割</b></div>
-      <div class="bar"><span>受けたことがある</span><i style="width:8.7%;background:var(--em)"></i><b class="num">8.7%</b></div>
-      <p class="src"><a href="https://www.j-flec.go.jp/wpimages/uploads/25literacy.pdf">金融経済教育推進機構「金融リテラシー調査」（2025年）</a>、<a href="https://www.nomura-am.co.jp/amrc/reports/2611.html">野村アセットマネジメントの調査（2026年）</a>より</p>
+      <div class="bar"><span>買った</span><i style="width:60%;background:var(--em)"></i><b class="num">約6割</b></div>
+      <div class="bar"><span>買っていない</span><i style="width:40%;background:var(--pk)"></i><b class="num">約4割</b></div>
+      <p class="src">2024年の1年間に買った額で数えています。金融庁の公表データを紹介した<a href="https://www.nomura-am.co.jp/amrc/pdf/reports/2607.pdf">野村アセットマネジメント資産運用研究所のレポート（2026年6月）</a>より。口座を作ったまま買っていない人は、20代に比較的多いとされています</p>
     </div>
   </div>
   <div class="stage">
-    <div class="quiz">
-      <div class="qcard" id="qcard"></div>
-      <div>
-        <div class="dots" id="dots"></div>
-        <p class="sub" style="margin:0 0 6px">正解</p>
-        <p class="score num" id="score">0 / 5</p>
-        <p class="sub" id="qMsg"></p>
-        <button class="btn" id="qReset" style="margin-top:12px">最初からやり直す</button>
+    <p style="margin:0 0 10px;font-weight:700">円のまま貯めた場合と、毎月積み立てて運用した場合を比べてみてください。</p>
+    <div class="ctl2">
+      <div><label for="pm">毎月の金額 <output id="opm"></output></label><input type="range" id="pm" min="1000" max="100000" step="1000" value="10000"></div>
+      <div><label for="yr">期間 <output id="oyr"></output></label><input type="range" id="yr" min="1" max="40" step="1" value="20"></div>
+      <div><label for="inf">物価上昇率（年） <output id="oinf"></output></label><input type="range" id="inf" min="0" max="5" step="0.5" value="2"></div>
+      <div><label for="ret">運用の利回り（年） <output id="oret"></output></label><input type="range" id="ret" min="0" max="10" step="0.5" value="4"></div>
+    </div>
+    <p class="sub" id="expl" style="margin:-6px 0 12px"></p>
+    <div class="cmp">
+      <div class="cbox">
+        <h3>円のまま貯金</h3>
+        <p class="sb" id="subC"></p>
+        <b class="num cbig" id="vC"></b>
+        <div class="meter" role="img" id="mCw"><div id="mC" style="background:var(--ink)"></div></div>
+        <p class="nt" id="nC"></p>
+      </div>
+      <div class="cbox inv">
+        <h3 id="hI">運用した場合</h3>
+        <p class="sb" id="subI"></p>
+        <b class="num cbig" id="vI"></b>
+        <div class="meter" role="img" id="mIw" style="background:color-mix(in srgb,var(--em) 16%,var(--bg))"><div id="mB" style="background:#9a938e"></div><div id="mG" style="background:var(--em)"></div></div>
+        <p class="nt" id="nI"></p>
       </div>
     </div>
-    <div class="next"><b>次の一歩</b>わからなかった問題を1つだけ選んで、調べてみる。金融経済教育推進機構（J-FLEC）のサイトには、無料で学べる講座や教材があります。<br><a class="cont" href="guide/#money">自分の仕組みづくりは、二歩目ガイドへ →</a></div>
+    <div class="mverd"><span id="vd1"></span><b class="num" id="vD"></b><span id="vd2"></span></div>
+    <p class="sub" style="margin:0">お金を全部円で持っているのは、「日本円」というひとつのものに全額を預けているのと同じです。物価が上がると、金額は同じでも買えるものが減っていきます。</p>
+    <div class="know">
+      <div><b>値下がりする年もある</b>世界の株式でも、一時的に3割以上下がることがあります。慌てて売らずに続けられるかが、結果を大きく左右します。</div>
+      <div><b>生活費は円で残す</b>急な出費や収入が減ったときのお金は、投資に回さずに円で持っておきます。</div>
+      <div><b>長く、コツコツ続ける</b>期間が長いほど複利の効果が大きくなり、短い期間の値動きの影響も薄まりやすくなります。</div>
+      <div><b>手数料と制度を確認する</b>手数料が低い商品を選び、NISAのように運用益に税金がかからない制度も調べておきます。</div>
+    </div>
+    <details>
+      <summary>計算の前提と注意</summary>
+      <ul>
+        <li>物価上昇率の初期値2%は、日本銀行の「物価安定の目標」に合わせた仮定で、将来の予想ではありません。</li>
+        <li>利回りの初期値4%も計算のための仮定で、将来の成績を示すものではありません。実際には毎年の値動きがあり、一時的に元本を下回ることもあります。</li>
+        <li>毎月の積立は月初めに入金し、利回りは毎月複利で一定とした計算です。税金や手数料は入れていません。</li>
+        <li>「今の物価に直すと」の金額は、将来の金額を、設定した物価上昇率で割り戻したものです。</li>
+        <li>特定の商品をすすめるものではありません。投資の判断はご自身で行ってください。</li>
+      </ul>
+    </details>
+    <div class="next"><b>次の一歩</b>始めると決めたら、証券口座で月1,000円の積立設定を1つだけする。口座がなければ、口座を作るところまでで十分です。金額はあとからいつでも変えられます。<br><a class="cont" href="guide/#money">自分のお金の仕組みづくりは、二歩目ガイドへ →</a></div>
   </div>
 </section>
 <style>
@@ -422,7 +472,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--em)}
   <p style="margin:0">数字はそれぞれの調査を書いた時点の内容です。調査ごとに対象や聞き方が違うので、数字どうしは比べずに見てください。</p>
   <p style="margin:0">ここに書いた手順や目安は一般的な情報です。医療・お金・防災・旅行について実際に決めるときは、それぞれの公式の情報で確かめてください。</p>
   <p style="margin:0">このページで入力・選択した内容は、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
-  <p style="margin:0">更新日：2026年12月11日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+  <p style="margin:0">更新日：2026年12月12日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
 </footer>
 </div></main>
 
@@ -513,18 +563,40 @@ function renderMove() {
   const max = 60;
   $("week").innerHTML = DAYS.map((n, i) => `<div class="d"><div class="col"><i style="height:${pick.includes(i) ? m / max * 100 : 0}%"></i></div><span>${n}</span></div>`).join("") + `<div class="line" style="bottom:calc(${30 / max} * (100% - 26px) + 26px)"><span>30分</span></div>`;
   const ok = m >= 30 && d >= 2;
-  const v = $("mVer"); v.classList.toggle("ok", ok);
-  if (ok) { v.textContent = "運動習慣の基準に届いています"; $("mSub").textContent = "このまま1年続ければ、運動習慣がある人の仲間入りです。"; }
+  const v = $("mVer"); v.classList.add("ok");
+  v.textContent = "「週1日以上やっている」側です";
+  if (ok) $("mSub").textContent = "週2回・30分以上を1年続けると、国の調査でいう「運動習慣がある人」にも入ります。";
   else {
     const needM = Math.max(0, 30 - m), needD = Math.max(0, 2 - d);
-    v.textContent = `基準まで、あと${needM ? `1回${needM}分` : ""}${needM && needD ? "と" : ""}${needD ? `週${needD}回` : ""}`;
-    $("mSub").textContent = "基準に届かなくても、続けた時間はちゃんと積み上がります。";
+    $("mSub").textContent = `「運動習慣がある人」の基準（週2回・30分以上を1年）までは、あと${needM ? `1回${needM}分` : ""}${needM && needD ? "と" : ""}${needD ? `週${needD}回` : ""}。まずは続けることが先です。`;
   }
   const wk = m * d;
   $("tot").innerHTML = `<div>1週間<b class="num">${wk}分</b></div><div>1か月（4週）<b class="num">${(wk * 4 / 60).toFixed(1)}時間</b></div><div>1年（52週）<b class="num">${Math.round(wk * 52 / 60)}時間</b></div>`;
 }
 ["mMin","mDay"].forEach(id => $(id).addEventListener("input", renderMove));
 renderMove();
+
+// やれていない理由 → 一歩目
+const WHY = [
+  {k:"busy", t:"忙しくて時間がない", h:"通学や通勤のとき、1駅分だけ歩く", p:"新しく時間を作らずに、もともと移動している時間を運動に変えます。帰りだけでもかまいません。", m:10, d:3, type:"walk"},
+  {k:"lazy", t:"面倒くさい", h:"着替えずに、夕ごはんのあと家の周りを10分歩く", p:"着替えや準備をなくすと、始めるまでの面倒がほとんど消えます。靴をはいて外に出たら、それで成功です。", m:10, d:2, type:"walk"},
+  {k:"what", t:"何をすればいいか分からない", h:"まずは「少し速めに歩く」だけにする", p:"話しながらでも続けられるくらいの速さが目安です。道具も場所もいらないので、迷わずに始められます。", m:15, d:2, type:"walk"},
+  {k:"tired", t:"体力に自信がない", h:"5分だけ歩いて、帰ってくる", p:"物足りないくらいで終えるのがコツです。疲れが残らなければ、次の週に5分だけ伸ばします。", m:5, d:2, type:"walk"},
+  {k:"alone", t:"一人だと続かない", h:"友だちと通話しながら、20分歩く", p:"誰かと約束しておくと、やらない理由が減ります。慣れてきたら、少しだけ走ってみてもいいでしょう。", m:20, d:1, type:"walk"}
+];
+let whyK = "lazy";
+function setType(t) {
+  RN.type = t;
+  document.querySelectorAll("#mType [data-m]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.m === t)));
+  if (typeof drawRunner === "function") drawRunner();
+}
+function renderWhy(apply) {
+  const w = WHY.find(x => x.k === whyK);
+  $("mWhy").innerHTML = WHY.map(x => `<button class="way" data-w="${x.k}" aria-pressed="${x.k === whyK}"><b>${esc(x.t)}</b></button>`).join("");
+  $("mPres").innerHTML = `<p class="lbl">あなたの一歩目</p><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p>`;
+  if (apply) { $("mMin").value = w.m; $("mDay").value = w.d; renderMove(); setType(w.type); }
+}
+$("mWhy").addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) { whyK = b.dataset.w; renderWhy(true); } });
 
 // 運動習慣：動く人
 const RN = {type:"walk", p:0.6, off:0};
@@ -567,37 +639,48 @@ $("mType").addEventListener("click", e => {
   drawRunner();
 });
 drawRunner();
+renderWhy(true);
 if (!reduce) requestAnimationFrame(runLoop);
 
-/* 4. お金の基礎クイズ */
-const QS = [
-  {q:"100万円を年3%で増やし続けたら（増えた分も一緒に増やす）、10年後はおよそいくら？", o:["130万円","134万円","150万円"], a:1, e:"増えた分にも利息がつく「複利」なので、単純に3%×10年＝130万円より少し多くなります（約134万円）。"},
-  {q:"値動きが小さくなりやすいのはどっち？", o:["1つの会社の株だけを買う","たくさんの会社に分けて買う"], a:1, e:"分けて持つ「分散」をすると、1社が大きく下がっても全体への影響が小さくなります。"},
-  {q:"物の値段が1年で2%上がり、預金の利息が年0.1%のとき、1年後に同じお金で買えるものは？", o:["増える","変わらない","減る"], a:2, e:"お金の増え方より物の値上がりの方が大きいので、買えるものは減ります。現金だけで持つときの見えにくいリスクです。"},
-  {q:"急な出費に備えて、すぐ使えるように置いておくお金（生活防衛資金）は、生活費の何か月分くらいとよく言われる？", o:["半月分","3〜6か月分","3年分"], a:1, e:"一般に3〜6か月分が目安と言われます。働き方や家族の状況で変わるので、自分に合わせて決めます。"},
-  {q:"中身が同じ投資信託で、持っている間の手数料が年0.1%と年1.5%。長く持つほど有利なのは？", o:["年0.1%","どちらも同じ","年1.5%"], a:0, e:"手数料は毎年かかるので、長く持つほど差が大きくなります。中身が同じなら、手数料が低い方が有利です。"}
-];
-let qi = 0, ans = [], picks = [];
-function renderQuiz() {
-  $("dots").innerHTML = QS.map((_, i) => `<i class="${ans[i] == null ? (i === qi ? "c" : "") : ans[i] ? "r" : "w"}"></i>`).join("");
-  const sc = ans.filter(Boolean).length;
-  $("score").textContent = `${sc} / ${QS.length}`;
-  if (qi >= QS.length) {
-    $("qcard").innerHTML = `<p class="qn">おつかれさまでした</p><h3>${sc >= 4 ? "基礎はかなりわかっています。次は、自分のお金の流れを1か月だけ記録してみましょう。" : sc >= 2 ? "半分くらいわかっています。まちがえた問題の言葉を、1つずつ調べてみましょう。" : "ここから始めれば大丈夫です。まずは「複利」と「分散」の2つの言葉から調べてみましょう。"}</h3>`;
-    $("qMsg").textContent = "";
-    return;
-  }
-  const q = QS[qi], a = ans[qi];
-  $("qcard").innerHTML = `<p class="qn">第${qi + 1}問 / 全${QS.length}問</p><h3>${esc(q.q)}</h3><div class="opts">${q.o.map((o, i) => `<button class="opt${a != null ? (i === q.a ? " right" : i === picks[qi] ? " wrong" : "") : ""}" data-i="${i}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${a != null ? `<p class="exp"><b>${a ? "正解。" : "おしい。"}</b>${esc(q.e)}</p><button class="btn" id="qNext" style="margin-top:12px">${qi < QS.length - 1 ? "次の問題へ" : "結果を見る"}</button>` : ""}`;
-  $("qMsg").textContent = "まちがえても大丈夫です。説明を読むことが一番の勉強です。";
+/* 4. 資産形成：円のままと運用の比較 */
+function yenS(v) {
+  const x = Math.abs(v), sg = v < 0 ? "−" : "";
+  if (x >= 1e8) return sg + (x / 1e8).toFixed(x >= 1e9 ? 1 : 2) + "億円";
+  if (x >= 1e4) return sg + Math.round(x / 1e4).toLocaleString() + "万円";
+  return sg + Math.round(x).toLocaleString() + "円";
 }
-$("qcard").addEventListener("click", e => {
-  const o = e.target.closest(".opt");
-  if (o && ans[qi] == null) { const i = +o.dataset.i; picks[qi] = i; ans[qi] = i === QS[qi].a; renderQuiz(); return; }
-  if (e.target.closest("#qNext")) { qi++; renderQuiz(); }
-});
-$("qReset").addEventListener("click", () => { qi = 0; ans = []; picks = []; renderQuiz(); });
-renderQuiz();
+// 毎月初めに積み立て、利回りは毎月複利で一定として計算する
+function simCalc(P, Y, I, R) {
+  const mr = Math.pow(1 + R / 100, 1 / 12) - 1;
+  let bal = 0;
+  for (let m = 1; m <= Y * 12; m++) bal = (bal + P) * (1 + mr);
+  const prin = P * Y * 12, d = Math.pow(1 + I / 100, Y);
+  return {prin, nom:bal, cashR:prin / d, invR:bal / d};
+}
+function renderSim() {
+  const P = +$("pm").value, Y = +$("yr").value, Ip = +$("inf").value, R = +$("ret").value;
+  $("opm").textContent = P.toLocaleString() + "円"; $("oyr").textContent = Y + "年";
+  $("oinf").textContent = Ip + "%"; $("oret").textContent = R + "%";
+  const r = simCalc(P, Y, Ip, R), gain = r.invR - r.cashR, pct = Math.round(r.cashR / r.prin * 100);
+  $("subC").textContent = $("subI").textContent = Ip ? `${Y}年後の金額を、今の物価に直すと` : `${Y}年後の金額`;
+  $("expl").textContent = `毎月${P.toLocaleString()}円を${Y}年で、貯めるお金は${yenS(r.prin)}。` + (Ip ? `${Y}年後は物価が上がっているので、今の物価に直して比べています。` : "物価上昇率が0%なので、金額をそのまま比べています。");
+  $("vC").textContent = yenS(r.cashR);
+  $("mC").style.width = (r.cashR / r.prin * 100).toFixed(1) + "%";
+  $("mCw").setAttribute("aria-label", `貯めた金額の${pct}%の価値`);
+  $("nC").textContent = Ip ? `貯めた${yenS(r.prin)}の${pct}%の価値。金額は同じでも、買えるものが減ります。` : `物価が上がらなければ、価値は貯めた${yenS(r.prin)}のままです。`;
+  $("hI").textContent = `運用した場合（年${R}%）`;
+  $("vI").textContent = yenS(r.invR);
+  $("mB").style.width = (r.cashR / r.invR * 100).toFixed(1) + "%";
+  $("mG").style.width = (gain / r.invR * 100).toFixed(1) + "%";
+  $("mIw").setAttribute("aria-label", `円のままと同じ分が${yenS(r.cashR)}、運用で増えた分が${yenS(gain)}`);
+  $("nI").innerHTML = gain >= 1 ? `灰色が円のままと同じ分、緑が運用で増えた分（<b>+${yenS(gain)}</b>）。額面では${yenS(r.nom)}です。` : "利回りが0%だと増えないので、円のままと同じです。";
+  const same = gain < 1;
+  $("vd1").textContent = same ? "利回りが0%だと、" : "運用すると、円のままより";
+  $("vD").textContent = same ? "" : "+" + yenS(gain); $("vD").hidden = same;
+  $("vd2").textContent = same ? "円のままと同じ金額になります" : (Ip ? "多く残る計算です（今の物価に直した場合）" : "多く残る計算です");
+}
+["pm","yr","inf","ret"].forEach(k => $(k).addEventListener("input", renderSim));
+renderSim();
 
 /* 5. 防災の備え */
 const ITEMS = [
