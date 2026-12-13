@@ -500,7 +500,7 @@ function hzAnswer(p){
     const [, emo, title, body] = TITLES.find(t => hz.correct >= t[0]);
     const x = (144 / hz.myHz).toFixed(1);
     $("hzRes").innerHTML = `<div class="emo">${emo}</div><h3>${title}</h3><p>${hz.correct} / ${LOWS.length}問 正解。${hz.best ? `「1秒に${hz.best}回と${hz.myHz}回」の差まで見抜けました。` : ""}</p><p>${body}</p>
-      <p class="one">この画面は1秒に約${hz.myHz}回。ゲーミングモニターは144回以上なので、その約${x}倍なめらかです。</p>
+      <p class="one">この画面は1秒に約${hz.myHz}回。ゲーミングモニターは144回以上なので、この画面の約${x}倍の回数で書きかえています。</p>
       <div class="row" style="margin-top:12px"><button class="btn" id="hzAgain">もう一度</button></div>`;
     $("hzRes").hidden = false;
     $("hzAgain").addEventListener("click", () => { hz.round = 0; hz.correct = 0; hz.best = 0; $("hzRes").hidden = true; $("hzPlay").hidden = false; hzSize(); hzNewRound(); });
@@ -565,7 +565,7 @@ function exEnd(){
   const title = !done ? ["🌱", "歩き出しました"] : done.km >= 42 ? ["🏅", `${done.t}を突破`] : ["🎉", `${done.t}を突破`];
   $("exRes").innerHTML = `<div class="emo">${title[0]}</div><h3>${title[1]}</h3>
     <p>${ex.taps}回タップで、約${km.toFixed(1)}km。${next ? `次の「${next.t}」まで、あと${(next.km - km).toFixed(1)}kmです。` : ""}</p>
-    <p class="one">10分の散歩を週2回なら、これは約${months}か月分。${months >= 6 ? "半年続けるだけで、ここまで来られます。" : "数か月続けるだけで、ここまで来られます。"}</p>
+    <p class="one">10分の散歩を週2回なら、これは約${months}か月分。${months}か月続けるだけで、ここまで来られます。</p>
     <div class="row" style="margin-top:12px"><button class="btn" id="exAgain">もう1回</button></div>`;
   $("exRes").hidden = false;
   $("exAgain").addEventListener("click", exReset);
@@ -689,7 +689,7 @@ $("bOpts").addEventListener("click", e => {
   const a = BS[bi].a[+b.dataset.i];
   document.querySelectorAll("#bOpts .opt").forEach(x => { x.disabled = true; x.style.opacity = x === b ? 1 : .45; });
   bBatt += a.b; bPts += a.p; if (a.need && !bNeed.includes(a.need)) bNeed.push(a.need);
-  $("bOut").innerHTML = `<b>${a.p === 2 ? "◎" : a.p === 1 ? "○" : "△"}</b>${esc(a.o)}`;
+  $("bOut").innerHTML = `<b>${a.p === 2 ? "◎ ナイス判断" : a.p === 1 ? "○ まあまあ" : "△ ヒヤッと"}</b>${esc(a.o)}`;
   $("bOut").hidden = false; $("bNext").hidden = false; $("bNext").textContent = bi < BS.length - 1 ? "次へ" : "結果を見る";
   bBattery();
 });
