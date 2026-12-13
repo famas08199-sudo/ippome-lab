@@ -12,4 +12,4 @@
 
 ビルドは不要です。HTMLをそのまま公開します。
 
-作成：唐沢（https://note.com/regal_squid6765）
+作成：唐沢（https://note.com/regal_squid6765
