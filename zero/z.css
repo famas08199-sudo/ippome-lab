@@ -78,7 +78,7 @@ footer p{margin:0}
 .task .tip{font-size:13.5px;color:var(--mut);margin:0 0 10px}
 .task.done{border-color:var(--em);background:var(--soft)}
 .task.done h3 .no{background:var(--em);color:#fff}
-.chk{font:700 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.chk{font-weight:700;font-size:14px;line-height:1;font-family:inherit;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 .task.done .chk{background:var(--em);border-color:var(--em);color:#fff}
 .prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 18px}
 .prog i{display:block;height:100%;width:0;background:var(--em);transition:width .4s}
@@ -91,7 +91,7 @@ details{border-top:1px solid var(--line);padding:10px 0}
 details summary{cursor:pointer;font-weight:700}
 details p{margin:6px 0 0;font-size:14px;color:var(--mut)}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
-.opt{font:700 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt{font-weight:700;font-size:14px;line-height:1;font-family:inherit;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .opt[aria-pressed=true]{border-color:var(--em);background:var(--soft)}
 .ans{font-size:14.5px;padding:12px 14px;border-radius:12px;background:var(--soft);margin:0 0 8px}
 .ans:empty{display:none}

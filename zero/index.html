@@ -22,77 +22,69 @@
 .stat b{color:var(--ink)}
 .stat a{color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.btn{font:700 14px/1 inherit;font-family:inherit;min-height:42px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn{font-weight:700;font-size:15px;line-height:1;font-family:inherit;min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.btn.main{background:var(--ink);color:var(--bg)}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;margin-top:12px}
-.lbl b{font-size:20px}
-input[type=range]{width:100%;height:40px;accent-color:#00a86b}
+.ch3{display:grid;gap:8px;margin:10px 0}
+.ch3 .opt{text-align:left;min-height:52px;font-size:15.5px;line-height:1.45;padding:10px 14px}
+.opt.is-ok{border-color:#00a86b;background:color-mix(in srgb,#00a86b 14%,var(--bg))}
+.opt.is-ng{border-color:#d9534f;background:color-mix(in srgb,#d9534f 10%,var(--bg))}
+.opt:disabled{cursor:default;opacity:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.res{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:18px;margin-top:12px}
+.res .emo{font-size:44px;line-height:1}
+.res h3{margin:6px 0 4px;font-size:22px}
+.res p{margin:6px 0 0}
+.res .one{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14.5px}
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin-top:12px}
 .mini div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
 .mini b{display:block;font-size:22px;color:var(--ink)}
+/* 資産形成 */
+.guess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.guess .opt{font:800 20px/1.2 "Schibsted Grotesk",sans-serif;min-height:60px}
 /* PC */
-.hz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hz div{background:var(--bg);border-radius:12px;padding:10px;border:1px solid var(--line)}
-.hz h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
-.hz canvas{display:block;width:100%;height:150px;border-radius:8px;background:#0b0f0d;cursor:crosshair;touch-action:manipulation}
-.hz p{margin:6px 0 0;font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duo div{position:relative}
+.duo canvas{display:block;width:100%;height:120px;border-radius:10px;background:#0b0f0d}
+.duo b{position:absolute;left:8px;top:6px;color:#cfe9dc;font:800 16px/1 "Schibsted Grotesk",sans-serif}
+.flash{min-height:1.6em;font-weight:700;margin:8px 0 0}
 /* 運動 */
-.mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
-.runner{background:var(--bg);border-radius:12px;padding:4px 0}
-.runner svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
-/* 家計簿 */
-.kk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0;max-width:340px}
-.days button{font:700 14px/1 inherit;font-family:inherit;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.days button[aria-pressed=true]{background:#00a86b;border-color:#00a86b;color:#fff}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
-.cat{font:700 16px/1.2 inherit;font-family:inherit;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.cat[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.amt{font:800 15px/1 "Schibsted Grotesk",sans-serif;min-height:50px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.wk .c{display:flex;flex-direction:column-reverse;height:150px;background:var(--bg);border-radius:8px;border:1px solid var(--line);overflow:hidden}
-.wk .c i{display:block;transition:height .25s}
-.wk span{display:block;text-align:center;font-size:13px;color:var(--mut)}
-.bars{display:grid;gap:6px;margin-top:12px}
-.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
-.bar i{display:block;height:18px;border-radius:4px;transition:width .25s}
-.bar b{text-align:right}
+.tapzone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.tap{width:132px;height:132px;border-radius:50%;border:0;background:#00a86b;color:#fff;font-weight:900;font-size:22px;line-height:1.2;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;box-shadow:0 6px 0 #00804f}
+.tap:active{transform:translateY(4px);box-shadow:0 2px 0 #00804f}
+.tap:disabled{background:var(--gray);box-shadow:none;cursor:default}
+.runner{background:var(--bg);border-radius:12px}
+.runner svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+.km{font:800 34px/1 "Schibsted Grotesk",sans-serif;margin:8px 0 2px}
+.km small{font-size:15px;font-weight:700;margin-left:4px}
+.miles{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.miles li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:6px;padding:6px 8px;border-radius:8px;color:var(--mut)}
+.miles li.on{color:var(--ink);background:color-mix(in srgb,#00a86b 14%,transparent);font-weight:700}
 /* 防災 */
-.night{background:#05070a;color:#e8eef5;border-radius:16px;padding:clamp(16px,3vw,26px);transition:background .4s}
-.night.lit{background:#1b2a3a}
-.night .q{color:#e8eef5}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin:10px 0 16px}
-.item{font:inherit;font-size:15px;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid #2c3a48;background:transparent;color:#e8eef5;cursor:pointer;min-height:48px}
-.item[aria-pressed=true]{border-color:#2fd193;background:color-mix(in srgb,#2fd193 18%,transparent)}
-.tline{position:relative;height:64px;margin:14px 0 6px}
-.tline .track{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:4px;background:#2c3a48}
-.tline .ok{position:absolute;left:0;top:28px;height:8px;border-radius:4px;background:#2fd193;transition:width .4s}
-.tline .ev{position:absolute;top:18px;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#c0392b;color:#fff;border:2px solid #05070a}
-.tline .ev.safe{background:#2fd193;color:#05070a}
-.tline .tk{position:absolute;top:50px;font-size:12px;color:#9fb0c0;transform:translateX(-50%)}
-.night .big{color:#fff}
-.evlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
-.evlist li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px}
-.evlist li.bad{color:#ff9a8a}.evlist li.good{color:#9fe9c8}
-@media(max-width:560px){.tline .ev{width:20px;height:20px;margin-left:-10px;top:22px;font-size:11px}}
+.night{background:#05070a;color:#e8eef5;border-radius:16px;padding:clamp(16px,3vw,26px)}
+.night .meta{color:#9fb0c0}
+.night .scene{font-size:17px;font-weight:700;margin:4px 0 10px}
+.night .opt{background:transparent;color:#e8eef5;border-color:#2c3a48;text-align:left}
+.night .opt:hover{border-color:#2fd193}
+.night .out{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#121a22;font-size:15px}
+.night .out b{display:block;margin-bottom:4px}
+.night .btn{background:#e8eef5;color:#05070a;border-color:#e8eef5;margin-top:12px}
+.batt{display:inline-flex;align-items:center;gap:6px}
+.batt i{display:inline-block;width:34px;height:14px;border:2px solid #9fb0c0;border-radius:3px;position:relative}
+.batt i::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:var(--p);background:var(--c);border-radius:1px;transition:width .4s}
+.night .res{background:#121a22;border-color:#2fd193;color:#e8eef5}
+.night .res .one{background:#05070a}
 /* 海外旅行 */
-.fly{display:grid;gap:8px;margin:6px 0 4px}
-.fly .bar{grid-template-columns:9.5em minmax(0,1fr) 5.5em}
-.fly .bar.me i{background:#00a86b}
-.fly .bar.ref i{background:var(--gray)}
-.fly .bar.ref{color:var(--mut)}
+.wheel{display:grid;place-items:center;min-height:120px;border-radius:16px;background:var(--bg);border:2px dashed var(--line);font-weight:900;font-size:clamp(24px,6vw,34px);line-height:1.2;font-family:inherit;text-align:center;padding:12px}
+.wheel small{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-top:4px}
+.wheel.spin{color:var(--mut)}
 /* 臓器提供 */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.idc{background:var(--bg);border-radius:12px;padding:10px;border:2px solid var(--line);transition:border-color .2s}
-.idc.on{border-color:var(--em)}
+.idc{background:var(--bg);border-radius:12px;padding:10px;border:2px solid var(--em)}
 .idc svg{display:block;width:100%;height:auto}
 .idc b{display:block;font-size:14px;margin-top:6px}
 .idc small{color:var(--mut);font-size:12.5px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.three div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
-.three .num{font-size:20px;display:block;color:var(--em)}
-@media(max-width:720px){.hz,.mv,.kk,.three{grid-template-columns:minmax(0,1fr)}.fly .bar{grid-template-columns:7em minmax(0,1fr) 5em}}
+@media(max-width:560px){.tapzone{grid-template-columns:minmax(0,1fr)}.tap{justify-self:center}.duo canvas{height:110px}}
 </style>
 
 <header class="band">
@@ -117,38 +109,44 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- 資産形成 -->
   <section id="p-money" class="peek" aria-labelledby="h-money" hidden>
-    <p class="lead" id="h-money">いつもの<em>「なんとなくの出費」</em>を1つだけ、<br>積み立てに回していたら？</p>
+    <p class="lead" id="h-money">月3,000円を20年積み立てたら、<br><em>いくらになる</em>と思う？</p>
     <p class="stat">NISAの口座を作った人のうち、<b>約4割</b>は2024年の1年間に1円も買っていません（<a href="https://www.nomura-am.co.jp/amrc/pdf/reports/2607.pdf">金融庁データを紹介したレポート</a>）</p>
-    <p class="sub">我慢しなくていいです。もしもの話として、1つ選んでみてください。</p>
+    <p class="sub">まずは、回してみたい「なんとなくの出費」を1つ。そのあと直感で予想してください。</p>
     <div class="stage">
       <p class="q">どれを回してみる？（金額は目安です）</p>
       <div class="picks" id="picks">
-        <button class="pick" data-m="1000" data-n="サブスク1つ分"><span class="em" aria-hidden="true">📺</span><b>使ってないサブスク1つ</b><small class="num">月1,000円</small></button>
-        <button class="pick" data-m="3000" data-n="平日のコンビニコーヒー" aria-pressed="true"><span class="em" aria-hidden="true">☕</span><b>コンビニコーヒー（平日毎日）</b><small class="num">月3,000円</small></button>
-        <button class="pick" data-m="5000" data-n="飲み会1回分"><span class="em" aria-hidden="true">🍻</span><b>飲み会1回</b><small class="num">月5,000円</small></button>
-        <button class="pick" data-m="10000" data-n="ガチャ・課金分"><span class="em" aria-hidden="true">🎮</span><b>ガチャ・課金</b><small class="num">月10,000円</small></button>
+        <button class="pick" data-m="1000" data-n="使ってないサブスク1つ"><span class="em" aria-hidden="true">📺</span><b>使ってないサブスク1つ</b><small class="num">月1,000円</small></button>
+        <button class="pick" data-m="3000" data-n="平日のコンビニコーヒー"><span class="em" aria-hidden="true">☕</span><b>コンビニコーヒー（平日毎日）</b><small class="num">月3,000円</small></button>
+        <button class="pick" data-m="5000" data-n="飲み会1回"><span class="em" aria-hidden="true">🍻</span><b>飲み会1回</b><small class="num">月5,000円</small></button>
+        <button class="pick" data-m="10000" data-n="ガチャ・課金"><span class="em" aria-hidden="true">🎮</span><b>ガチャ・課金</b><small class="num">月10,000円</small></button>
       </div>
-      <div class="result">
-        <div>
-          <div style="font-weight:700">20年続けると（年4%で増えた場合）</div>
-          <div class="big num" aria-live="polite"><span id="total">0</span><small>万円</small></div>
-          <div class="split">
-            <div><i style="background:var(--gray)"></i>自分で入れたお金　<b class="num" id="paid">0</b>万円</div>
-            <div><i style="background:var(--em)"></i>増えた分　<b class="num" id="gain">0</b>万円</div>
+      <div id="mGuessBox" hidden>
+        <p class="q" id="mQ" style="margin-top:18px"></p>
+        <div class="guess" id="mGuess"></div>
+      </div>
+      <div id="mReveal" hidden>
+        <div class="result">
+          <div>
+            <div style="font-weight:700">20年後（年4%で増えた場合）</div>
+            <div class="big num" aria-live="polite"><span id="total">0</span><small>万円</small></div>
+            <div class="split">
+              <div><i style="background:var(--gray)"></i>自分で入れたお金　<b class="num" id="paid">0</b>万円</div>
+              <div><i style="background:var(--em)"></i>増えた分　<b class="num" id="gain">0</b>万円</div>
+            </div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 400 220" role="img" aria-label="20年間の積み立て額と増えた分のグラフ">
+              <line x1="30" y1="190" x2="390" y2="190" stroke="currentColor" stroke-opacity=".25"/>
+              <path id="aGain" fill="var(--em)"/>
+              <path id="aPaid" fill="var(--gray)"/>
+              <g class="num" font-size="12" fill="currentColor" fill-opacity=".6">
+                <text x="30" y="208">今</text><text x="210" y="208" text-anchor="middle">10年後</text><text x="390" y="208" text-anchor="end">20年後</text>
+              </g>
+            </svg>
           </div>
         </div>
-        <div class="chart">
-          <svg id="cv" viewBox="0 0 400 220" role="img" aria-label="20年間の積み立て額と増えた分のグラフ">
-            <line x1="30" y1="190" x2="390" y2="190" stroke="currentColor" stroke-opacity=".25"/>
-            <path id="aGain" fill="var(--em)"/>
-            <path id="aPaid" fill="var(--gray)"/>
-            <g class="num" font-size="12" fill="currentColor" fill-opacity=".6">
-              <text x="30" y="208">今</text><text x="210" y="208" text-anchor="middle">10年後</text><text x="390" y="208" text-anchor="end">20年後</text>
-            </g>
-          </svg>
-        </div>
+        <div class="res" id="mRes"></div>
       </div>
-      <p class="say" id="say"></p>
       <p class="note">年4%で毎月積み立てた場合の計算です。実際は年によって上がったり下がったりして、元本を下回ることもあります。税金や手数料は入れていません。</p>
     </div>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
@@ -166,16 +164,21 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- ゲーミングPC -->
   <section id="p-pc" class="peek" aria-labelledby="h-pc" hidden>
-    <p class="lead" id="h-pc">同じゲームでも、<br><em>なめらかさ</em>でこんなに違う</p>
-    <p class="sub">動いている丸を、それぞれ何回かタップ（クリック）してみてください。</p>
+    <p class="lead" id="h-pc">なめらかなのは、どっち？<br><em>5問で、目の良さ</em>を試します</p>
+    <p class="sub">2つの丸は同じ動きです。違うのは、画面を書きかえる回数だけ。</p>
     <div class="stage">
-      <div class="hz">
-        <div><h3><span>カクつく画面</span><span class="num">30回/秒</span></h3><canvas id="cvA" aria-label="1秒に30回だけ書きかえる画面"></canvas><p>当たり <b class="num" id="hitA">0</b> / <span class="num" id="tryA">0</span></p></div>
-        <div><h3><span>なめらかな画面</span><span class="num" id="hzB">あなたの画面の最大</span></h3><canvas id="cvB" aria-label="あなたの画面が出せる最大の回数で書きかえる画面"></canvas><p>当たり <b class="num" id="hitB">0</b> / <span class="num" id="tryB">0</span></p></div>
+      <div id="hzPlay">
+        <div class="meta"><span id="hzRound"></span><span id="hzMine"></span></div>
+        <div class="duo">
+          <div><canvas id="cvA" aria-label="Aの画面"></canvas><b>A</b></div>
+          <div><canvas id="cvB" aria-label="Bの画面"></canvas><b>B</b></div>
+        </div>
+        <p class="q" style="margin:14px 0 8px">なめらかなのはどっち？</p>
+        <div class="row"><button class="btn main" data-pick="A" style="flex:1">A</button><button class="btn main" data-pick="B" style="flex:1">B</button></div>
+        <p class="flash" id="hzFlash" aria-live="polite"></p>
       </div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="hzPlay">止める</button><button class="btn" id="hzFast" aria-pressed="false">速くする</button><button class="btn" id="hzReset">数をリセット</button></div>
-      <p class="say" id="hzSay">左は、画面に映っている丸が少し前の位置のままなので、見えているところを押しても外れやすくなります。</p>
-      <p class="note">左は違いがわかりやすいように1秒に30回だけ書きかえています。右は、今見ている画面が出せる最大の回数で動きます（ふつうのスマホやモニターなら60回、ゲーミングモニターなら144回以上）。</p>
+      <div class="res" id="hzRes" hidden></div>
+      <p class="note">なめらかなほうは、今見ている画面が出せる最大の回数で動いています。ふつうのスマホなら1秒に60回、ゲーミングモニターなら144回以上です。</p>
     </div>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
@@ -192,43 +195,41 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- 運動習慣 -->
   <section id="p-exercise" class="peek" aria-labelledby="h-exercise" hidden>
-    <p class="lead" id="h-exercise">1回<em>10分</em>の散歩でも、<br>1年続けると、どこまで行ける？</p>
+    <p class="lead" id="h-exercise">10秒、連打してください。<br>1タップ＝<em>10分の散歩</em>1回です</p>
     <p class="stat">週1日以上は運動したい人が<b>66.6%</b>、実際にやれている人は<b>52.5%</b>（<a href="https://www.mext.go.jp/sports/b_menu/houdou/jsa_00202.html">スポーツ庁 2024年度</a>）</p>
-    <p class="sub">走らなくていいです。時間と回数を動かしてみてください。</p>
+    <p class="sub">10分の散歩でも、積み重なるとどこまで行けるか。指で歩いてみてください。</p>
     <div class="stage">
-      <div class="mv">
+      <div class="tapzone">
         <div>
-          <div class="row" id="mType"><button class="btn" data-m="walk" aria-pressed="true">歩く</button><button class="btn" data-m="run" aria-pressed="false">軽く走る</button></div>
-          <label class="lbl" for="mMin">1回の時間 <b class="num" id="mMinV"></b></label>
-          <input type="range" id="mMin" min="5" max="60" step="5" value="10">
-          <label class="lbl" for="mDay">1週間の回数 <b class="num" id="mDayV"></b></label>
-          <input type="range" id="mDay" min="1" max="7" step="1" value="2">
-          <div class="mini" id="mTot"></div>
+          <div class="meta"><span id="exTime">10.0秒</span><span id="exTaps">0回</span></div>
+          <div class="km num"><span id="exKm">0.0</span><small>km</small></div>
+          <div class="runner"><svg viewBox="0 0 380 215" role="img" aria-label="タップにあわせて歩く人のイラスト">
+            <line id="rnGround" x1="20" y1="196" x2="360" y2="196" stroke="var(--mut)" stroke-width="2" stroke-dasharray="14 10" stroke-linecap="round"/>
+            <ellipse id="rnShadow" cx="190" cy="198" rx="32" ry="4" fill="var(--line)"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path id="rnArmB" stroke="var(--ink)" stroke-width="7" opacity="0.35"/>
+              <path id="rnLegB" stroke="var(--ink)" stroke-width="8" opacity="0.35"/>
+              <path id="rnTorso" stroke="var(--em)" stroke-width="18"/>
+              <path id="rnLegF" stroke="var(--ink)" stroke-width="8"/>
+              <path id="rnArmF" stroke="var(--ink)" stroke-width="7"/>
+            </g>
+            <g id="rnHead">
+              <path id="rnTail1" fill="none" stroke="var(--em)" stroke-width="4" stroke-linecap="round"/>
+              <path id="rnTail2" fill="none" stroke="var(--em)" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+              <circle r="19" fill="var(--bg)"/>
+              <circle r="19" fill="none" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M-18.5 -5 Q0 -14 18 -8" fill="none" stroke="var(--em)" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="9" cy="0" rx="2.4" ry="3.2" fill="var(--ink)"/>
+              <path id="rnMouth" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="rnSweat" d="M-24 -16 q-3 5 0 7 q3 -2 0 -7 Z" fill="#7cc4f0" opacity="0"/>
+            </g>
+          </svg></div>
         </div>
-        <div class="runner"><svg viewBox="0 0 380 215" role="img" aria-label="選んだ運動にあわせて動く人のイラスト">
-          <line id="rnGround" x1="20" y1="196" x2="360" y2="196" stroke="var(--mut)" stroke-width="2" stroke-dasharray="14 10" stroke-linecap="round"/>
-          <ellipse id="rnShadow" cx="190" cy="198" rx="32" ry="4" fill="var(--line)"/>
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path id="rnArmB" stroke="var(--ink)" stroke-width="7" opacity="0.35"/>
-            <path id="rnLegB" stroke="var(--ink)" stroke-width="8" opacity="0.35"/>
-            <path id="rnTorso" stroke="var(--em)" stroke-width="18"/>
-            <path id="rnLegF" stroke="var(--ink)" stroke-width="8"/>
-            <path id="rnArmF" stroke="var(--ink)" stroke-width="7"/>
-          </g>
-          <g id="rnHead">
-            <path id="rnTail1" fill="none" stroke="var(--em)" stroke-width="4" stroke-linecap="round"/>
-            <path id="rnTail2" fill="none" stroke="var(--em)" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
-            <circle r="19" fill="var(--bg)"/>
-            <circle r="19" fill="none" stroke="var(--ink)" stroke-width="3"/>
-            <path d="M-18.5 -5 Q0 -14 18 -8" fill="none" stroke="var(--em)" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="9" cy="0" rx="2.4" ry="3.2" fill="var(--ink)"/>
-            <path id="rnMouth" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="rnSweat" d="M-24 -16 q-3 5 0 7 q3 -2 0 -7 Z" fill="#7cc4f0" opacity="0"/>
-          </g>
-        </svg></div>
+        <button class="tap" id="exTap">スタート</button>
       </div>
-      <p class="say" id="mSay"></p>
-      <p class="note">距離は、歩く速さを時速4km、軽く走る速さを時速8kmとした目安です。山手線1周は約35km、東京〜大阪は新幹線の線路で約550kmとして計算しています。</p>
+      <ul class="miles" id="exMiles"></ul>
+      <div class="res" id="exRes" hidden></div>
+      <p class="note">10分の散歩を、時速4km（約0.67km）として計算しています。距離はおおよその目安です。</p>
     </div>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
@@ -245,23 +246,17 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- 家計簿 -->
   <section id="p-kakeibo" class="peek" aria-labelledby="h-kakeibo" hidden>
-    <p class="lead" id="h-kakeibo">分けるのは<em>3つだけ</em>。<br>1回2タップで、何が見えてくる？</p>
+    <p class="lead" id="h-kakeibo">あなたのお金は、<br><em>どこに消えている</em>タイプ？</p>
     <p class="stat">家計簿をつけている人は<b>30.6%</b>。やめた・つけない理由のいちばんは「面倒で手間」の<b>60.4%</b>（<a href="https://money.it-trend.jp/reports/household/expenses/17-0001">ITトレンドMoney 2025年</a>）</p>
-    <p class="sub">曜日と種類を選んで、金額を押してみてください。月と火は例として入っています。</p>
+    <p class="sub">5問だけ。いちばん近いものを、直感で選んでください。</p>
     <div class="stage">
-      <div class="kk">
-        <div>
-          <div class="days" id="kDays"></div>
-          <div class="cats" id="kCats"></div>
-          <div class="amts" id="kAmts"></div>
-          <div class="row" style="margin-top:10px"><button class="btn" id="kUndo">1つ戻す</button><button class="btn" id="kReset">全部消す</button></div>
-        </div>
-        <div>
-          <div class="wk" id="kWeek"></div>
-          <div class="bars" id="kSplit"></div>
-        </div>
+      <div id="kQuiz">
+        <div class="meta"><span id="kNo"></span><span>お金の使い方診断</span></div>
+        <p class="q" id="kQ"></p>
+        <div class="ch3" id="kOpts"></div>
       </div>
-      <p class="say" id="kSay"></p>
+      <div class="res" id="kRes" hidden></div>
+      <p class="note">遊びの診断です。家計簿をつけると、ほんとうのタイプがわかります。</p>
     </div>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
@@ -278,18 +273,20 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- 防災の備え -->
   <section id="p-bousai" class="peek" aria-labelledby="h-bousai" hidden>
-    <p class="lead" id="h-bousai">地震で、夜に<em>停電と断水</em>。<br>今の家で、何時間しのげる？</p>
+    <p class="lead" id="h-bousai">夜10時、大きな揺れで<em>停電</em>。<br>あなたは朝まで乗り切れる？</p>
     <p class="stat">20代で防災は必要だと感じている人は<b>64%</b>、家で備えができている人は<b>26%</b>（<a href="https://www.cross-m.co.jp/news/release/20260818">クロス・マーケティング 2026年</a>）</p>
-    <p class="sub">今、家にあるものを押してみてください。</p>
+    <p class="sub">5つの場面で、どうするかを選んでください。正解は1つとは限りません。</p>
     <div class="night" id="night">
-      <p class="q">家にあるもの</p>
-      <div class="items" id="items"></div>
-      <p style="margin:0;color:#9fb0c0">困らずにしのげた時間</p>
-      <p class="big num" id="hours">0時間</p>
-      <div class="tline" id="tline"></div>
-      <ul class="evlist" id="evlist"></ul>
+      <div id="bPlay">
+        <div class="meta"><span id="bClock"></span><span class="batt">スマホ <i id="bBatt"></i> <span id="bPct"></span></span></div>
+        <p class="scene" id="bScene"></p>
+        <div class="ch3" id="bOpts"></div>
+        <div class="out" id="bOut" hidden></div>
+        <button class="btn" id="bNext" hidden>次へ</button>
+      </div>
+      <div class="res" id="bRes" hidden></div>
     </div>
-    <p class="note">時間は、わかりやすくするための一例です。実際は季節や住んでいる場所、家族の人数で変わります。</p>
+    <p class="note">物語は、わかりやすくするための一例です。実際の災害では、自治体の案内にしたがってください。</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>水は1人1日3リットル</b><p>飲み水と料理に使う水の目安です。3日分なら2リットルのペットボトル5本くらいです。</p></div>
@@ -305,21 +302,19 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- 海外旅行 -->
   <section id="p-travel" class="peek" aria-labelledby="h-travel" hidden>
-    <p class="lead" id="h-travel">ソウルまでの飛行時間は、<br>新幹線の東京→博多より<em>短い</em></p>
+    <p class="lead" id="h-travel">ルーレットを回して、<br>行き先の<em>飛行時間</em>を当ててください</p>
     <p class="stat">大学生の<b>約8割</b>は海外旅行に行きたい。でも、行ったことがあるのは<b>約5割</b>（<a href="https://www.travelvoice.jp/20260805-160268">日本旅行業協会 2026年</a>）</p>
-    <p class="sub">行ってみたい場所を選んでみてください。</p>
+    <p class="sub">思っているより近い国、意外と多いです。</p>
     <div class="stage">
-      <p class="q">東京から飛行機で</p>
-      <div class="row" id="trDest"></div>
-      <div class="fly" id="trFly" style="margin-top:14px"></div>
-      <p class="say" id="trSay"></p>
-      <p class="q" style="margin-top:22px">旅費、毎月いくら貯めれば届く？</p>
-      <label class="lbl" for="trTot">旅費の合計 <b class="num" id="trTotV"></b></label>
-      <input type="range" id="trTot" min="30000" max="300000" step="5000" value="80000">
-      <label class="lbl" for="trMon">何か月後に行く？ <b class="num" id="trMonV"></b></label>
-      <input type="range" id="trMon" min="1" max="12" step="1" value="6">
-      <div class="mini" id="trOut"></div>
-      <p class="note">飛行時間は東京から直行便で行くときのおおよその目安で、空港や便によって変わります。実際は、空港までの移動や手続きの時間もかかります。旅費（航空券・宿・現地で使うお金）は行き先や時期で大きく変わるので、例として動かしてみてください。</p>
+      <div class="meta"><span>東京から直行便で</span><span id="trScore">当たり 0 / 0</span></div>
+      <div class="wheel" id="trWheel">？</div>
+      <div class="row" style="margin-top:10px"><button class="btn main" id="trSpin" style="flex:1">ルーレットを回す</button></div>
+      <div id="trAsk" hidden>
+        <p class="q" style="margin:16px 0 0">飛行時間は、どれくらい？</p>
+        <div class="ch3" id="trOpts"></div>
+      </div>
+      <div class="res" id="trRes" hidden></div>
+      <p class="note">飛行時間は東京から直行便で行くときのおおよその目安で、空港や便、季節によって変わります。</p>
     </div>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
@@ -336,27 +331,30 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 
   <!-- 臓器提供 -->
   <section id="p-organ" class="peek" aria-labelledby="h-organ" hidden>
-    <p class="lead" id="h-organ">意思を書く欄は、<br><em>もう持っているカード</em>にあるかもしれません</p>
+    <p class="lead" id="h-organ">臓器提供の意思表示、<br><em>3問</em>だけ答えてみてください</p>
     <p class="stat">提供したいと思っている人は<b>42.4%</b>、実際に意思を表示している人は<b>19.9%</b>（<a href="https://www.mhlw.go.jp/web_magazine/feature/20261001.html">内閣府 2025年7月調査</a>）</p>
-    <p class="sub">今持っているものを押してみてください。書く場所がわかります。</p>
+    <p class="sub">知らなくても大丈夫です。このページは、どの意思もすすめていません。</p>
     <div class="stage">
-      <p class="q">選べる意思は3つ。「提供しない」も、大切な意思表示です。</p>
-      <div class="three">
-        <div><span class="num">1</span>脳死後と、心臓が止まった死後のどちらでも提供する</div>
-        <div><span class="num">2</span>心臓が止まった死後に限り提供する</div>
-        <div><span class="num">3</span>提供しない</div>
+      <div id="ogQuiz">
+        <div class="meta"><span id="ogNo"></span><span id="ogScore"></span></div>
+        <p class="q" id="ogQ"></p>
+        <div class="ch3" id="ogOpts"></div>
+        <p class="say" id="ogSay" hidden></p>
+        <button class="btn" id="ogNext" hidden>次へ</button>
       </div>
-      <p class="q">持っているもの</p>
-      <div class="row" id="ogPick"></div>
-      <div class="cards" id="ogCards"></div>
-      <p class="say" id="ogSay"></p>
-      <p class="note">カードの絵は、書く欄の場所を伝えるためのイメージです。実際の見た目とは違います。</p>
+      <div id="ogEnd" hidden>
+        <p class="q">持っているものを押すと、書く欄の場所が出ます。</p>
+        <div class="row" id="ogPick"></div>
+        <div class="cards" id="ogCards"></div>
+        <p class="say" id="ogEndSay"></p>
+        <p class="note">カードの絵は、書く欄の場所を伝えるためのイメージです。実際の見た目とは違います。</p>
+      </div>
     </div>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
-      <div class="fact"><b>「提供しない」も意思表示</b><p>書いておけば、その意思が守られます。どちらかをすすめるものではありません。</p></div>
-      <div class="fact"><b>あとから書き直せる</b><p>気持ちが変わったら、取消線で消して書き直せます。いちばん新しい日付のものが使われます。</p></div>
+      <div class="fact"><b>「提供する」は15歳以上から</b><p>「提供する」意思は15歳以上で有効です。「提供しない」意思は、年齢に関係なく有効です。</p></div>
       <div class="fact"><b>家族の迷いを減らせる</b><p>本人の意思がわからないと、家族が代わりに決めることになります。書いて伝えておくと、家族が迷わずにすみます。</p></div>
+      <div class="fact"><b>インターネットでも登録できる</b><p>カードに書くほかに、日本臓器移植ネットワークのサイトから登録することもできます。</p></div>
     </div>
     <p class="honest">正直に言うと：迷っているあいだは、決めないままでもかまいません。このページは、どの意思もすすめていません。</p>
     <div class="go">
@@ -379,8 +377,7 @@ input[type=range]{width:100%;height:40px;accent-color:#00a86b}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const yen = v => Math.round(v).toLocaleString() + "円";
-const DAYS = ["月","火","水","木","金","土","日"];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* テーマの切り替え */
 const IDS = ["money","pc","exercise","kakeibo","bousai","travel","organ"];
@@ -390,18 +387,17 @@ function show(t, scroll){
   cur = t;
   IDS.forEach(k => $("p-" + k).hidden = k !== t);
   document.querySelectorAll("#shelf .card").forEach(c => c.setAttribute("aria-current", String(c.dataset.t === t)));
-  if (t === "pc") sizeCv();
+  if (t === "pc") hzSize();
   if (scroll) $("p-" + t).scrollIntoView({behavior: reduce ? "auto" : "smooth"});
 }
 $("shelf").addEventListener("click", e => {
   const c = e.target.closest(".card"); if (!c) return;
-  const t = c.dataset.t;
-  try { history.replaceState(null, "", "#" + t); } catch (err) {}
-  show(t, true);
+  try { history.replaceState(null, "", "#" + c.dataset.t); } catch (err) {}
+  show(c.dataset.t, true);
 });
 addEventListener("hashchange", () => show(location.hash.slice(1), true));
 
-/* 資産形成 */
+/* ───── 資産形成：予想して答え合わせ ───── */
 {
 const YEARS = 20, R = 0.04 / 12;
 const series = m => { const pts = []; let v = 0; for (let i = 0; i <= YEARS * 12; i++){ if (i) v = v * (1 + R) + m; pts.push({paid: m * i, val: v}); } return pts; };
@@ -412,12 +408,39 @@ function area(pts, key, max, p){
   shown.forEach((q, i) => d += `L${(x0 + W * i / n).toFixed(1)},${(y0 - H * q[key] / max).toFixed(1)}`);
   return d + `L${(x0 + W * (shown.length - 1) / n).toFixed(1)},${y0}Z`;
 }
-const man = y => (y / 10000).toFixed(0);
-let raf;
-function run(btn){
-  document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", b === btn));
-  const m = +btn.dataset.m, pts = series(m), end = pts[pts.length - 1], max = Math.max(1, end.val) * 1.05;
-  $("say").textContent = `${btn.dataset.n}を20年。入れたお金は${man(end.paid)}万円で、増えた分が約${man(end.val - end.paid)}万円。合わせると、15万円の旅行なら約${Math.floor(end.val / 150000)}回分です。`;
+const man = y => Math.round(y / 10000);
+let pick = null, raf;
+function choose(btn){
+  pick = btn;
+  document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  const m = +btn.dataset.m, pts = series(m), end = pts[pts.length - 1];
+  const paid = man(end.paid), val = man(end.val);
+  const cands = [{v: paid, k: "paid"}, {v: Math.round(val * 0.8), k: "low"}, {v: val, k: "ok"}, {v: Math.round(val * 1.6), k: "high"}];
+  $("mQ").textContent = `${btn.dataset.n}（月${m.toLocaleString()}円）を20年。いくらになると思う？`;
+  $("mGuess").innerHTML = shuffle(cands).map(c => `<button class="opt" data-k="${c.k}">${c.v.toLocaleString()}万円</button>`).join("");
+  $("mGuessBox").hidden = false; $("mReveal").hidden = true;
+  $("mGuessBox").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "nearest"});
+}
+const VERDICT = {
+  paid: ["🐢", "慎重派の予想", "入れたお金がそのまま残る、と考えたあなたは堅実です。でも20年あると、増えた分が積み重なります。"],
+  low: ["🙂", "ちょっと控えめ", "惜しい！ 実際は、予想より少し多くなります。増えた分が、さらに増えていくからです。"],
+  ok: ["🎯", "ぴったり正解", "すごい、勘がいいです。増えた分がまた増える「複利」の感覚が、もう身についています。"],
+  high: ["🚀", "夢がある予想", "実際はもう少し少なめです。それでも、入れたお金よりはしっかり多くなっています。"]
+};
+function reveal(k){
+  const m = +pick.dataset.m, pts = series(m), end = pts[pts.length - 1], max = end.val * 1.05;
+  document.querySelectorAll("#mGuess .opt").forEach(b => { b.disabled = true; b.classList.toggle("is-ok", b.dataset.k === "ok"); b.classList.toggle("is-ng", b.dataset.k === k && k !== "ok"); });
+  $("mReveal").hidden = false;
+  const [emo, title, body] = VERDICT[k], v = end.val;
+  const things = [
+    ["✈️", "15万円の旅行", Math.floor(v / 150000) + "回"],
+    ["🖥️", "20万円のゲーミングPC", Math.floor(v / 200000) + "台"],
+    ["🏠", "家賃6万円", Math.floor(v / 60000) + "か月分"],
+    ["🍜", "1杯1,000円のラーメン", Math.floor(v / 1000).toLocaleString() + "杯"]
+  ];
+  $("mRes").innerHTML = `<div class="emo">${emo}</div><h3>${title}</h3><p>${body}</p>
+    <div class="mini">${things.map(t => `<div>${t[0]} ${t[1]}<b class="num">${t[2]}</b></div>`).join("")}</div>
+    <p class="one">ほかの出費でも試せます。上の4つから、別のものを押してみてください。</p>`;
   cancelAnimationFrame(raf);
   const t0 = performance.now(), dur = reduce ? 0 : 1400;
   const step = now => {
@@ -425,70 +448,94 @@ function run(btn){
     $("aPaid").setAttribute("d", area(pts, "paid", max, e));
     $("aGain").setAttribute("d", area(pts, "val", max, e));
     const q = pts[Math.round((pts.length - 1) * e)];
-    $("total").textContent = Number(man(q.val)).toLocaleString();
+    $("total").textContent = man(q.val).toLocaleString();
     $("paid").textContent = man(q.paid); $("gain").textContent = man(q.val - q.paid);
     if (p < 1) raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
+  $("mReveal").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "nearest"});
 }
-$("picks").addEventListener("click", e => { const b = e.target.closest(".pick"); if (b) run(b); });
-run(document.querySelector('.pick[aria-pressed="true"]'));
+$("picks").addEventListener("click", e => { const b = e.target.closest(".pick"); if (b) choose(b); });
+$("mGuess").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b && !b.disabled) reveal(b.dataset.k); });
 }
 
-/* ゲーミングPC */
+/* ───── ゲーミングPC：なめらかさ見抜きテスト ───── */
 const cA = $("cvA"), cB = $("cvB");
-let playing = !reduce, speed = 1, tPrev = performance.now(), pos = 0, lastA = -1, posA = 0;
-const hits = {A:[0,0], B:[0,0]};
-function sizeCv(){ for (const c of [cA, cB]) { const r = c.getBoundingClientRect(); if (!r.width) continue; c.width = r.width * devicePixelRatio; c.height = r.height * devicePixelRatio; } drawBall(cA, posA); drawBall(cB, pos); }
-const ballX = (c, p) => { const r = 16 * devicePixelRatio; return r + (c.width - 2 * r) * (0.5 - 0.5 * Math.cos(p)); };
-function drawBall(c, p){
+const LOWS = [10, 20, 30, 40, 50];
+let hz = { round: 0, smooth: "A", correct: 0, best: 0, wait: false, myHz: 60 };
+let frames = 0, fpsT = performance.now(), fpsList = [];
+function hzSize(){ for (const c of [cA, cB]) { const r = c.getBoundingClientRect(); if (r.width) { c.width = r.width * devicePixelRatio; c.height = r.height * devicePixelRatio; } } }
+function drawBall(c, t){
   const x = c.getContext("2d"), W = c.width, H = c.height, d = devicePixelRatio;
   if (!W) return;
   x.fillStyle = "#0b0f0d"; x.fillRect(0, 0, W, H);
   x.strokeStyle = "#1f3a2d"; x.lineWidth = d;
-  for (let i = 1; i < 8; i++){ x.beginPath(); x.moveTo(W * i / 8, 0); x.lineTo(W * i / 8, H); x.stroke(); }
-  x.fillStyle = "#2fd193"; x.beginPath(); x.arc(ballX(c, p), H / 2, 16 * d, 0, 7); x.fill();
+  for (let i = 1; i < 6; i++){ x.beginPath(); x.moveTo(W * i / 6, 0); x.lineTo(W * i / 6, H); x.stroke(); }
+  const r = 13 * d, ph = (t * 0.75) % 2, u = ph < 1 ? ph : 2 - ph;
+  x.fillStyle = "#2fd193"; x.beginPath(); x.arc(r + (W - 2 * r) * u, H * 0.58, r, 0, 7); x.fill();
 }
-let frames = 0, fpsT = performance.now();
-function loop(now){
-  const dt = Math.min(now - tPrev, 50); tPrev = now;
-  if (cur === "pc") {
-    if (playing) pos += dt / 1000 * 2.4 * speed;
-    drawBall(cB, pos);
-    const f = Math.floor(now / (1000 / 30));
-    if (f !== lastA) { lastA = f; posA = pos; drawBall(cA, posA); }
+function hzNewRound(){
+  hz.smooth = Math.random() < 0.5 ? "A" : "B"; hz.wait = false;
+  $("hzRound").textContent = `第${hz.round + 1}問 / ${LOWS.length}`;
+  $("hzFlash").textContent = "";
+  document.querySelectorAll("[data-pick]").forEach(b => b.disabled = false);
+}
+const TITLES = [
+  [5, "🦅", "プロゲーマーの目", "ほぼ見分けのつかない差まで見抜きました。ゲーミングモニターを見たら、もう戻れないかもしれません。"],
+  [3, "🎮", "ゲーマーの目", "かなり細かい差まで見えています。動きの速いゲームほど、この差が効いてきます。"],
+  [1, "👀", "なんとなくわかる目", "大きな差ならわかる、というふつうの目です。でも、ゲーミングモニターの差は、この画面よりもっと大きいです。"],
+  [0, "🕊️", "どっちもなめらかに見える、平和な目", "見分けられなくても大丈夫。スマホの画面では差が小さく、動きの速い場面でこそはっきりわかります。"]
+];
+function hzAnswer(p){
+  if (hz.wait) return; hz.wait = true;
+  document.querySelectorAll("[data-pick]").forEach(b => b.disabled = true);
+  const low = LOWS[hz.round], ok = p === hz.smooth;
+  if (ok) { hz.correct++; hz.best = Math.max(hz.best, low); }
+  const other = hz.smooth === "A" ? "B" : "A";
+  $("hzFlash").textContent = `${ok ? "⭕ 正解！" : "❌ 残念！"} ${hz.smooth}が1秒に約${hz.myHz}回、${other}は${low}回でした。`;
+  setTimeout(() => {
+    hz.round++;
+    if (hz.round < LOWS.length) return hzNewRound();
+    $("hzPlay").hidden = true;
+    const [, emo, title, body] = TITLES.find(t => hz.correct >= t[0]);
+    const x = (144 / hz.myHz).toFixed(1);
+    $("hzRes").innerHTML = `<div class="emo">${emo}</div><h3>${title}</h3><p>${hz.correct} / ${LOWS.length}問 正解。${hz.best ? `「1秒に${hz.best}回と${hz.myHz}回」の差まで見抜けました。` : ""}</p><p>${body}</p>
+      <p class="one">この画面は1秒に約${hz.myHz}回。ゲーミングモニターは144回以上なので、その約${x}倍なめらかです。</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="hzAgain">もう一度</button></div>`;
+    $("hzRes").hidden = false;
+    $("hzAgain").addEventListener("click", () => { hz.round = 0; hz.correct = 0; hz.best = 0; $("hzRes").hidden = true; $("hzPlay").hidden = false; hzSize(); hzNewRound(); });
+  }, 1500);
+}
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => hzAnswer(b.dataset.pick)));
+function hzLoop(now){
+  if (cur === "pc" && !$("hzPlay").hidden) {
+    const t = now / 1000, low = LOWS[Math.min(hz.round, LOWS.length - 1)], tq = Math.floor(t * low) / low;
+    drawBall(hz.smooth === "A" ? cA : cB, t);
+    drawBall(hz.smooth === "A" ? cB : cA, tq);
     frames++;
-    if (now - fpsT > 1000) { const hz = Math.round(frames * 1000 / (now - fpsT) / 10) * 10; if (hz >= 50) $("hzB").textContent = `約${hz}回/秒`; frames = 0; fpsT = now; }
+    if (now - fpsT > 500) { fpsList.push(frames * 1000 / (now - fpsT)); if (fpsList.length > 6) fpsList.shift(); const f = Math.max(...fpsList); hz.myHz = f > 100 ? Math.round(f / 10) * 10 : 60; $("hzMine").textContent = `この画面：約${hz.myHz}回/秒`; frames = 0; fpsT = now; }
   } else { frames = 0; fpsT = now; }
-  requestAnimationFrame(loop);
+  requestAnimationFrame(hzLoop);
 }
-function tap(c, key, e){
-  const r = c.getBoundingClientRect(), d = devicePixelRatio;
-  const x = (e.clientX - r.left) * d, y = (e.clientY - r.top) * d;
-  const hit = Math.hypot(x - ballX(c, pos), y - c.height / 2) < 26 * d;
-  hits[key][1]++; if (hit) hits[key][0]++;
-  $("hit" + key).textContent = hits[key][0]; $("try" + key).textContent = hits[key][1];
-  const [a, ta] = hits.A, [b, tb] = hits.B;
-  if (ta >= 3 && tb >= 3) $("hzSay").textContent = b / tb > a / ta ? "なめらかな画面のほうが当てやすかったはずです。対戦ゲームで「当てやすい」「見やすい」と言われるのは、この差です。" : "今回は差が出ませんでした。「速くする」を押すと、違いがわかりやすくなります。";
-}
-cA.addEventListener("pointerdown", e => tap(cA, "A", e));
-cB.addEventListener("pointerdown", e => tap(cB, "B", e));
-$("hzPlay").textContent = playing ? "止める" : "動かす";
-$("hzPlay").addEventListener("click", () => { playing = !playing; $("hzPlay").textContent = playing ? "止める" : "動かす"; });
-$("hzFast").addEventListener("click", () => { speed = speed === 1 ? 2.2 : 1; $("hzFast").textContent = speed === 1 ? "速くする" : "元の速さ"; $("hzFast").setAttribute("aria-pressed", String(speed !== 1)); });
-$("hzReset").addEventListener("click", () => { hits.A = [0,0]; hits.B = [0,0]; ["hitA","tryA","hitB","tryB"].forEach(k => $(k).textContent = 0); });
-new ResizeObserver(sizeCv).observe(cB);
-requestAnimationFrame(loop);
+new ResizeObserver(hzSize).observe(cB);
+hzNewRound();
+requestAnimationFrame(hzLoop);
 
-/* 運動習慣 */
-const RN = {type:"walk", p:0.6, off:0};
+/* ───── 運動：10秒連打 ───── */
+const KM = 4 * 10 / 60;
+const MILES = [
+  {km: 5, t: "皇居1周", e: "🏯"}, {km: 34.5, t: "山手線1周", e: "🚃"}, {km: 42.195, t: "フルマラソン", e: "🏃"},
+  {km: 107.5, t: "箱根駅伝の往路", e: "🎽"}, {km: 366, t: "東京→名古屋", e: "🏙️"}, {km: 553, t: "東京→新大阪", e: "🏯"}
+];
+const ex = {state: "idle", taps: 0, t0: 0, last: [], timer: 0};
+const RN = {p: 0.6, off: 0, speed: 0};
 const RD = Math.PI / 180;
 const rpt = (x, y, L, a) => [x + L * Math.sin(a * RD), y + L * Math.cos(a * RD)];
 const rlimb = (x, y, L1, a1, L2, a2) => { const k = rpt(x, y, L1, a1), e = rpt(k[0], k[1], L2, a2); return `M${x} ${y}L${k[0].toFixed(1)} ${k[1].toFixed(1)}L${e[0].toFixed(1)} ${e[1].toFixed(1)}`; };
 const rleg = (hx, hy, ph, amp) => { const a = amp * Math.sin(ph); return rlimb(hx, hy, 32, a, 32, a - (15 + (amp + 20) * Math.max(0, Math.cos(ph)))); };
 const rarm = (sx, sy, ph, amp) => { const a = -amp * Math.sin(ph); return rlimb(sx, sy, 24, a, 22, a + 75); };
 function drawRunner(){
-  const run = RN.type === "run", p = RN.p, amp = run ? 38 : 22, bob = (run ? 4 : 2) * Math.cos(2 * p);
+  const run = RN.speed > 5, p = RN.p, amp = run ? 38 : 22, bob = (run ? 4 : 2) * Math.cos(2 * p);
   const hx = 186, hy = 128 - bob, sx = hx + (run ? 12 : 5), sy = hy - 42;
   $("rnTorso").setAttribute("d", `M${hx} ${hy}L${sx} ${sy}`);
   $("rnLegF").setAttribute("d", rleg(hx, hy, p, amp));
@@ -500,129 +547,233 @@ function drawRunner(){
   const w = run ? 6 : 2.5, len = run ? 20 : 12, y1 = -6 + w * Math.sin(p * 2), y2 = -1 + w * Math.sin(p * 2 + 1.2);
   $("rnTail1").setAttribute("d", `M-18 -6 Q${-18 - len / 2} ${(-8 + y1).toFixed(1)} ${-18 - len} ${y1.toFixed(1)}`);
   $("rnTail2").setAttribute("d", `M-18 -5 Q${-18 - len / 2} ${(-2 + y2).toFixed(1)} ${-16 - len} ${(y2 + 3).toFixed(1)}`);
-  const sw = run && !reduce ? Math.max(0, Math.sin(p * 0.5)) : 0;
-  $("rnSweat").setAttribute("opacity", sw.toFixed(2));
+  $("rnSweat").setAttribute("opacity", run ? Math.max(0, Math.sin(p * 0.5)).toFixed(2) : "0");
   $("rnMouth").setAttribute("d", run ? "M11 9 L17 9 L14 12.5 Z" : "M11 10 Q14 12 17 9");
   $("rnGround").setAttribute("stroke-dashoffset", RN.off.toFixed(1));
   $("rnShadow").setAttribute("rx", (30 + bob).toFixed(1));
 }
+function renderMiles(km){
+  const next = MILES.findIndex(m => m.km > km);
+  const show = MILES.slice(0, Math.max(3, next + 2));
+  $("exMiles").innerHTML = show.map(m => `<li class="${km >= m.km ? "on" : ""}"><span>${km >= m.km ? "✓" : m.e}</span><span>${m.t}</span><span class="num">${m.km}km</span></li>`).join("");
+}
+function exEnd(){
+  ex.state = "done"; clearInterval(ex.timer);
+  $("exTap").disabled = true; $("exTap").textContent = "おしまい";
+  const km = ex.taps * KM, done = MILES.filter(m => km >= m.km).pop(), next = MILES.find(m => m.km > km);
+  const weeks = Math.ceil(ex.taps / 2), months = Math.max(1, Math.round(weeks / 4.3));
+  const title = !done ? ["🌱", "歩き出しました"] : done.km >= 42 ? ["🏅", `${done.t}を突破`] : ["🎉", `${done.t}を突破`];
+  $("exRes").innerHTML = `<div class="emo">${title[0]}</div><h3>${title[1]}</h3>
+    <p>${ex.taps}回タップで、約${km.toFixed(1)}km。${next ? `次の「${next.t}」まで、あと${(next.km - km).toFixed(1)}kmです。` : ""}</p>
+    <p class="one">10分の散歩を週2回なら、これは約${months}か月分。${months >= 6 ? "半年続けるだけで、ここまで来られます。" : "数か月続けるだけで、ここまで来られます。"}</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="exAgain">もう1回</button></div>`;
+  $("exRes").hidden = false;
+  $("exAgain").addEventListener("click", exReset);
+}
+function exReset(){
+  ex.state = "idle"; ex.taps = 0; ex.last = [];
+  $("exTap").disabled = false; $("exTap").textContent = "スタート";
+  $("exTime").textContent = "10.0秒"; $("exTaps").textContent = "0回"; $("exKm").textContent = "0.0";
+  $("exRes").hidden = true; renderMiles(0);
+}
+$("exTap").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  if (ex.state === "done") return;
+  if (ex.state === "idle") {
+    ex.state = "run"; ex.t0 = performance.now(); $("exTap").textContent = "歩く！";
+    ex.timer = setInterval(() => {
+      const left = Math.max(0, 10 - (performance.now() - ex.t0) / 1000);
+      $("exTime").textContent = left.toFixed(1) + "秒";
+      if (!left) exEnd();
+    }, 50);
+    return;
+  }
+  ex.taps++; ex.last.push(performance.now());
+  const km = ex.taps * KM;
+  $("exTaps").textContent = ex.taps + "回"; $("exKm").textContent = km.toFixed(1);
+  renderMiles(km);
+});
+$("exTap").addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); $("exTap").dispatchEvent(new PointerEvent("pointerdown")); } });
 let rnPrev = performance.now();
 function runLoop(now){
   const dt = Math.min(now - rnPrev, 50) / 1000; rnPrev = now;
-  if (cur === "exercise") { const sp = RN.type === "run" ? 6 : 3.6; RN.p += sp * dt; RN.off += sp * 16 * dt; drawRunner(); }
+  if (cur === "exercise") {
+    ex.last = ex.last.filter(t => now - t < 1000);
+    const target = ex.state === "run" ? Math.min(9, 1.5 + ex.last.length * 0.8) : 1.2;
+    RN.speed += (target - RN.speed) * Math.min(1, dt * 5);
+    RN.p += RN.speed * dt; RN.off += RN.speed * 16 * dt; drawRunner();
+  }
   requestAnimationFrame(runLoop);
 }
-function renderMove(){
-  const m = +$("mMin").value, d = +$("mDay").value, kmh = RN.type === "run" ? 8 : 4;
-  $("mMinV").textContent = m + "分"; $("mDayV").textContent = d + "回";
-  const yearMin = m * d * 52, km = yearMin / 60 * kmh;
-  $("mTot").innerHTML = `<div>1週間<b class="num">${m * d}分</b></div><div>1年で<b class="num">${Math.round(yearMin / 60)}時間</b></div><div>1年の距離<b class="num">約${Math.round(km)}km</b></div>`;
-  const loops = km / 35, osaka = km / 550;
-  const verb = RN.type === "run" ? "走って" : "歩いて";
-  $("mSay").textContent = osaka >= 1
-    ? `1年で約${Math.round(km)}km。東京から大阪まで${verb}行けて、まだ${Math.round(km - 550)}km余ります。`
-    : loops >= 1
-      ? `1年で約${Math.round(km)}km。山手線を${Math.floor(loops)}周できる距離です。東京〜大阪の${Math.round(osaka * 100)}%まで来ています。`
-      : `1年で約${Math.round(km)}km。山手線1周の${Math.round(loops * 100)}%です。回数を1回増やすだけで、ぐっと伸びます。`;
-}
-$("mType").addEventListener("click", e => {
-  const b = e.target.closest("[data-m]"); if (!b) return;
-  RN.type = b.dataset.m;
-  document.querySelectorAll("#mType [data-m]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  drawRunner(); renderMove();
-});
-["mMin","mDay"].forEach(id => $(id).addEventListener("input", renderMove));
-drawRunner(); renderMove();
+drawRunner(); renderMiles(0);
 if (!reduce) requestAnimationFrame(runLoop);
 
-/* 家計簿 */
-const KC = [{k:"food", t:"食費", c:"#00a86b"}, {k:"fun", t:"遊び", c:"#e85d8a"}, {k:"etc", t:"その他", c:"#8a9690"}];
-const AM = [300, 500, 1000, 3000];
-let kDay = 2, kCat = "food", taps = 0, sample = true;
-let log = [{d:0,k:"food",a:500},{d:0,k:"fun",a:1000},{d:1,k:"food",a:300},{d:1,k:"etc",a:500}];
-$("kDays").innerHTML = DAYS.map((n, i) => `<button data-d="${i}" aria-pressed="false">${n}</button>`).join("");
-$("kCats").innerHTML = KC.map(c => `<button class="cat" data-k="${c.k}" aria-pressed="false">${c.t}</button>`).join("");
-$("kAmts").innerHTML = AM.map(a => `<button class="amt" data-a="${a}">${a.toLocaleString()}円</button>`).join("");
-function renderKakei(){
-  document.querySelectorAll("#kDays button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.d === kDay)));
-  document.querySelectorAll(".cat").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === kCat)));
-  const day = DAYS.map((_, i) => KC.map(c => log.filter(x => x.d === i && x.k === c.k).reduce((s, x) => s + x.a, 0)));
-  const mx = Math.max(3000, ...day.map(r => r.reduce((s, v) => s + v, 0)));
-  $("kWeek").innerHTML = day.map((r, i) => `<div><div class="c">${r.map((v, j) => `<i style="height:${v / mx * 100}%;background:${KC[j].c}"></i>`).join("")}</div><span>${DAYS[i]}</span></div>`).join("");
-  const tot = KC.map(c => log.filter(x => x.k === c.k).reduce((s, x) => s + x.a, 0)), all = tot.reduce((s, v) => s + v, 0);
-  $("kSplit").innerHTML = KC.map((c, j) => `<div class="bar"><span>${c.t}</span><i style="width:${all ? tot[j] / all * 100 : 0}%;background:${c.c}"></i><b class="num">${yen(tot[j])}</b></div>`).join("") + `<div class="bar"><span><b>合計</b></span><span></span><b class="num">${yen(all)}</b></div>`;
-  const top = all ? KC[tot.indexOf(Math.max(...tot))].t : "";
-  $("kSay").textContent = sample ? "1回の記録は、種類と金額の2タップです。水曜日に何か入れてみてください。"
-    : !all ? "空になりました。金額を押すと記録されます。"
-    : `いちばん多いのは「${top}」。これが見えるだけで、家計簿のいちばんの目的は果たせています。ここまで${taps}タップでした。`;
-}
-$("kDays").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { kDay = +b.dataset.d; taps++; renderKakei(); } });
-$("kCats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (b) { kCat = b.dataset.k; taps++; renderKakei(); } });
-$("kAmts").addEventListener("click", e => { const b = e.target.closest(".amt"); if (b) { log.push({d:kDay, k:kCat, a:+b.dataset.a}); taps++; sample = false; renderKakei(); } });
-$("kUndo").addEventListener("click", () => { log.pop(); sample = false; renderKakei(); });
-$("kReset").addEventListener("click", () => { log = []; taps = 0; sample = false; renderKakei(); });
-renderKakei();
-
-/* 防災の備え */
-const ITEMS = [{k:"light",t:"懐中電灯・ランタン"},{k:"batt",t:"モバイルバッテリー"},{k:"food",t:"非常食・保存食"},{k:"water",t:"ペットボトルの水"},{k:"toilet",t:"簡易トイレ"},{k:"radio",t:"ラジオ"},{k:"stove",t:"カセットコンロ"}];
-const EVENTS = [
-  {h:1, k:"light", bad:"真っ暗で、足元もトイレも見えない", good:"明かりがあるので、家の中を安全に動ける"},
-  {h:4, k:"toilet", bad:"断水でトイレの水が流せない", good:"簡易トイレで、がまんせずにすむ"},
-  {h:10, k:"batt", bad:"スマホの電池が切れて、家族と連絡がとれない", good:"スマホを充電できて、連絡がとれる"},
-  {h:16, k:"food", bad:"お店が閉まっていて、食べるものがない", good:"保存食で、おなかを満たせる"},
-  {h:24, k:"water", bad:"水道が止まっていて、飲む水がない", good:"置いておいた水で、しのげる"},
-  {h:36, k:"radio", bad:"スマホもつながりにくく、給水の場所がわからない", good:"ラジオで、給水の場所や回復の見通しがわかる"},
-  {h:54, k:"stove", bad:"温かいものが食べられず、体が冷える", good:"お湯を沸かして、温かいものが食べられる"}
+/* ───── 家計簿：お金の使い方診断 ───── */
+const KT = {
+  konbini: ["🏪", "コンビニ吸い込まれ型", "1回は数百円。でも回数が多いので、1か月にすると意外な金額になっているタイプです。家計簿をつけると、いちばん驚くかもしれません。", "1週間、コンビニで使った分だけを記録してみる"],
+  oshi: ["🎤", "推しに全振り型", "好きなものにまっすぐ。それ自体はすてきなことです。ほかを削りすぎていないかだけ、見えていると安心です。", "「推し」を1つの分類にして、ほかと分けて記録する"],
+  gohobi: ["🍰", "ごほうび連発型", "頑張った日のごほうびが、気づくとほぼ毎日に。がんばり屋さんほど、このタイプになりやすいです。", "ごほうびの日にだけ印をつけて、週に何回あるか数える"],
+  nazo: ["🌫️", "謎の出費型", "お金がいつの間にか消えているタイプ。実は、家計簿の効果がいちばん出やすいタイプです。", "「食費・遊び・その他」の3つで1週間。謎が解けるだけでスッキリします"],
+  mieteru: ["🧭", "もう見えてる型", "何にいくら使っているか、だいたいわかっている人。家計簿をつけると、もう1つ減らせるところが見つかるかもしれません。", "1か月の合計だけ出して、自分の予想と比べてみる"]
+};
+const KQ = [
+  {q: "財布やスマホ決済の残りが減ったとき、まず思い当たるのは？", a: [["コンビニに寄ったな…", "konbini"], ["推しや趣味だな", "oshi"], ["自分へのごほうびだな", "gohobi"], ["…何に使ったっけ？", "nazo"], ["だいたい見当がつく", "mieteru"]]},
+  {q: "帰り道、気づいたらしていることは？", a: [["コンビニに入っている", "konbini"], ["推しの新しい情報を見ている", "oshi"], ["今日の自分をほめる理由を探している", "gohobi"], ["何をしていたか覚えていない", "nazo"], ["今月あといくら使えるか考えている", "mieteru"]]},
+  {q: "「限定」「セール」の文字を見たら？", a: [["ついでに1つだけ買う", "konbini"], ["推しのものなら全力", "oshi"], ["頑張った週なら買っていい", "gohobi"], ["気づいたらカートに入っている", "nazo"], ["予算の中なら考える", "mieteru"]]},
+  {q: "先月いちばんお金を使ったものは？", a: [["飲み物やお菓子などの小さい買い物", "konbini"], ["趣味・推し・ゲーム", "oshi"], ["外食や服など、気分が上がるもの", "gohobi"], ["正直わからない", "nazo"], ["すぐ答えられる", "mieteru"]]},
+  {q: "給料日やおこづかいの日、最初にすることは？", a: [["とりあえずコンビニでちょっといいもの", "konbini"], ["欲しかったグッズやガチャ", "oshi"], ["自分におつかれさまのごはん", "gohobi"], ["特になにも。でも月末には減っている", "nazo"], ["先に使い道を決める", "mieteru"]]}
 ];
-const have = new Set();
-$("items").innerHTML = ITEMS.map(i => `<button class="item" data-k="${i.k}" aria-pressed="false">${esc(i.t)}</button>`).join("");
-function renderPrep(){
-  document.querySelectorAll(".item").forEach(b => b.setAttribute("aria-pressed", String(have.has(b.dataset.k))));
-  const first = EVENTS.find(e => !have.has(e.k)), H = 72, hrs = first ? first.h : H, X = h => Math.sqrt(h / H) * 100;
-  $("hours").textContent = first ? `${hrs}時間` : "3日（72時間）以上";
-  $("night").classList.toggle("lit", have.has("light"));
-  $("tline").innerHTML = `<div class="track"></div><div class="ok" style="width:${X(hrs)}%"></div>` +
-    EVENTS.map(e => `<div class="ev ${have.has(e.k) ? "safe" : ""}" style="left:${X(e.h)}%">${have.has(e.k) ? "✓" : "!"}</div>`).join("") +
-    [0, 6, 24, 72].map(h => `<span class="tk num" style="left:${X(h)}%">${h}h</span>`).join("");
-  $("evlist").innerHTML = EVENTS.map(e => `<li class="${have.has(e.k) ? "good" : "bad"}"><span class="num">${e.h}時間</span><span>${esc(have.has(e.k) ? e.good : e.bad)}</span></li>`).join("");
+let kq = 0, kScore = {};
+function kRender(){
+  const q = KQ[kq];
+  $("kNo").textContent = `${kq + 1} / ${KQ.length}`;
+  $("kQ").textContent = q.q;
+  $("kOpts").innerHTML = shuffle(q.a).map(a => `<button class="opt" data-t="${a[1]}">${esc(a[0])}</button>`).join("");
 }
-$("items").addEventListener("click", e => { const b = e.target.closest(".item"); if (!b) return; const k = b.dataset.k; have.has(k) ? have.delete(k) : have.add(k); renderPrep(); });
-renderPrep();
+function kResult(){
+  const order = ["nazo","konbini","gohobi","oshi","mieteru"];
+  const top = order.reduce((a, b) => (kScore[b] || 0) > (kScore[a] || 0) ? b : a);
+  const [emo, name, body, step] = KT[top];
+  $("kQuiz").hidden = true;
+  $("kRes").innerHTML = `<div class="emo">${emo}</div><h3>${name}</h3><p>${body}</p><p class="one"><b>このタイプの一歩目：</b>${step}</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="kAgain">もう一度診断する</button></div>`;
+  $("kRes").hidden = false;
+  $("kAgain").addEventListener("click", () => { kq = 0; kScore = {}; $("kRes").hidden = true; $("kQuiz").hidden = false; kRender(); });
+}
+$("kOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  kScore[b.dataset.t] = (kScore[b.dataset.t] || 0) + 1;
+  kq++; kq < KQ.length ? kRender() : kResult();
+});
+kRender();
 
-/* 海外旅行 */
+/* ───── 防災：停電の夜の物語 ───── */
+const BS = [
+  {c: "22:00", s: "グラッと大きな揺れ。電気が消えて、部屋は真っ暗です。まずどうする？", a: [
+    {t: "スマホのライトをつける", b: -15, p: 1, o: "明るくなった！ でも、ライトはスマホの電池をどんどん使います。今夜はまだ長いです。", need: "懐中電灯"},
+    {t: "手さぐりで懐中電灯を探す", b: 0, p: 1, o: "引き出しの奥で見つけた！ …のに、つかない。電池が切れていました。よくあることです。", need: "懐中電灯の予備の電池"},
+    {t: "揺れが落ち着くまで、動かずに待つ", b: 0, p: 2, o: "いい判断です。暗い中で動くと、割れた食器や倒れた家具でけがをすることがあります。"}]},
+  {c: "22:40", s: "トイレに行きたくなりました。でも、水道から水が出ません。どうする？", a: [
+    {t: "いつもどおり流してみる", b: 0, p: 0, o: "1回目は流れた。でも、タンクの水がなくなって2回目からは流れません。", need: "簡易トイレ"},
+    {t: "お風呂の残り湯をバケツで流す", b: 0, p: 2, o: "ナイス！ 残り湯は、トイレを流すのにも使えます。お風呂の水をためておく家もあります。"},
+    {t: "朝までがまんする", b: 0, p: 0, o: "がまんするために水を飲まないでいると、体調をくずすもとになります。", need: "簡易トイレ"}]},
+  {c: "23:30", s: "家族から「大丈夫？」と連絡。スマホの電池が気になります。どうする？", a: [
+    {t: "ニュースの動画を見続ける", b: -30, p: 0, o: "状況はわかったけど、電池がみるみる減っていきます。動画は電池をとても使います。", need: "モバイルバッテリー"},
+    {t: "「無事」とだけ返して、画面を暗くして節約", b: -5, p: 2, o: "かしこい！ 短い連絡と節約で、電池を朝まで残せます。"},
+    {t: "SNSで情報を集め続ける", b: -20, p: 1, o: "役に立つ情報もあるけれど、うわさやデマもまざります。電池もけっこう減りました。", need: "電池で動くラジオ"}]},
+  {c: "翌朝 7:00", s: "お腹がすきました。近くのコンビニは閉まっています。どうする？", a: [
+    {t: "冷蔵庫の中のものから食べる", b: 0, p: 2, o: "正解です。停電した冷蔵庫の中身は、いたみやすいので先に食べるのがコツです。"},
+    {t: "非常食を探す", b: 0, p: 1, o: "棚の奥から乾パンが出てきた！ …賞味期限は3年前でした。", need: "ふだん食べるレトルトや缶詰を少し多めに"},
+    {t: "何も食べずに待つ", b: 0, p: 0, o: "元気が出ません。片づけや移動には体力がいります。", need: "保存のきく食べ物"}]},
+  {c: "昼 12:00", s: "近くに給水車が来るそうです。何を持っていく？", a: [
+    {t: "空のペットボトルを何本か", b: 0, p: 1, o: "水はもらえた！ でも、小さいボトルだと何往復もすることになりました。"},
+    {t: "家でいちばん大きい鍋", b: 0, p: 1, o: "たくさん入った！ …けど、ふたがなくて、帰り道でだいぶこぼれました。", need: "折りたためる給水タンク"},
+    {t: "とりあえず手ぶらで行く", b: 0, p: 0, o: "入れるものがなくて、水をもらえませんでした。給水には、容器がいります。", need: "折りたためる給水タンク"}]}
+];
+let bi = 0, bBatt = 60, bPts = 0, bNeed = [];
+function bBattery(){
+  const p = Math.max(0, bBatt);
+  $("bBatt").style.setProperty("--p", `calc(${p}% - 2px)`);
+  $("bBatt").style.setProperty("--c", p <= 20 ? "#ff6b5b" : "#2fd193");
+  $("bPct").textContent = p + "%";
+}
+function bRender(){
+  const s = BS[bi];
+  $("bClock").textContent = `${s.c}（${bi + 1} / ${BS.length}）`;
+  $("bScene").textContent = s.s;
+  $("bOpts").innerHTML = s.a.map((a, i) => `<button class="opt" data-i="${i}">${esc(a.t)}</button>`).join("");
+  $("bOut").hidden = true; $("bNext").hidden = true; bBattery();
+}
+$("bOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  const a = BS[bi].a[+b.dataset.i];
+  document.querySelectorAll("#bOpts .opt").forEach(x => { x.disabled = true; x.style.opacity = x === b ? 1 : .45; });
+  bBatt += a.b; bPts += a.p; if (a.need && !bNeed.includes(a.need)) bNeed.push(a.need);
+  $("bOut").innerHTML = `<b>${a.p === 2 ? "◎" : a.p === 1 ? "○" : "△"}</b>${esc(a.o)}`;
+  $("bOut").hidden = false; $("bNext").hidden = false; $("bNext").textContent = bi < BS.length - 1 ? "次へ" : "結果を見る";
+  bBattery();
+});
+$("bNext").addEventListener("click", () => {
+  bi++;
+  if (bi < BS.length) return bRender();
+  const R = bPts >= 8 ? ["🌅", "余裕で朝を迎えた", "とっさの判断がかなりできています。あとは物があれば完ぺきです。"]
+    : bPts >= 5 ? ["🌄", "なんとか朝を迎えた", "ヒヤッとする場面もありましたが、乗り切れました。足りなかったものをそろえれば、ぐっと楽になります。"]
+    : ["🌙", "長い夜だった", "でも大丈夫。ここで知ったことが、本番でいちばん役に立ちます。"];
+  $("bPlay").hidden = true;
+  $("bRes").innerHTML = `<div class="emo">${R[0]}</div><h3>${R[1]}</h3><p>${R[2]}</p><p>朝のスマホの電池：${Math.max(0, bBatt)}%</p>
+    ${bNeed.length ? `<p class="one"><b>今夜あったら助かったもの：</b>${bNeed.map(esc).join("、")}</p>` : `<p class="one">足りないものなし。今の家の備えも、一度見てみてください。</p>`}
+    <div class="row" style="margin-top:12px"><button class="btn" id="bAgain">別の選び方で、もう一度</button></div>`;
+  $("bRes").hidden = false;
+  $("bAgain").addEventListener("click", () => { bi = 0; bBatt = 60; bPts = 0; bNeed = []; $("bRes").hidden = true; $("bPlay").hidden = false; bRender(); });
+});
+bRender();
+
+/* ───── 海外旅行：ルーレット＋飛行時間当て ───── */
 const DEST = [
-  {k:"seoul", t:"ソウル（韓国）", h:2.5, tz:"時差なし"},
-  {k:"taipei", t:"台北（台湾）", h:4, tz:"時差1時間"},
-  {k:"bangkok", t:"バンコク（タイ）", h:7, tz:"時差2時間"},
-  {k:"honolulu", t:"ホノルル（ハワイ）", h:7.5, tz:"時差19時間"}
+  {t: "ソウル", c: "韓国", h: "約2時間半", tz: "時差なし", f: "飛んでいる時間は、新幹線で東京から新大阪へ行くのとほぼ同じです。"},
+  {t: "台北", c: "台湾", h: "約4時間", tz: "時差1時間（日本より1時間遅い）", f: "コンビニがとても多く、日本でおなじみのお店もたくさんあります。"},
+  {t: "グアム", c: "アメリカ", h: "約4時間", tz: "時差1時間（日本より1時間早い）", f: "アメリカなのに、台湾とほぼ同じ時間で行けます。"},
+  {t: "バンコク", c: "タイ", h: "約7時間", tz: "時差2時間（日本より2時間遅い）", f: "タイの人が呼ぶ正式な名前はとても長く、世界一長い都市名と言われています。"},
+  {t: "シンガポール", c: "シンガポール", h: "約7時間", tz: "時差1時間（日本より1時間遅い）", f: "ガムの販売が禁止されている国です。街がとてもきれいなことで知られています。"},
+  {t: "ホノルル", c: "アメリカ・ハワイ", h: "約7時間", tz: "時差19時間（日本より19時間遅い）", f: "夜に日本を出ると、着くのは同じ日の朝。時間をさかのぼったような気分になります。"}
 ];
-const REF = [{t:"新幹線 東京→新大阪", h:2.5}, {t:"新幹線 東京→博多", h:5}];
-let dest = DEST[0];
-$("trDest").innerHTML = DEST.map(d => `<button class="btn" data-k="${d.k}" aria-pressed="false">${esc(d.t)}</button>`).join("");
-const hm = h => (h % 1 ? `${Math.floor(h)}時間半` : `${h}時間`);
-function renderTrip(){
-  document.querySelectorAll("#trDest .btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === dest.k)));
-  const max = 8;
-  $("trFly").innerHTML = `<div class="bar me"><span><b>${esc(dest.t)}</b></span><i style="width:${dest.h / max * 100}%"></i><b class="num">約${hm(dest.h)}</b></div>` +
-    REF.map(r => `<div class="bar ref"><span>${esc(r.t)}</span><i style="width:${r.h / max * 100}%"></i><b class="num">約${hm(r.h)}</b></div>`).join("");
-  const near = dest.h <= 5;
-  $("trSay").textContent = near ? `${dest.t.replace(/（.*/, "")}までの飛行時間は、新幹線で博多へ行くより短いくらいです。${dest.tz}なので、着いた日から普通に動けます。` : `${dest.t.replace(/（.*/, "")}までは約${hm(dest.h)}。映画を3〜4本見るくらいの時間です。${dest.tz}。はじめてなら、もっと近い国から試すのもありです。`;
+const HOURS = ["約2時間半", "約4時間", "約7時間", "約10時間"];
+let trCur = null, trHit = 0, trTry = 0, trBag = [];
+function trSpin(){
+  if (!trBag.length) trBag = shuffle(DEST);
+  const target = trBag.pop();
+  $("trAsk").hidden = true; $("trRes").hidden = true; $("trSpin").disabled = true;
+  const w = $("trWheel"); w.classList.add("spin");
+  let n = 0, delay = 50;
+  const total = reduce ? 0 : 14;
+  const tick = () => {
+    if (n < total) { const d = DEST[n % DEST.length]; w.innerHTML = `${esc(d.t)}<small>${esc(d.c)}</small>`; n++; delay *= 1.15; return setTimeout(tick, delay); }
+    w.classList.remove("spin"); w.innerHTML = `${esc(target.t)}<small>${esc(target.c)}</small>`;
+    trCur = target; $("trSpin").disabled = false; $("trSpin").textContent = "もう1回まわす";
+    const others = shuffle(HOURS.filter(x => x !== target.h)).slice(0, 2);
+    $("trOpts").innerHTML = shuffle([target.h, ...others]).map(x => `<button class="opt" data-h="${x}">${x}</button>`).join("");
+    $("trAsk").hidden = false;
+  };
+  tick();
 }
-function renderSave(){
-  const tot = +$("trTot").value, mo = +$("trMon").value, per = Math.ceil(tot / mo / 100) * 100, day = Math.ceil(tot / (mo * 30) / 10) * 10;
-  $("trTotV").textContent = yen(tot); $("trMonV").textContent = mo + "か月後";
-  $("trOut").innerHTML = `<div>毎月<b class="num">${yen(per)}</b></div><div>1日あたり<b class="num">約${yen(day)}</b></div><div>コンビニコーヒー<b class="num">約${Math.max(1, Math.round(day / 150 * 10) / 10)}杯/日</b></div>`;
-}
-$("trDest").addEventListener("click", e => { const b = e.target.closest(".btn"); if (b) { dest = DEST.find(d => d.k === b.dataset.k); renderTrip(); } });
-["trTot","trMon"].forEach(id => $(id).addEventListener("input", renderSave));
-renderTrip(); renderSave();
+$("trSpin").addEventListener("click", trSpin);
+$("trOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  const ok = b.dataset.h === trCur.h; trTry++; if (ok) trHit++;
+  document.querySelectorAll("#trOpts .opt").forEach(x => { x.disabled = true; x.classList.toggle("is-ok", x.dataset.h === trCur.h); x.classList.toggle("is-ng", x === b && !ok); });
+  $("trScore").textContent = `当たり ${trHit} / ${trTry}`;
+  $("trRes").innerHTML = `<div class="emo">${ok ? "🎯" : "✈️"}</div><h3>${ok ? "正解！" : `正解は${trCur.h}`}　${esc(trCur.t)}まで${trCur.h}</h3><p>${esc(trCur.tz)}</p><p class="one">${esc(trCur.f)}</p>`;
+  $("trRes").hidden = false;
+});
 
-/* 臓器提供 */
+/* ───── 臓器提供：3問クイズ ───── */
+const OQ = [
+  {q: "「提供しない」と書くのも、意思表示になる？", a: [["なる", 1], ["ならない", 0]], s: "なります。書いておけば、その意思が守られます。「提供する」も「提供しない」も、どちらも大切な意思表示です。"},
+  {q: "意思を書く欄があるのは、どれ？", a: [["マイナンバーカード", 0], ["運転免許証", 0], ["資格確認書", 0], ["ぜんぶ", 1]], s: "ぜんぶです。マイナンバーカードは表の右下、運転免許証と資格確認書は裏にあります。意思表示カードやインターネットでもできます。"},
+  {q: "一度書いたら、あとから書き直せる？", a: [["書き直せる", 1], ["書き直せない", 0]], s: "書き直せます。取消線で消して書き直せばよく、いちばん新しい日付のものが使われます。"}
+];
+let oi = 0, oOk = 0;
+function oRender(){
+  const q = OQ[oi];
+  $("ogNo").textContent = `${oi + 1} / ${OQ.length}`; $("ogScore").textContent = oi ? `${oOk}問 正解` : "";
+  $("ogQ").textContent = q.q;
+  $("ogOpts").innerHTML = q.a.map(a => `<button class="opt" data-ok="${a[1]}">${esc(a[0])}</button>`).join("");
+  $("ogSay").hidden = true; $("ogNext").hidden = true;
+}
+$("ogOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  const ok = b.dataset.ok === "1"; if (ok) oOk++;
+  document.querySelectorAll("#ogOpts .opt").forEach(x => { x.disabled = true; x.classList.toggle("is-ok", x.dataset.ok === "1"); x.classList.toggle("is-ng", x === b && !ok); });
+  $("ogSay").textContent = (ok ? "その通りです。" : "") + OQ[oi].s; $("ogSay").hidden = false;
+  $("ogNext").hidden = false; $("ogNext").textContent = oi < OQ.length - 1 ? "次へ" : "自分のカードで確かめる";
+});
+$("ogNext").addEventListener("click", () => { oi++; if (oi < OQ.length) return oRender(); $("ogQuiz").hidden = true; $("ogEnd").hidden = false; });
+oRender();
 const CARDS = [
-  {k:"my", t:"マイナンバーカード", side:"表", where:"表の右下", x:150, y:78, w:52, h:26},
-  {k:"dl", t:"運転免許証", side:"裏", where:"裏の下のほう", x:20, y:70, w:180, h:34},
-  {k:"kaku", t:"資格確認書", side:"裏", where:"裏の記入欄", x:20, y:52, w:180, h:50},
-  {k:"none", t:"どれも持っていない", side:"", where:""}
+  {k: "my", t: "マイナンバーカード", side: "表", where: "表の右下", x: 150, y: 78, w: 52, h: 26},
+  {k: "dl", t: "運転免許証", side: "裏", where: "裏の下のほう", x: 20, y: 70, w: 180, h: 34},
+  {k: "kaku", t: "資格確認書", side: "裏", where: "裏の記入欄", x: 20, y: 52, w: 180, h: 50},
+  {k: "none", t: "どれも持っていない", side: ""}
 ];
 const ogHave = new Set();
 $("ogPick").innerHTML = CARDS.map(c => `<button class="btn" data-k="${c.k}" aria-pressed="false">${esc(c.t)}</button>`).join("");
@@ -636,11 +787,10 @@ function cardSvg(c){
 function renderOrgan(){
   document.querySelectorAll("#ogPick .btn").forEach(b => b.setAttribute("aria-pressed", String(ogHave.has(b.dataset.k))));
   const list = CARDS.filter(c => c.side && ogHave.has(c.k));
-  $("ogCards").innerHTML = list.map(c => `<div class="idc on">${cardSvg(c)}<b>${esc(c.t)}</b><small>${esc(c.where)}</small></div>`).join("");
-  $("ogSay").textContent = ogHave.has("none")
+  $("ogCards").innerHTML = list.map(c => `<div class="idc">${cardSvg(c)}<b>${esc(c.t)}</b><small>${esc(c.where)}</small></div>`).join("");
+  $("ogEndSay").textContent = ogHave.has("none")
     ? "持っていなくても大丈夫です。意思表示カードは役所やコンビニなどで配られていて、インターネットでも登録できます。"
-    : list.length ? `書ける場所が${list.length}か所あります。どこか1つに、○と署名と日付を書けば意思表示になります。書くのは5分ほどです。`
-    : "持っているものを押すと、書く欄の場所が出ます。";
+    : list.length ? `書ける場所が${list.length}か所あります。どこか1つに、○と署名と日付を書けば意思表示になります。書くのは5分ほどです。` : "";
 }
 $("ogPick").addEventListener("click", e => {
   const b = e.target.closest(".btn"); if (!b) return;
