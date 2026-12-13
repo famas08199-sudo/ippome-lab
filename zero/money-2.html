@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>二歩目ガイド：資産形成｜ゼロ歩目</title>
+<meta name="description" content="資産形成の二歩目ガイド。積立が動き出した人に向けて、仕組み・NISA・下がったときの考え方・金額の決め方・商品の見方を、順番に説明します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゼロ歩目">
+<meta property="og:title" content="二歩目ガイド：資産形成｜ゼロ歩目">
+<meta property="og:description" content="積立が動き出した人へ。仕組み・NISA・下がったときの考え方・手数料の見方を、順番に説明します。">
+<meta property="og:url" content="https://ippome-lab.pages.dev/zero/money-2.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a86b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E0%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="z.css">
+<style>
+.toc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:28px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.toc a{font-weight:700;text-decoration:none}
+.toc a.read::after{content:" ✓";color:var(--em)}
+.ch{padding-top:8px;margin-bottom:36px;scroll-margin-top:12px}
+.ch .label{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:#00a86b;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.ch h2{font:900 clamp(22px,3.4vw,28px)/1.35 "Zen Kaku Gothic New",sans-serif;margin:0 0 6px}
+.ch .know{color:var(--mut);margin:0 0 14px;font-size:15px}
+.ch p{margin:0 0 12px}
+.box{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,22px);background:var(--soft);margin:14px 0}
+.box .q{margin-bottom:6px}
+.sum{border-left:5px solid var(--em);padding:8px 14px;margin:14px 0 0;font-size:15px;background:var(--bg)}
+.sum b{display:block;font-size:13px;color:var(--em)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0;font-size:15px}
+.kv dt{font-weight:700}.kv dd{margin:0}
+input[type=range]{width:100%;accent-color:#00a86b}
+.out{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.out div{flex:1 1 140px;background:var(--bg);border-radius:12px;padding:10px 14px}
+.out small{display:block;color:var(--mut);font-size:12.5px}
+.out b{font-size:24px}
+.ng{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.ng li{padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.ng li b{display:block}
+.ng li span{font-size:14px;color:var(--mut)}
+.year{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.year label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:var(--bg)}
+.year input{width:20px;height:20px;accent-color:#00a86b;flex:none;margin-top:2px}
+.nextch{display:inline-block;margin-top:6px;font-weight:700;text-decoration:none}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <nav class="steps" aria-label="段階"><a class="back" href="./#money">ゼロ歩目</a><a class="back" href="money-1.html">一歩目</a><span class="now">二歩目</span></nav>
+    <h1>二歩目ガイド</h1>
+    <p>積立が動き出したあなたへ。ここからは「ちゃんと分かって続けたい」人のために、順番に説明していきます。全部を一度に読まなくて大丈夫です。</p>
+  </div>
+</header>
+
+<main class="band"><div class="wrap peek">
+  <div class="goal"><span class="flag" aria-hidden="true">📅</span><div><b>ゴール：仕組みが分かったうえで、1年後も積立が止まっていない</b><p>ゆっくり読んで20分くらい。気になる章だけ読んでもかまいません。</p></div></div>
+
+  <nav class="toc" aria-label="目次">
+    <b>このガイドの流れ</b>
+    <ol id="toc">
+      <li><a href="#c1">今、お金に何が起きているのか</a></li>
+      <li><a href="#c2">NISAで得していること</a></li>
+      <li><a href="#c3">下がったときの考え方</a></li>
+      <li><a href="#c4">金額を増やす前に、守りのお金</a></li>
+      <li><a href="#c5">商品の見方は「手数料」から</a></li>
+      <li><a href="#c6">やらないほうがいいこと</a></li>
+      <li><a href="#c7">自分のルールを決める</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section class="ch" id="c1">
+    <span class="label">1 / 7</span>
+    <h2>今、お金に何が起きているのか</h2>
+    <p class="know">ここで分かること：毎月の1,000円が、何に変わっているのか。</p>
+    <p>一歩目で設定した「投資信託」は、たくさんの人のお金をひとまとめにして、世界中の会社の株などに分けて投資するしくみです。自分で会社を選ばなくても、少額で何百・何千社に少しずつお金を入れたのと同じになります。</p>
+    <p>毎月の1,000円は、その投資信託の「口（くち）」という単位に変わります。投資信託の値段（基準価額）は毎日変わるので、<b>同じ1,000円でも、買える量が月ごとに違います</b>。</p>
+    <div class="box">
+      <p class="q">値段を動かして、1,000円で買える量を見てみてください。</p>
+      <input type="range" id="px" min="6000" max="14000" step="500" value="10000" aria-label="1万口あたりの値段">
+      <div class="out">
+        <div><small>1万口あたりの値段</small><b class="num" id="pxv">10,000円</b></div>
+        <div><small>1,000円で買える量</small><b class="num" id="kuchi">1,000口</b></div>
+      </div>
+      <p class="note">値段が下がるほど、同じ金額でたくさん買えます。これが3章の話につながります。</p>
+    </div>
+    <div class="sum"><b>ここまでのまとめ</b>1,000円は毎月「口」に変わって、少しずつたまっていく。値段は毎日変わる。</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="ch" id="c2">
+    <span class="label">2 / 7</span>
+    <h2>NISAで得していること</h2>
+    <p class="know">ここで分かること：NISAを使うと何が違うのか、どこまで使えるのか。</p>
+    <p>ふつうの口座で投資すると、増えた分に約20%の税金がかかります。NISA口座の中で増えた分には、この税金がかかりません。たとえば10万円増えたとき、ふつうなら約2万円引かれるところが、そのまま残ります。</p>
+    <details class="you"><summary>枠の上限をくわしく知りたい人</summary><div class="in"><dl class="kv" style="margin:0">
+      <dt>つみたて投資枠</dt><dd>1年に120万円まで（月10万円まで）</dd>
+      <dt>成長投資枠</dt><dd>1年に240万円まで</dd>
+      <dt>一生で使える枠</dt><dd>合計1,800万円まで（成長投資枠はそのうち1,200万円まで）</dd>
+      <dt>非課税の期間</dt><dd>無期限</dd>
+      <dt>売ったとき</dt><dd>売った分の枠は、次の年以降にまた使える</dd>
+    </dl></div></details>
+    <p style="margin-top:12px">月1,000円なら、枠を気にする必要はまったくありません。「上限まで入れないと損」ということもないので、自分のペースで大丈夫です。</p>
+    <div class="sum"><b>ここまでのまとめ</b>増えた分に税金がかからない。枠はかなり大きいので、少額なら気にしなくていい。</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="ch" id="c3">
+    <span class="label">3 / 7</span>
+    <h2>下がったときの考え方</h2>
+    <p class="know">ここで分かること：残高が減っても、あわてなくていい理由。</p>
+    <p>積立を始めると、いつか必ず「残高が減っている」月が来ます。世界の株式でも、一時的に3割以上下がった時期は過去に何度もあります。これは失敗ではなく、投資をしていれば誰にでも起きることです。</p>
+    <p>1章で見たとおり、値段が下がった月は、同じ1,000円でたくさんの口が買えます。下がっている間も、ちゃんと仕込みは進んでいます。</p>
+    <details class="you"><summary>「ドルコスト平均法」ってよく聞く人</summary><div class="in"><p>毎月同じ金額を買い続けると、安いときに多く、高いときに少なく買うことになり、買った値段が自然とならされます。このやり方をドルコスト平均法と呼びます。</p><p>いつ買えば得かを考えなくていいのが、いちばんの良さです。</p></div></details>
+    <p>いちばん損をしやすいのは、下がったところでこわくなって売ってしまうことです。売ると、その時点の損が確定してしまいます。</p>
+    <div class="box">
+      <p class="q">練習：ある月、残高が2割減っていたら、どうしますか？</p>
+      <div class="opts" data-q="1">
+        <button class="opt" data-a="sell">こわいので売る</button>
+        <button class="opt" data-a="keep">そのまま続ける</button>
+        <button class="opt" data-a="stop">いったん止める</button>
+      </div>
+      <p class="ans" id="a1"></p>
+    </div>
+    <div class="sum"><b>ここまでのまとめ</b>下がるのは当たり前。下がった月は安く多く買えている。売らないのが基本。</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="ch" id="c4">
+    <span class="label">4 / 7</span>
+    <h2>金額を増やす前に、守りのお金</h2>
+    <p class="know">ここで分かること：いくらまでなら積立に回していいのか。</p>
+    <p>積立を増やしたくなったら、その前に「生活防衛資金」があるかを確かめます。病気や転職、急な出費があっても、積立を売らずにすむ預金のことです。生活費の3〜6か月分くらいが、よく言われる目安です。</p>
+    <div class="box">
+      <p class="q">1か月の生活費（家賃・食費・スマホ代など全部）はどれくらいですか？</p>
+      <input type="range" id="lv" min="50000" max="300000" step="10000" value="150000" aria-label="1か月の生活費">
+      <div class="out">
+        <div><small>1か月の生活費</small><b class="num" id="lvv">15万円</b></div>
+        <div><small>守りのお金の目安（3〜6か月分）</small><b class="num" id="def">45〜90万円</b></div>
+      </div>
+      <p class="note">この金額が預金にたまるまでは、積立は少なめでかまいません。たまったあとで、余るお金から積立を増やします。</p>
+    </div>
+    <p>増やすときは、一気に上げるより、1,000円ずつのように少しずつがおすすめです。</p>
+    <details class="you"><summary>もう守りのお金がある人</summary><div class="in"><p>生活費の3〜6か月分がすでに預金にあるなら、余るお金から積立を増やしてかまいません。それでも、生活がきつくなって止めてしまうのがいちばんもったいないので、上げるのは少しずつにしましょう。</p></div></details>
+    <div class="box">
+      <p class="q">増やす合図を、先に決めておきましょう。</p>
+      <div class="opts" data-q="3">
+        <button class="opt" data-a="raise">給料が上がったとき</button>
+        <button class="opt" data-a="half">半年続いたとき</button>
+        <button class="opt" data-a="sub">サブスクを1つやめたとき</button>
+      </div>
+      <p class="ans" id="a3"></p>
+    </div>
+    <div class="sum"><b>ここまでのまとめ</b>先に預金で守りのお金。そのあと、決めた合図で少しずつ増やす。</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="ch" id="c5">
+    <span class="label">5 / 7</span>
+    <h2>商品の見方は「手数料」から</h2>
+    <p class="know">ここで分かること：投資信託を選ぶとき、まずどこを見ればいいのか。</p>
+    <p>投資信託には、持っている間ずっとかかる手数料（信託報酬）があります。年0.1%と年1%の差は小さく見えますが、長く続けるほど大きくなります。</p>
+    <div class="box">
+      <p class="q">毎月の金額を動かして、20年後の差を見てみてください（年4%で増えた場合）。</p>
+      <input type="range" id="fm" min="1000" max="50000" step="1000" value="10000" aria-label="毎月の金額">
+      <div class="out">
+        <div><small>毎月</small><b class="num" id="fmv">1万円</b></div>
+        <div><small>手数料 年0.1%</small><b class="num" id="f1">0万円</b></div>
+        <div><small>手数料 年1.0%</small><b class="num" id="f2">0万円</b></div>
+      </div>
+      <p class="note">差：<b class="num" id="fd">0万円</b>。中身が同じような商品なら、手数料が低いほうが手元に残ります。</p>
+    </div>
+    <p>つみたて投資枠で買える商品は、金融庁の基準で「長く積み立てる向き」のものに絞られています。</p>
+    <details class="you"><summary>自分で商品を選びたい人</summary><div class="in"><p>次の順で見るのが分かりやすいです。</p><ol style="margin:0;padding-left:1.4em;display:grid;gap:4px">
+      <li>何に投資しているか（世界全体・アメリカ・日本など）</li>
+      <li>手数料（信託報酬）が低いか</li>
+      <li>純資産総額が大きく、長く続いているか</li>
+    </ol></div></details>
+    <div class="sum"><b>ここまでのまとめ</b>まず手数料を見る。迷ったら、広く分散していて手数料が低いもの。</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="ch" id="c6">
+    <span class="label">6 / 7</span>
+    <h2>やらないほうがいいこと</h2>
+    <p class="know">ここで分かること：続けている人がつまずきやすいところ。</p>
+    <ul class="ng">
+      <li><b>毎日、残高を見る</b><span>小さな上下が気になって、売りたくなりがちです。通知は切って、見る日を決めましょう。</span></li>
+      <li><b>すぐ使うお金を入れる</b><span>旅行や引っ越しなど、数年以内に使うお金は預金に。下がった時期に使うことになると、損が出ます。</span></li>
+      <li><b>「絶対もうかる」話にのる</b><span>SNSやDMでの高い利回りの話は、詐欺のことが多いです。投資に「絶対」はありません。</span></li>
+      <li><b>話題の商品にどんどん乗り換える</b><span>乗り換えるたびに、長く持つ良さが消えてしまいます。</span></li>
+    </ul>
+    <div class="box">
+      <p class="q">アプリを開くのは、どれくらいにしますか？</p>
+      <div class="opts" data-q="2">
+        <button class="opt" data-a="day">毎日</button>
+        <button class="opt" data-a="month">月1回</button>
+        <button class="opt" data-a="year">年1回</button>
+      </div>
+      <p class="ans" id="a2"></p>
+    </div>
+    <div class="sum"><b>ここまでのまとめ</b>見すぎない、すぐ使うお金は入れない、うまい話にのらない、乗り換えすぎない。</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="ch" id="c7">
+    <span class="label">7 / 7</span>
+    <h2>自分のルールを決める</h2>
+    <p class="know">ここで分かること：これからの1年、何をすればいいのか。</p>
+    <p>3章・4章・6章で選んだことが、そのまま自分のルールになります。まだ選んでいない章があれば、戻って選んでみてください。</p>
+    <div class="clear" id="clear" hidden>
+      <b>二歩目、おしまい。</b>
+      <span id="rule"></span><br>スマホのメモに貼っておくと、迷ったときに見返せます。
+    </div>
+    <p id="left" class="ans">あと3つ選ぶと、ルールがまとまります。</p>
+    <div class="box">
+      <p class="q">1年後にやること（年に1回だけ）</p>
+      <ul class="year">
+        <li><label><input type="checkbox">積立がちゃんと毎月動いていたか確かめる</label></li>
+        <li><label><input type="checkbox">守りのお金（生活費3〜6か月分）がたまっているか見る</label></li>
+        <li><label><input type="checkbox">余裕があれば、決めた合図どおりに金額を少し増やす</label></li>
+        <li><label><input type="checkbox">それ以外は、何も変えない</label></li>
+      </ul>
+      <p class="note">チェックは保存されません。誕生日などを「見直しの日」にしておくと忘れにくいです。</p>
+    </div>
+    <a class="nextch" href="./">ほかのテーマをのぞく →</a>
+  </section>
+
+  <footer>
+    <p>ここに書いた考え方や数字は一般的な情報で、将来の値動きを約束するものではありません。計算は税金や手数料以外の費用を入れていない、仮の数字です。特定の会社や商品をすすめるものではありません。</p>
+    <p>NISAの枠は2026年12月時点の制度です（<a href="https://www.fsa.go.jp/policy/nisa2/">金融庁 NISA特設ウェブサイト</a>）。実際に決めるときは公式の情報で確かめてください。</p>
+    <p>このページで選んだ内容は、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
+    <p>更新日：2026年12月13日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+  </footer>
+</div></main>
+
+<script>
+const $ = id => document.getElementById(id);
+const yen = v => Math.round(v).toLocaleString() + "円";
+const man = v => Math.round(v / 10000).toLocaleString() + "万円";
+
+// 1章：口数
+function kuchi(){ const p = +$("px").value; $("pxv").textContent = yen(p); $("kuchi").textContent = Math.round(1000 / p * 10000).toLocaleString() + "口"; }
+$("px").addEventListener("input", kuchi); kuchi();
+
+// 4章：守りのお金
+function life(){ const v = +$("lv").value; $("lvv").textContent = man(v); $("def").textContent = `${Math.round(v*3/10000)}〜${Math.round(v*6/10000)}万円`; }
+$("lv").addEventListener("input", life); life();
+
+// 5章：手数料
+function fv(m, rate){ const r = rate / 12; let v = 0; for (let i = 0; i < 240; i++) v = v * (1 + r) + m; return v; }
+function fee(){ const m = +$("fm").value; const a = fv(m, .04 - .001), b = fv(m, .04 - .01);
+  $("fmv").textContent = m >= 10000 ? (m/10000) + "万円" : yen(m); $("f1").textContent = man(a); $("f2").textContent = man(b); $("fd").textContent = man(a - b); }
+$("fm").addEventListener("input", fee); fee();
+
+// 選ぶ問い
+const A = {
+  1: { sell:"下がったところで売ると、その損が確定します。積立は「下がった月に安く多く買える」のが強みなので、売らないのが基本です。",
+       keep:"それが基本です。価格が2割下がった月は、同じ1,000円で今までの1.25倍の量が買えます。上がったときに効いてきます。",
+       stop:"止めると、いちばん安く買える時期を逃しやすくなります。不安なら金額を減らすだけにして、止めないのがおすすめです。" },
+  2: { day:"毎日見ると、小さな上下が気になって売りたくなりがちです。通知を切って、もっと間をあけるほうが続きやすいです。",
+       month:"ちょうどいいくらいです。給料日などに合わせて「動いているか」だけ確認しましょう。",
+       year:"いちばん気が楽な方法です。誕生日など、忘れない日を「見直しの日」にしておきましょう。" },
+  3: { raise:"給料が上がった分の一部を回すと、生活は変わらないまま増やせます。",
+       half:"半年続いたら、もう仕組みはできています。+1,000円ずつ、無理のない範囲で。",
+       sub:"使わなくなったものの分を回すので、我慢ゼロで増やせます。" }
+};
+const RULE = { 1:{sell:"下がっても売らない",keep:"下がっても続ける",stop:"下がったら止めずに減らす"},
+               2:{day:"見るのは月1回まで",month:"見るのは月1回",year:"見るのは年1回"},
+               3:{raise:"給料が上がったら+1,000円",half:"半年続いたら+1,000円",sub:"サブスクをやめたら、その分を回す"} };
+const pick = {};
+document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const q = g.dataset.q, a = b.dataset.a;
+  g.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("a" + q).textContent = A[q][a]; pick[q] = a;
+  const n = Object.keys(pick).length;
+  $("left").textContent = n < 3 ? `あと${3 - n}つ選ぶと、ルールがまとまります。` : "";
+  if (n === 3) {
+    $("rule").textContent = `自分のルール：「${RULE[1][pick[1]]}」「${RULE[3][pick[3]]}」「${RULE[2][pick[2]]}」。`;
+    $("clear").hidden = false;
+  }
+}));
+
+// 読んだ章に✓
+const links = [...document.querySelectorAll("#toc a")];
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { const l = links.find(a => a.hash === "#" + en.target.id); if (l) l.classList.add("read"); }
+  }), { rootMargin: "0px 0px -70% 0px" });
+  document.querySelectorAll(".ch").forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一歩目：運動習慣｜ゼロ歩目</title>
+<meta name="description" content="運動習慣の一歩目。ゴールは、今週10分だけ体を動かすこと。やることは3つだけです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゼロ歩目">
+<meta property="og:title" content="一歩目：運動習慣｜ゼロ歩目">
+<meta property="og:description" content="運動習慣の一歩目。ゴールは、今週10分だけ体を動かすこと。やることは3つだけです。">
+<meta property="og:url" content="https://ippome-lab.pages.dev/zero/exercise-1.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a86b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E0%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="z.css">
+
+
+<header class="band">
+  <div class="wrap">
+    <nav class="steps" aria-label="段階"><a class="back" href="./#exercise">ゼロ歩目</a><span class="now">一歩目</span><span>二歩目</span></nav>
+    <h1>一歩目</h1>
+    <p>運動の「最初の1回」だけ。ウェアも道具も、続いてからで間に合います。</p>
+  </div>
+</header>
+
+<main class="band"><div class="wrap peek">
+  <div class="goal"><span class="flag" aria-hidden="true">👟</span><div><b>ゴール：今週、10分だけ体を動かす（1回でOK）</b><p>時間も種類も、あとからいつでも変えられます。今日は「やる日」を決めて、1回やってみるだけ。</p></div></div>
+
+  <h2 class="sec">手元に用意するもの</h2>
+  <ul class="need">
+    <li>歩きやすい靴</li>
+    <li>10分</li>
+    <li>スマホ（時間を見る用）</li>
+  </ul>
+  <div style="margin:-14px 0 24px"><details class="you"><summary>持病がある人・体に痛みがある人</summary><div class="in"><p>始める前に、医師に相談してください。運動中に痛みや気分の悪さを感じたら、すぐにやめましょう。</p></div></details></div>
+
+  <h2 class="sec">やることは3つ</h2>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <ol class="list" id="list">
+    <li class="task">
+      <h3><span class="no">1</span>やれていない理由から、一歩目を選ぶ</h3>
+      <p>理由に合った始め方を選ぶと、続きやすくなります。いちばん近いものを押してください。</p>
+      <div class="opts" id="why"></div>
+      <p class="ans" id="whyAns" aria-live="polite"></p>
+      <button class="chk" aria-pressed="false">決めた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">2</span>やる曜日を1つ決める</h3>
+      <p>「時間があるときに」だと、ほとんどの場合やらなくなります。今週のどこか1日を、先に決めておきます。</p>
+      <div class="opts" id="day"></div>
+      <p class="tip">スマホのカレンダーに予定として入れておくと、忘れにくくなります。</p>
+      <button class="chk" aria-pressed="false">決めた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">3</span>10分だけやる</h3>
+      <p>話しながら続けられるくらいの強さで、10分だけ。物足りないくらいで終えるのがコツです。頑張りすぎると、筋肉痛で次が続かなくなります。</p>
+      <details class="you"><summary>その日が雨だった人</summary><div class="in"><p>家の中で、その場足踏みやストレッチを10分やれば十分です。「雨だから休み」にしないことが、続けるいちばんのコツです。</p></div></details>
+      <button class="chk" aria-pressed="false">やった</button>
+    </li>
+  </ol>
+
+  <div class="clear" id="clear" hidden>
+    <b>一歩目、おしまい。</b>
+    1回やれたら、もう「やっている側」です。ここから4週間かけて、週2回・30分に近づけていく進め方は、二歩目ガイドで説明します。
+    <br><a href="exercise-2.html">二歩目ガイドへ →</a>
+  </div>
+
+  <h2 class="sec" style="margin-top:28px">ここで止まりやすい</h2>
+  <details><summary>10分で意味あるの？</summary><p>一歩目の目的は「1回やってみること」です。国の指針でも、まずは今より少しでも多く体を動かすことがすすめられています。時間は、慣れてから5分ずつのばします。</p></details>
+  <details><summary>歩くのと走るの、どっちがいい？</summary><p>続けられるほうです。はじめは歩くほうが、体への負担も気持ちの負担も小さくすみます。</p></details>
+  <details><summary>やる気が出ない日は？</summary><p>靴をはいて外に出るところまでやってみてください。出られたら、それで成功です。</p></details>
+
+  <footer>
+  <p>ここに書いたことは一般的な目安で、医療のアドバイスではありません。体調に不安がある人は、医師に相談してください。</p>
+  <p>このページで押したボタンは、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
+  <p>更新日：2026年12月13日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+</footer>
+</div></main>
+
+<script>
+const tasks = [...document.querySelectorAll(".task")];
+function update(){
+  const n = tasks.filter(t => t.classList.contains("done")).length;
+  document.getElementById("bar").style.width = (n / tasks.length * 100) + "%";
+  document.getElementById("clear").hidden = n < tasks.length;
+}
+tasks.forEach(t => t.querySelector(".chk").addEventListener("click", e => {
+  const on = t.classList.toggle("done");
+  e.currentTarget.setAttribute("aria-pressed", on);
+  update();
+}));
+const WHY = [
+  {k:"busy", t:"忙しくて時間がない", h:"通学や通勤のとき、1駅分だけ歩く。新しく時間を作らずに、もともと移動している時間を運動に変えます。"},
+  {k:"lazy", t:"面倒くさい", h:"着替えずに、夕ごはんのあと家の周りを10分歩く。準備をなくすと、始めるまでの面倒がほとんど消えます。"},
+  {k:"what", t:"何をすればいいか分からない", h:"「少し速めに歩く」だけにする。道具も場所もいらないので、迷わずに始められます。"},
+  {k:"tired", t:"体力に自信がない", h:"5分歩いて、帰ってくる。疲れが残らなければ、次の週に5分だけのばします。"},
+  {k:"alone", t:"一人だと続かない", h:"友だちと通話しながら歩く。誰かと約束しておくと、やらない理由が減ります。"}
+];
+const wb = document.getElementById("why");
+wb.innerHTML = WHY.map(w => `<button class="opt" data-k="${w.k}">${w.t}</button>`).join("");
+wb.addEventListener("click", e => { const b = e.target.closest(".opt"); if (!b) return;
+  wb.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("whyAns").textContent = "あなたの一歩目：" + WHY.find(w => w.k === b.dataset.k).h; });
+const db = document.getElementById("day");
+db.innerHTML = ["月","火","水","木","金","土","日"].map(d => `<button class="opt" data-d="${d}">${d}曜</button>`).join("");
+db.addEventListener("click", e => { const b = e.target.closest(".opt"); if (!b) return;
+  db.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+</script>
+</body>
+</html>

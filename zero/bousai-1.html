@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一歩目：防災の備え｜ゼロ歩目</title>
+<meta name="description" content="防災の備えの一歩目。ゴールは、3日しのげる最低限（水・明かり・電源）をそろえること。やることは3つだけです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゼロ歩目">
+<meta property="og:title" content="一歩目：防災の備え｜ゼロ歩目">
+<meta property="og:description" content="防災の備えの一歩目。ゴールは、3日しのげる最低限（水・明かり・電源）をそろえること。やることは3つだけです。">
+<meta property="og:url" content="https://ippome-lab.pages.dev/zero/bousai-1.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a86b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E0%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="z.css">
+<style>.kvl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.kvl b{font-size:20px}</style>
+
+<header class="band">
+  <div class="wrap">
+    <nav class="steps" aria-label="段階"><a class="back" href="./#bousai">ゼロ歩目</a><span class="now">一歩目</span><span>二歩目</span></nav>
+    <h1>一歩目</h1>
+    <p>防災の「最初の買い物1回」だけ。全部を一度にそろえなくて大丈夫です。</p>
+  </div>
+</header>
+
+<main class="band"><div class="wrap peek">
+  <div class="goal"><span class="flag" aria-hidden="true">🔦</span><div><b>ゴール：3日しのげる最低限（水・明かり・スマホの電源）をそろえる</b><p>停電と断水が起きたときに、まず困る3つです。食べ物やトイレは、二歩目で少しずつ足していきます。</p></div></div>
+
+  <h2 class="sec">手元に用意するもの</h2>
+  <ul class="need">
+    <li>家の中を見る5分</li>
+    <li>買い物1回分の時間</li>
+    <li>持ち帰れる手段（水は重いので、2回に分けても大丈夫）</li>
+  </ul>
+  
+
+  <h2 class="sec">やることは3つ</h2>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <ol class="list" id="list">
+    <li class="task">
+      <h3><span class="no">1</span>家にあるものを確かめる</h3>
+      <p>懐中電灯、乾電池、モバイルバッテリー、ペットボトルの水が、家にあるかを見ます。あるものは、ちゃんと使えるかも確かめます。</p>
+      <p class="tip">懐中電灯があっても電池が切れていたり、モバイルバッテリーが空だったりすることがよくあります。</p>
+      <button class="chk" aria-pressed="false">確かめた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">2</span>水を3日分そろえる</h3>
+      <p>飲み水と料理に使う水で、1人1日3リットルが目安です。</p>
+      <div class="box" style="margin:8px 0 10px">
+        <label class="kvl" for="ppl">家族の人数 <b class="num" id="pplV"></b></label>
+        <input type="range" id="ppl" min="1" max="6" value="1">
+        <p class="ans" id="wAns" style="margin:4px 0 0"></p>
+      </div>
+      <details class="you"><summary>置き場所がない人</summary><div class="in"><p>1か所にまとめなくて大丈夫です。ベッドの下、押し入れ、玄関など、分けて置けます。買い物のたびに1〜2本ずつ足していく方法もあります。</p></div></details>
+      <button class="chk" aria-pressed="false">そろえた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">3</span>明かりとスマホの電源を用意する</h3>
+      <p>懐中電灯かランタンと、その予備の電池を用意します。モバイルバッテリーは、ふだんから充電しておきます。</p>
+      <p class="tip">停電のときの明かりは、ろうそくより電池式のライトが安全です。ろうそくは、揺れで倒れると火事の心配があります。</p>
+      <button class="chk" aria-pressed="false">用意した</button>
+    </li>
+  </ol>
+
+  <div class="clear" id="clear" hidden>
+    <b>一歩目、おしまい。</b>
+    これで、停電と断水の最初の夜はしのげます。食べ物、トイレ、逃げる場所、1週間分へのばすところまでは、二歩目ガイドで説明します。
+    <br><a href="bousai-2.html">二歩目ガイドへ →</a>
+  </div>
+
+  <h2 class="sec" style="margin-top:28px">ここで止まりやすい</h2>
+  <details><summary>一人暮らしでも必要？</summary><p>必要です。家族が近くにいないぶん、最初の数日は自分の備えだけで過ごすことになりやすいです。</p></details>
+  <details><summary>水道水をためておくのはだめ？</summary><p>くんだ水道水は長くはもたないので、ふだんの備えには、未開封のペットボトルの水が手軽です。</p></details>
+  <details><summary>何を買えばいいか店で迷う</summary><p>このページの3つ（水・明かりと電池・モバイルバッテリー）だけでOKです。ほかのものは、二歩目で少しずつ足します。</p></details>
+
+  <footer>
+  <p>水の目安は、<a href="https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html">農林水産省</a>や自治体の案内によります。ここに書いたことは一般的な目安で、住んでいる地域や家族の状況で必要なものは変わります。特定の商品をすすめるものではありません。</p>
+  <p>このページで押したボタンは、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
+  <p>更新日：2026年12月13日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+</footer>
+</div></main>
+
+<script>
+const tasks = [...document.querySelectorAll(".task")];
+function update(){
+  const n = tasks.filter(t => t.classList.contains("done")).length;
+  document.getElementById("bar").style.width = (n / tasks.length * 100) + "%";
+  document.getElementById("clear").hidden = n < tasks.length;
+}
+tasks.forEach(t => t.querySelector(".chk").addEventListener("click", e => {
+  const on = t.classList.toggle("done");
+  e.currentTarget.setAttribute("aria-pressed", on);
+  update();
+}));
+const p = document.getElementById("ppl");
+function w(){ const n = +p.value; document.getElementById("pplV").textContent = n + "人";
+  document.getElementById("wAns").textContent = `3日分で${n * 9}リットル。2リットルのペットボトルなら${Math.ceil(n * 9 / 2)}本です。`; }
+p.addEventListener("input", w); w();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一歩目：家計簿｜ゼロ歩目</title>
+<meta name="description" content="家計簿の一歩目。ゴールは、3つに分けて1週間だけ記録すること。やることは3つだけです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゼロ歩目">
+<meta property="og:title" content="一歩目：家計簿｜ゼロ歩目">
+<meta property="og:description" content="家計簿の一歩目。ゴールは、3つに分けて1週間だけ記録すること。やることは3つだけです。">
+<meta property="og:url" content="https://ippome-lab.pages.dev/zero/kakeibo-1.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a86b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E0%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="z.css">
+
+
+<header class="band">
+  <div class="wrap">
+    <nav class="steps" aria-label="段階"><a class="back" href="./#kakeibo">ゼロ歩目</a><span class="now">一歩目</span><span>二歩目</span></nav>
+    <h1>一歩目</h1>
+    <p>家計簿の「最初の1週間」だけ。細かい分け方は、続いてからで間に合います。</p>
+  </div>
+</header>
+
+<main class="band"><div class="wrap peek">
+  <div class="goal"><span class="flag" aria-hidden="true">📒</span><div><b>ゴール：3つに分けて、1週間だけ記録する</b><p>毎日つけなくてかまいません。1週間たったときに、何にいくら使ったかがざっくりわかれば成功です。</p></div></div>
+
+  <h2 class="sec">手元に用意するもの</h2>
+  <ul class="need">
+    <li>スマホ（またはノート）</li>
+    <li>レシート（なくても大丈夫）</li>
+    <li>1回1分くらい</li>
+  </ul>
+  
+
+  <h2 class="sec">やることは3つ</h2>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <ol class="list" id="list">
+    <li class="task">
+      <h3><span class="no">1</span>つける方法を1つ決める</h3>
+      <p>家計簿アプリ、スマホのメモ、ノート、表計算ソフトのどれでもかまいません。いちばん手間が少ないと思えるものを選びます。迷ったら、いつも持っているスマホで。</p>
+      <details class="you"><summary>アプリで迷う人</summary><div class="in"><p>最初は、入力が少なくてすむものを選びます。銀行やカードとつなげる機能は便利ですが、慣れてからで大丈夫です。スマホのメモに「日付・種類・金額」と書くだけでも、立派な家計簿です。</p></div></details>
+      <button class="chk" aria-pressed="false">決めた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">2</span>分け方を3つにする</h3>
+      <p>「食費」「遊び」「その他」の3つだけにします。最初から細かく分けると、どこに入れるか迷うたびに面倒になります。</p>
+      <p class="tip">何に使ったか思い出せないお金は、悩まず「その他」に入れます。</p>
+      <button class="chk" aria-pressed="false">決めた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">3</span>1週間、使ったお金を記録する</h3>
+      <p>毎日つけなくて大丈夫です。レシートをためておいて、週に2〜3回まとめて入れても続きます。財布の中のお金と合わなくても、気にしないでください。</p>
+      <details class="you"><summary>現金をあまり使わない人</summary><div class="in"><p>カードやスマホ決済の利用履歴を見ながら、週に1回まとめて入れると楽です。</p></div></details>
+      <button class="chk" aria-pressed="false">1週間つけた</button>
+    </li>
+  </ol>
+
+  <div class="clear" id="clear" hidden>
+    <b>一歩目、おしまい。</b>
+    1週間ぶんの数字があれば、何にいちばん使っているかが見えてきます。1か月続けて振り返るところまでは、二歩目ガイドで説明します。
+    <br><a href="kakeibo-2.html">二歩目ガイドへ →</a>
+  </div>
+
+  <h2 class="sec" style="margin-top:28px">ここで止まりやすい</h2>
+  <details><summary>レシートをもらい忘れた</summary><p>だいたいの金額で入れてかまいません。思い出せなければ、飛ばしても大丈夫です。</p></details>
+  <details><summary>1円単位で合わない</summary><p>合わせなくていいです。家計簿の目的は、何にいちばん使っているかを知ることです。</p></details>
+  <details><summary>つけ忘れた日がある</summary><p>気にせず、次の日から再開してください。空いた日があっても、1週間の合計はだいたいわかります。</p></details>
+
+  <footer>
+  <p>ここに書いたことは一般的な目安です。特定のアプリや商品をすすめるものではありません。</p>
+  <p>このページで押したボタンは、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
+  <p>更新日：2026年12月13日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+</footer>
+</div></main>
+
+<script>
+const tasks = [...document.querySelectorAll(".task")];
+function update(){
+  const n = tasks.filter(t => t.classList.contains("done")).length;
+  document.getElementById("bar").style.width = (n / tasks.length * 100) + "%";
+  document.getElementById("clear").hidden = n < tasks.length;
+}
+tasks.forEach(t => t.querySelector(".chk").addEventListener("click", e => {
+  const on = t.classList.toggle("done");
+  e.currentTarget.setAttribute("aria-pressed", on);
+  update();
+}));
+
+</script>
+</body>
+</html>

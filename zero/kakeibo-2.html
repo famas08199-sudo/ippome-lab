@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>二歩目ガイド：家計簿｜ゼロ歩目</title>
+<meta name="description" content="家計簿の二歩目ガイド。週に1回見る、いちばん多いものを知る、固定費、1か月の振り返り、来月変える1つまでを説明します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゼロ歩目">
+<meta property="og:title" content="二歩目ガイド：家計簿｜ゼロ歩目">
+<meta property="og:description" content="家計簿の二歩目ガイド。週に1回見る、いちばん多いものを知る、固定費、1か月の振り返り、来月変える1つまでを説明します。">
+<meta property="og:url" content="https://ippome-lab.pages.dev/zero/kakeibo-2.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a86b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E0%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="z.css">
+<style>.kvl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-top:8px}.kvl b{font-size:20px}</style>
+
+<header class="band">
+<div class="wrap">
+<nav class="steps" aria-label="段階"><a class="back" href="./#kakeibo">ゼロ歩目</a><a class="back" href="kakeibo-1.html">一歩目</a><span class="now">二歩目</span></nav>
+<h1>二歩目ガイド</h1>
+<p>1週間つけてみたあなたへ。ここからは1か月続けて、来月1つだけ変えるところまでを、順番に説明します。全部を一度に読まなくて大丈夫です。</p>
+</div>
+</header>
+
+<main class="band"><div class="wrap peek">
+<div class="goal"><span class="flag" aria-hidden="true">🗓️</span><div><b>ゴール：1か月記録が続いて、来月変えることが1つ決まっている</b><p>ゆっくり読んで15分くらい。気になる章だけ読んでもかまいません。</p></div></div>
+
+<nav class="toc" aria-label="目次">
+<b>このガイドの流れ</b>
+<ol id="toc">
+<li><a href="#c1">週に1回だけ見る</a></li>
+<li><a href="#c2">いちばん多い分類を知る</a></li>
+<li><a href="#c3">毎月決まって出ていくお金</a></li>
+<li><a href="#c4">1か月を振り返る</a></li>
+<li><a href="#c5">来月、1つだけ変える</a></li>
+<li><a href="#c6">やらないほうがいいこと</a></li>
+<li><a href="#c7">自分のルールを決める</a></li>
+</ol>
+</nav>
+
+<section class="ch" id="c1">
+<span class="label">1 / 7</span>
+<h2>週に1回だけ見る</h2>
+<p class="know">ここで分かること：記録を「意味のあるもの」にする、いちばん簡単な方法。</p>
+<p>記録するだけで見返さないと、だんだん面倒になってやめてしまいます。週に1回、その週にいくら使ったかの合計だけを見ます。</p>
+<p>大事なのは、<b>反省会にしないこと</b>です。「使いすぎた」と落ち込むと、見るのがいやになります。見るだけでOKです。</p>
+<div class="box"><p class="q">見る日は、いつにしますか？</p><div class="opts" data-q="1"><button class="opt" data-say="1週間の終わりにまとめて見られて、次の週の予定も立てやすい日です。" data-rule="日曜の夜に1週間の合計を見る">日曜の夜</button><button class="opt" data-say="お金が入る日に見ると、次の1か月の使い方を考えるきっかけになります。ただ月1回だと少ないので、週1回も合わせて見ましょう。" data-rule="お金が入る日と、週1回合計を見る">給料日・仕送りの日</button><button class="opt" data-say="通学や通勤の電車の中など、すき間の時間に見られる日です。" data-rule="月曜の朝に先週の合計を見る">月曜の朝</button></div><p class="ans"></p></div>
+<div class="sum"><b>ここまでのまとめ</b>週に1回、合計だけ見る。反省会にしない。</div>
+</section>
+
+<section class="ch" id="c2">
+<span class="label">2 / 7</span>
+<h2>いちばん多い分類を知る</h2>
+<p class="know">ここで分かること：家計簿でいちばん大事な、たった1つのこと。</p>
+<p>3つの分類のうち、どれにいちばん使っているかがわかれば、家計簿の大事な役目はもう果たせています。お金のことを考えるとき、どこから見ればいいかがわかるからです。</p>
+<div class="box">
+<p class="q">1か月だとどうなるか、だいたいの金額を入れてみてください。</p>
+<label class="kvl" for="kF">食費 <b class="num" id="kFV"></b></label><input type="range" id="kF" min="0" max="80000" step="1000" value="30000">
+<label class="kvl" for="kA">遊び <b class="num" id="kAV"></b></label><input type="range" id="kA" min="0" max="80000" step="1000" value="20000">
+<label class="kvl" for="kE">その他 <b class="num" id="kEV"></b></label><input type="range" id="kE" min="0" max="80000" step="1000" value="10000">
+<p class="ans" id="kAns"></p>
+</div>
+<div class="sum"><b>ここまでのまとめ</b>3つのうち、いちばん多いものがわかれば十分。そこが見直すときの入り口になる。</div>
+</section>
+
+<section class="ch" id="c3">
+<span class="label">3 / 7</span>
+<h2>毎月決まって出ていくお金</h2>
+<p class="know">ここで分かること：一度見直すだけで、ずっと効くところ。</p>
+<p>家賃、スマホ代、サブスクなど、毎月かならず出ていくお金を「固定費」と呼びます。家計簿の3つとは別に、一度だけ書き出してみます。</p>
+<p>固定費は、一度見直すと毎月ずっと効きます。使っていないサブスクが1つ見つかれば、それだけで一歩前進です。</p>
+<div class="box">
+<p class="q">使っていないサブスクの月額を入れてみてください。</p>
+<label class="kvl" for="sub">月額 <b class="num" id="subV"></b></label><input type="range" id="sub" min="100" max="3000" step="100" value="980">
+<div class="out"><div><small>1年で</small><b class="num" id="sub1"></b></div><div><small>5年で</small><b class="num" id="sub5"></b></div></div>
+</div>
+<div class="sum"><b>ここまでのまとめ</b>固定費を一度書き出す。使っていないものを1つやめるだけで、ずっと効く。</div>
+</section>
+
+<section class="ch" id="c4">
+<span class="label">4 / 7</span>
+<h2>1か月を振り返る</h2>
+<p class="know">ここで分かること：1か月たったときに、何を見ればいいのか。</p>
+<p>1か月たったら、15分だけ時間をとって振り返ります。見るのは3つだけです。</p>
+<ol class="pl"><li>全体の合計</li><li>3つの分類ごとの合計</li><li>思っていたより多かったもの、少なかったものを1つずつ</li></ol>
+<p>数字がぴったり合っていなくても、だいたいの大きさがわかれば十分です。</p>
+<div class="sum"><b>ここまでのまとめ</b>合計、分類ごと、思ったより多かったもの。15分で十分。</div>
+</section>
+
+<section class="ch" id="c5">
+<span class="label">5 / 7</span>
+<h2>来月、1つだけ変える</h2>
+<p class="know">ここで分かること：家計簿を「つけるだけ」で終わらせないために。</p>
+<p>振り返ったら、来月変えることを<b>1つだけ</b>決めます。いくつも決めると、続きません。</p>
+<div class="box"><p class="q">来月、1つ変えるなら？</p><div class="opts" data-q="2"><button class="opt" data-say="上限は、今月より少しだけ下げるくらいがちょうどいいです。いきなり半分にすると、反動で使ってしまいがちです。" data-rule="遊びは今月より少しだけ少なく">遊びに使う上限を決める</button><button class="opt" data-say="金額より回数のほうが、守りやすいことが多いです。「週3回まで」のように決めてみましょう。" data-rule="コンビニは回数を決めて寄る">コンビニに寄る回数を決める</button><button class="opt" data-say="いちばん楽で、効果がずっと続く方法です。我慢もいりません。" data-rule="使っていないサブスクを1つやめる">使っていないサブスクを1つやめる</button></div><p class="ans"></p></div>
+<details class="you"><summary>いちばん多い分類を、もう少し知りたい人</summary><div class="in"><p>そこだけ2つに分けてみます。たとえば食費を「外食」と「自炊・食材」に分けるなど。ほかの分類は3つのままでかまいません。</p></div></details>
+<div class="sum"><b>ここまでのまとめ</b>変えるのは1つだけ。少しだけ、守れるくらいに。</div>
+</section>
+
+<section class="ch" id="c6">
+<span class="label">6 / 7</span>
+<h2>やらないほうがいいこと</h2>
+<p class="know">ここで分かること：続けている人がつまずきやすいところ。</p>
+<ul class="ng">
+<li><b>最初から細かく分ける</b><span>分け方に迷うたびに、つけるのが面倒になります。</span></li>
+<li><b>1円単位で合わせようとする</b><span>合わない日が続くと、それだけで嫌になります。</span></li>
+<li><b>見るたびに反省会をする</b><span>見るのがいやになると、記録もやめてしまいます。</span></li>
+<li><b>全部を一度に節約しようとする</b><span>我慢が多すぎると続きません。変えるのは1つずつです。</span></li>
+</ul>
+<div class="box"><p class="q">つけ忘れが続いたら、どうしますか？</p><div class="opts" data-q="3"><button class="opt" data-say="それでいいです。空いた日を埋めようとしないほうが、続きます。" data-rule="つけ忘れても、気にせず今日から再開">気にせず今日から再開</button><button class="opt" data-say="カードやスマホ決済なら、あとからでも追えます。週1回の見る日に、まとめて入れましょう。" data-rule="つけ忘れたら、見る日にまとめて入れる">利用履歴やレシートからまとめて入れる</button><button class="opt" data-say="分類までしなくても、合計がわかれば十分役に立ちます。" data-rule="つけ忘れた週は、合計だけ書く">その週は合計だけ書く</button></div><p class="ans"></p></div>
+<div class="sum"><b>ここまでのまとめ</b>細かくしない、合わせない、反省しない、1つずつ。</div>
+</section>
+
+<section class="ch" id="c7">
+<span class="label">7 / 7</span>
+<h2>自分のルールを決める</h2>
+<p class="know">ここで分かること：これからの1年、何をすればいいのか。</p>
+<p>途中の章で選んだことが、そのまま自分のルールになります。まだ選んでいない問いがあれば、戻って選んでみてください。</p>
+<div class="clear" id="clear" hidden>
+<b>二歩目、おしまい。</b>
+<span id="rule"></span><br>スマホのメモに貼っておくと、迷ったときに見返せます。
+</div>
+<p id="left" class="ans">あと3つ選ぶと、ルールがまとまります。</p>
+<div class="box">
+<p class="q">ときどきやること</p>
+<ul class="year">
+<li><label><input type="checkbox">毎月、1か月を振り返って、来月変えることを1つ決める</label></li>
+<li><label><input type="checkbox">年に1回、固定費を書き出して見直す</label></li>
+<li><label><input type="checkbox">いちばん多い分類だけ、少し細かく分けてみる</label></li>
+<li><label><input type="checkbox">お金の流れが見えたら、資産形成のテーマものぞいてみる</label></li>
+</ul>
+<p class="note">チェックは保存されません。月末の日を、スマホのカレンダーに「振り返りの日」として入れておくと忘れにくいです。</p>
+</div>
+<a class="nextch" href="./">ほかのテーマをのぞく →</a>
+</section>
+
+<footer>
+  <p>ここに書いたことは一般的な目安です。特定のアプリや商品をすすめるものではありません。</p>
+  <p>このページで選んだ内容は、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
+  <p>更新日：2026年12月13日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+</footer>
+</div></main>
+
+<script>
+const $ = id => document.getElementById(id);
+const yen = v => Math.round(v).toLocaleString() + "円";
+// 選ぶ問い → 自分のルール
+const groups = [...document.querySelectorAll(".opts[data-q]")], pick = {};
+groups.forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  g.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+  g.nextElementSibling.textContent = b.dataset.say;
+  pick[g.dataset.q] = b.dataset.rule;
+  const n = Object.keys(pick).length;
+  $("left").textContent = n < groups.length ? `あと${groups.length - n}つ選ぶと、ルールがまとまります。` : "";
+  if (n === groups.length) {
+    $("rule").textContent = "自分のルール：" + groups.map(x => `「${pick[x.dataset.q]}」`).join("") + "。";
+    $("clear").hidden = false;
+  }
+}));
+// 読んだ章に✓
+const links = [...document.querySelectorAll("#toc a")];
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { const l = links.find(a => a.hash === "#" + en.target.id); if (l) l.classList.add("read"); }
+  }), { rootMargin: "0px 0px -70% 0px" });
+  document.querySelectorAll(".ch").forEach(s => io.observe(s));
+}
+function kk(){ const v = {食費:+$("kF").value, 遊び:+$("kA").value, その他:+$("kE").value};
+  $("kFV").textContent = yen(v.食費); $("kAV").textContent = yen(v.遊び); $("kEV").textContent = yen(v.その他);
+  const all = v.食費 + v.遊び + v.その他, top = Object.keys(v).reduce((a, b) => v[a] >= v[b] ? a : b);
+  $("kAns").textContent = all ? `1か月で${yen(all)}。いちばん多いのは「${top}」で、全体の${Math.round(v[top] / all * 100)}%です。見直すなら、ここから。` : "金額を入れると、いちばん多いものが出ます。"; }
+["kF","kA","kE"].forEach(k => $(k).addEventListener("input", kk)); kk();
+function sb(){ const m = +$("sub").value; $("subV").textContent = yen(m); $("sub1").textContent = yen(m * 12); $("sub5").textContent = yen(m * 60); }
+$("sub").addEventListener("input", sb); sb();
+</script>
+</body>
+</html>
