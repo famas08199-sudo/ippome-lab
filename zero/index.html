@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
 <link rel="stylesheet" href="z.css">
 <style>
-.stat{margin:0 0 14px;font-size:13.5px;color:var(--mut)}
+.stat{margin:14px 0 0;font-size:13.5px;color:var(--mut)}
 .stat b{color:var(--ink)}
 .stat a{color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -85,33 +85,27 @@
 .idc b{display:block;font-size:14px;margin-top:6px}
 .idc small{color:var(--mut);font-size:12.5px}
 @media(max-width:560px){.tapzone{grid-template-columns:minmax(0,1fr)}.tap{justify-self:center}.duo canvas{height:110px}}
+
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.top b{font:900 20px/1 "Zen Kaku Gothic New",sans-serif;color:var(--em)}
+.top span{font-size:13px;color:var(--mut)}
+main.band{padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 14px;margin:0 0 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-weight:700;font-size:14px;line-height:1;font-family:inherit;min-height:36px;padding:0 12px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.more{margin:36px 0 0}
+.more .chips{flex-wrap:wrap;overflow:visible}
 </style>
 
-<header class="band">
-  <div class="wrap">
-    <nav class="steps" aria-label="段階"><span class="now">ゼロ歩目</span><span>一歩目</span><span>二歩目</span></nav>
-    <h1>ゼロ歩目</h1>
-    <p>名前は知ってるけど、ちゃんと見たことはないこと。まだ始めなくていいので、ちょっとだけのぞいてみてください。</p>
-  </div>
-</header>
+<div class="band"><div class="wrap top" id="top"><b>ゼロ歩目</b><span>知らないだけで、やってみたら意外といいかも</span></div></div>
 
 <main class="band"><div class="wrap">
-  <h2 class="sec">気になるものをのぞく</h2>
-  <div class="shelf" id="shelf">
-    <button class="card" data-t="money"><b>資産形成</b><small>いつものお金の行き先を、少し変えてみたら</small></button>
-    <button class="card" data-t="pc"><b>ゲーミングPC</b><small>なめらかさの違い</small></button>
-    <button class="card" data-t="exercise"><b>運動習慣</b><small>週1回でも変わること</small></button>
-    <button class="card" data-t="kakeibo"><b>家計簿</b><small>つけたら見えたもの</small></button>
-    <button class="card" data-t="bousai"><b>防災の備え</b><small>停電の夜を想像する</small></button>
-    <button class="card" data-t="travel"><b>海外旅行</b><small>思ったより近い国</small></button>
-    <button class="card" data-t="organ"><b>臓器提供</b><small>カード1枚の話</small></button>
-  </div>
+  <nav class="chips" aria-label="テーマ"><button class="chip" data-t="money">資産形成</button><button class="chip" data-t="pc">ゲーミングPC</button><button class="chip" data-t="exercise">運動</button><button class="chip" data-t="kakeibo">家計簿</button><button class="chip" data-t="bousai">防災</button><button class="chip" data-t="travel">海外旅行</button><button class="chip" data-t="organ">臓器提供</button></nav>
 
   <!-- 資産形成 -->
   <section id="p-money" class="peek" aria-labelledby="h-money" hidden>
     <p class="lead" id="h-money">月3,000円を20年積み立てたら、<br><em>いくらになる</em>と思う？</p>
-    <p class="stat">NISAの口座を作った人のうち、<b>約4割</b>は2024年の1年間に1円も買っていません（<a href="https://www.nomura-am.co.jp/amrc/pdf/reports/2607.pdf">金融庁データを紹介したレポート</a>）</p>
-    <p class="sub">まずは、回してみたい「なんとなくの出費」を1つ。そのあと直感で予想してください。</p>
     <div class="stage">
       <p class="q">どれを回してみる？（金額は目安です）</p>
       <div class="picks" id="picks">
@@ -149,6 +143,7 @@
       </div>
       <p class="note">年4%で毎月積み立てた場合の計算です。実際は年によって上がったり下がったりして、元本を下回ることもあります。税金や手数料は入れていません。</p>
     </div>
+    <p class="stat" style="margin:14px 0 0">NISAの口座を作った人のうち、<b>約4割</b>は2024年の1年間に1円も買っていません（<a href="https://www.nomura-am.co.jp/amrc/pdf/reports/2607.pdf">金融庁データを紹介したレポート</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>増えた分に税金がかからない</b><p>NISAという国の制度を使うと、増えた分にふつうかかる約20%の税金がかかりません。</p></div>
@@ -165,7 +160,6 @@
   <!-- ゲーミングPC -->
   <section id="p-pc" class="peek" aria-labelledby="h-pc" hidden>
     <p class="lead" id="h-pc">なめらかなのは、どっち？<br><em>5問で、目の良さ</em>を試します</p>
-    <p class="sub">2つの丸は同じ動きです。違うのは、画面を書きかえる回数だけ。</p>
     <div class="stage">
       <div id="hzPlay">
         <div class="meta"><span id="hzRound"></span><span id="hzMine"></span></div>
@@ -196,8 +190,6 @@
   <!-- 運動習慣 -->
   <section id="p-exercise" class="peek" aria-labelledby="h-exercise" hidden>
     <p class="lead" id="h-exercise">10秒、連打してください。<br>1タップ＝<em>10分の散歩</em>1回です</p>
-    <p class="stat">週1日以上は運動したい人が<b>66.6%</b>、実際にやれている人は<b>52.5%</b>（<a href="https://www.mext.go.jp/sports/b_menu/houdou/jsa_00202.html">スポーツ庁 2024年度</a>）</p>
-    <p class="sub">10分の散歩でも、積み重なるとどこまで行けるか。指で歩いてみてください。</p>
     <div class="stage">
       <div class="tapzone">
         <div>
@@ -231,6 +223,7 @@
       <div class="res" id="exRes" hidden></div>
       <p class="note">10分の散歩を、時速4km（約0.67km）として計算しています。距離はおおよその目安です。</p>
     </div>
+    <p class="stat" style="margin:14px 0 0">週1日以上は運動したい人が<b>66.6%</b>、実際にやれている人は<b>52.5%</b>（<a href="https://www.mext.go.jp/sports/b_menu/houdou/jsa_00202.html">スポーツ庁 2024年度</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>散歩もちゃんと運動</b><p>話しながら歩けるくらいの速さで十分です。着替えも道具もいりません。</p></div>
@@ -247,8 +240,6 @@
   <!-- 家計簿 -->
   <section id="p-kakeibo" class="peek" aria-labelledby="h-kakeibo" hidden>
     <p class="lead" id="h-kakeibo">あなたのお金は、<br><em>どこに消えている</em>タイプ？</p>
-    <p class="stat">家計簿をつけている人は<b>30.6%</b>。やめた・つけない理由のいちばんは「面倒で手間」の<b>60.4%</b>（<a href="https://money.it-trend.jp/reports/household/expenses/17-0001">ITトレンドMoney 2025年</a>）</p>
-    <p class="sub">5問だけ。いちばん近いものを、直感で選んでください。</p>
     <div class="stage">
       <div id="kQuiz">
         <div class="meta"><span id="kNo"></span><span>お金の使い方診断</span></div>
@@ -258,6 +249,7 @@
       <div class="res" id="kRes" hidden></div>
       <p class="note">遊びの診断です。家計簿をつけると、ほんとうのタイプがわかります。</p>
     </div>
+    <p class="stat" style="margin:14px 0 0">家計簿をつけている人は<b>30.6%</b>。やめた・つけない理由のいちばんは「面倒で手間」の<b>60.4%</b>（<a href="https://money.it-trend.jp/reports/household/expenses/17-0001">ITトレンドMoney 2025年</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>細かく分けなくていい</b><p>「食費・遊び・その他」の3つで十分です。分け方に迷うことが、続かない一番の原因になります。</p></div>
@@ -274,8 +266,6 @@
   <!-- 防災の備え -->
   <section id="p-bousai" class="peek" aria-labelledby="h-bousai" hidden>
     <p class="lead" id="h-bousai">夜10時、大きな揺れで<em>停電</em>。<br>あなたは朝まで乗り切れる？</p>
-    <p class="stat">20代で防災は必要だと感じている人は<b>64%</b>、家で備えができている人は<b>26%</b>（<a href="https://www.cross-m.co.jp/news/release/20260818">クロス・マーケティング 2026年</a>）</p>
-    <p class="sub">5つの場面で、どうするかを選んでください。正解は1つとは限りません。</p>
     <div class="night" id="night">
       <div id="bPlay">
         <div class="meta"><span id="bClock"></span><span class="batt">スマホ <i id="bBatt"></i> <span id="bPct"></span></span></div>
@@ -287,6 +277,7 @@
       <div class="res" id="bRes" hidden></div>
     </div>
     <p class="note">物語は、わかりやすくするための一例です。実際の災害では、自治体の案内にしたがってください。</p>
+    <p class="stat" style="margin:14px 0 0">20代で防災は必要だと感じている人は<b>64%</b>、家で備えができている人は<b>26%</b>（<a href="https://www.cross-m.co.jp/news/release/20260818">クロス・マーケティング 2026年</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>水は1人1日3リットル</b><p>飲み水と料理に使う水の目安です。3日分なら2リットルのペットボトル5本くらいです。</p></div>
@@ -303,8 +294,6 @@
   <!-- 海外旅行 -->
   <section id="p-travel" class="peek" aria-labelledby="h-travel" hidden>
     <p class="lead" id="h-travel">ルーレットを回して、<br>行き先の<em>飛行時間</em>を当ててください</p>
-    <p class="stat">大学生の<b>約8割</b>は海外旅行に行きたい。でも、行ったことがあるのは<b>約5割</b>（<a href="https://www.travelvoice.jp/20260805-160268">日本旅行業協会 2026年</a>）</p>
-    <p class="sub">思っているより近い国、意外と多いです。</p>
     <div class="stage">
       <div class="meta"><span>東京から直行便で</span><span id="trScore">当たり 0 / 0</span></div>
       <div class="wheel" id="trWheel">？</div>
@@ -316,6 +305,7 @@
       <div class="res" id="trRes" hidden></div>
       <p class="note">飛行時間は東京から直行便で行くときのおおよその目安で、空港や便、季節によって変わります。</p>
     </div>
+    <p class="stat" style="margin:14px 0 0">大学生の<b>約8割</b>は海外旅行に行きたい。でも、行ったことがあるのは<b>約5割</b>（<a href="https://www.travelvoice.jp/20260805-160268">日本旅行業協会 2026年</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>パスポートはスマホで申請できる</b><p>マイナンバーカードがあれば、申請は家から。窓口に行くのは受け取りの1回だけです。</p></div>
@@ -332,8 +322,6 @@
   <!-- 臓器提供 -->
   <section id="p-organ" class="peek" aria-labelledby="h-organ" hidden>
     <p class="lead" id="h-organ">臓器提供の意思表示、<br><em>3問</em>だけ答えてみてください</p>
-    <p class="stat">提供したいと思っている人は<b>42.4%</b>、実際に意思を表示している人は<b>19.9%</b>（<a href="https://www.mhlw.go.jp/web_magazine/feature/20261001.html">内閣府 2025年7月調査</a>）</p>
-    <p class="sub">知らなくても大丈夫です。このページは、どの意思もすすめていません。</p>
     <div class="stage">
       <div id="ogQuiz">
         <div class="meta"><span id="ogNo"></span><span id="ogScore"></span></div>
@@ -350,6 +338,8 @@
         <p class="note">カードの絵は、書く欄の場所を伝えるためのイメージです。実際の見た目とは違います。</p>
       </div>
     </div>
+    <p class="sub" style="margin:14px 0 0">知らなくても大丈夫です。このページは、どの意思もすすめていません。</p>
+    <p class="stat" style="margin:14px 0 0">提供したいと思っている人は<b>42.4%</b>、実際に意思を表示している人は<b>19.9%</b>（<a href="https://www.mhlw.go.jp/web_magazine/feature/20261001.html">内閣府 2025年7月調査</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
     <div class="facts">
       <div class="fact"><b>「提供する」は15歳以上から</b><p>「提供する」意思は15歳以上で有効です。「提供しない」意思は、年齢に関係なく有効です。</p></div>
@@ -362,6 +352,11 @@
       <a href="organ-1.html">一歩目へ →</a>
     </div>
   </section>
+
+  <div class="more">
+    <h2 class="sec">ほかのテーマでも遊ぶ</h2>
+    <nav class="chips" aria-label="ほかのテーマ"><button class="chip" data-t="money">資産形成</button><button class="chip" data-t="pc">ゲーミングPC</button><button class="chip" data-t="exercise">運動</button><button class="chip" data-t="kakeibo">家計簿</button><button class="chip" data-t="bousai">防災</button><button class="chip" data-t="travel">海外旅行</button><button class="chip" data-t="organ">臓器提供</button></nav>
+  </div>
 
   <footer>
     <p>数字はそれぞれの調査を書いた時点の内容です。調査ごとに対象や聞き方が違うので、数字どうしは比べずに見てください。</p>
@@ -386,16 +381,16 @@ function show(t, scroll){
   if (!IDS.includes(t)) t = "money";
   cur = t;
   IDS.forEach(k => $("p-" + k).hidden = k !== t);
-  document.querySelectorAll("#shelf .card").forEach(c => c.setAttribute("aria-current", String(c.dataset.t === t)));
+  document.querySelectorAll(".chips [data-t]").forEach(c => c.setAttribute("aria-current", String(c.dataset.t === t)));
   if (t === "pc") hzSize();
-  if (scroll) $("p-" + t).scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  if (scroll) $("top").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
 }
-$("shelf").addEventListener("click", e => {
-  const c = e.target.closest(".card"); if (!c) return;
+document.addEventListener("click", e => {
+  const c = e.target.closest(".chips [data-t]"); if (!c) return;
   try { history.replaceState(null, "", "#" + c.dataset.t); } catch (err) {}
-  show(c.dataset.t, true);
+  show(c.dataset.t, !!c.closest(".more"));
 });
-addEventListener("hashchange", () => show(location.hash.slice(1), true));
+addEventListener("hashchange", () => show(location.hash.slice(1), false));
 
 /* ───── 資産形成：予想して答え合わせ ───── */
 {
@@ -802,8 +797,10 @@ $("ogPick").addEventListener("click", e => {
 renderOrgan();
 
 /* はじめに表示するテーマ */
+// # で指定がなければ、開くたびに違うテーマから（臓器提供はえらばれたときだけ）
 const h = location.hash.slice(1);
-show(IDS.includes(h) ? h : "money", IDS.includes(h));
+const FIRST = ["money","pc","exercise","kakeibo","bousai","travel"];
+show(IDS.includes(h) ? h : FIRST[Math.floor(Math.random() * FIRST.length)], false);
 }
 </script>
 </body>
