@@ -105,14 +105,14 @@ main.band{padding-top:8px}
 
   <!-- 資産形成 -->
   <section id="p-money" class="peek" aria-labelledby="h-money" hidden>
-    <p class="lead" id="h-money">月3,000円を20年積み立てたら、<br><em>いくらになる</em>と思う？</p>
+    <p class="lead" id="h-money">毎月コツコツ20年積み立てたら、<br><em>いくらになる</em>と思う？</p>
     <div class="stage">
-      <p class="q">どれを回してみる？（金額は目安です）</p>
+      <p class="q">毎月いくら積み立てる？</p>
       <div class="picks" id="picks">
-        <button class="pick" data-m="1000" data-n="使ってないサブスク1つ"><span class="em" aria-hidden="true">📺</span><b>使ってないサブスク1つ</b><small class="num">月1,000円</small></button>
-        <button class="pick" data-m="3000" data-n="平日のコンビニコーヒー"><span class="em" aria-hidden="true">☕</span><b>コンビニコーヒー（平日毎日）</b><small class="num">月3,000円</small></button>
-        <button class="pick" data-m="5000" data-n="飲み会1回"><span class="em" aria-hidden="true">🍻</span><b>飲み会1回</b><small class="num">月5,000円</small></button>
-        <button class="pick" data-m="10000" data-n="ガチャ・課金"><span class="em" aria-hidden="true">🎮</span><b>ガチャ・課金</b><small class="num">月10,000円</small></button>
+        <button class="pick" data-m="10000" data-n="月1万円"><b>月1万円</b><small class="num">1日あたり約330円</small></button>
+        <button class="pick" data-m="20000" data-n="月2万円"><b>月2万円</b><small class="num">1日あたり約660円</small></button>
+        <button class="pick" data-m="30000" data-n="月3万円"><b>月3万円</b><small class="num">1日あたり約1,000円</small></button>
+        <button class="pick" data-m="50000" data-n="月5万円"><b>月5万円</b><small class="num">1日あたり約1,650円</small></button>
       </div>
       <div id="mGuessBox" hidden>
         <p class="q" id="mQ" style="margin-top:18px"></p>
@@ -411,7 +411,7 @@ function choose(btn){
   const m = +btn.dataset.m, pts = series(m), end = pts[pts.length - 1];
   const paid = man(end.paid), val = man(end.val);
   const cands = [{v: paid, k: "paid"}, {v: Math.round(val * 0.8), k: "low"}, {v: val, k: "ok"}, {v: Math.round(val * 1.6), k: "high"}];
-  $("mQ").textContent = `${btn.dataset.n}（月${m.toLocaleString()}円）を20年。いくらになると思う？`;
+  $("mQ").textContent = `${btn.dataset.n}を20年。いくらになると思う？`;
   $("mGuess").innerHTML = shuffle(cands).map(c => `<button class="opt" data-k="${c.k}">${c.v.toLocaleString()}万円</button>`).join("");
   $("mGuessBox").hidden = false; $("mReveal").hidden = true;
   $("mGuessBox").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "nearest"});
@@ -428,14 +428,14 @@ function reveal(k){
   $("mReveal").hidden = false;
   const [emo, title, body] = VERDICT[k], v = end.val;
   const things = [
-    ["✈️", "15万円の旅行", Math.floor(v / 150000) + "回"],
-    ["🖥️", "20万円のゲーミングPC", Math.floor(v / 200000) + "台"],
-    ["🏠", "家賃6万円", Math.floor(v / 60000) + "か月分"],
-    ["🍜", "1杯1,000円のラーメン", Math.floor(v / 1000).toLocaleString() + "杯"]
+    ["合計のうち、増えた分", Math.round((v - end.paid) / v * 100) + "%"],
+    ["あと10年続けて30年なら", "約" + man(m * (Math.pow(1 + R, 360) - 1) / R).toLocaleString() + "万円"],
+    ["月20万円の生活費なら", (Math.floor(v / 200000 / 12 * 10) / 10) + "年分"],
+    ["このあと増えた分だけ使うと", "毎月約" + (Math.round(v * 0.04 / 12 / 1000) / 10) + "万円"]
   ];
   $("mRes").innerHTML = `<div class="emo">${emo}</div><h3>${title}</h3><p>${body}</p>
-    <div class="mini">${things.map(t => `<div>${t[0]} ${t[1]}<b class="num">${t[2]}</b></div>`).join("")}</div>
-    <p class="one">ほかの出費でも試せます。上の4つから、別のものを押してみてください。</p>`;
+    <div class="mini">${things.map(t => `<div>${t[0]}<b class="num">${t[1]}</b></div>`).join("")}</div>
+    <p class="one">「増えた分だけ使う」は、残ったお金が年4%で増え続けた場合の計算です。ほかの金額でも試せます。上の4つから、別のものを押してみてください。</p>`;
   cancelAnimationFrame(raf);
   const t0 = performance.now(), dur = reduce ? 0 : 1400;
   const step = now => {
