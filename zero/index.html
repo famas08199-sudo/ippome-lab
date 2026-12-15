@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ゼロ歩目</title>
-<meta name="description" content="名前は知っているけど、ちゃんと見たことはないこと。資産形成、ゲーミングPC、運動、家計簿、防災、海外旅行、臓器提供の意思表示を、ちょっとだけのぞいて「意外といいかも」を体験できるページです。">
+<meta name="description" content="名前は知っているけど、ちゃんと見たことはないこと。国内旅行、テーマパーク、水族館・博物館、温泉・銭湯、ゲーミングPC、海外旅行、資産形成、家計簿、運動、防災、臓器提供の意思表示を、ちょっとだけのぞいて「意外といいかも」を体験できるページです。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ゼロ歩目">
 <meta property="og:title" content="ゼロ歩目">
@@ -108,12 +108,124 @@ main.band{padding-top:8px}
 #mChart{display:block;width:100%;height:auto;color:var(--ink)}
 .res .diff{font:800 clamp(34px,9vw,48px)/1.1 "Schibsted Grotesk",sans-serif;color:var(--em);margin:4px 0}
 .res .diff small{font-size:18px;margin-left:2px}
+
+.grp{display:grid;gap:4px;margin-bottom:4px}
+.grp small{font-size:12px;font-weight:700;color:var(--mut)}
+.grp .chips{padding-bottom:6px;margin:0}
+#kkMap{display:grid;gap:8px}
+.reg small{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
+.reg div{display:flex;flex-wrap:wrap;gap:4px}
+.pf{font-family:inherit;font-weight:700;font-size:13px;min-height:34px;padding:0 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pf[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pkbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);margin:4px 0 2px}
+.pkbar i{display:block;height:100%}
+.os{margin:6px 0 4px;min-height:10px}
+.os span{font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--em) 16%,var(--bg))}
 </style>
 
 <div class="band"><div class="wrap top" id="top"><b>ゼロ歩目</b><span>知らないだけで、やってみたら意外といいかも</span></div></div>
 
 <main class="band"><div class="wrap">
-  <nav class="chips" aria-label="テーマ"><button class="chip" data-t="money">資産形成</button><button class="chip" data-t="pc">ゲーミングPC</button><button class="chip" data-t="exercise">運動</button><button class="chip" data-t="kakeibo">家計簿</button><button class="chip" data-t="bousai">防災</button><button class="chip" data-t="travel">海外旅行</button><button class="chip" data-t="organ">臓器提供</button></nav>
+  <div class="grp"><small>遊ぶ</small><nav class="chips" aria-label="遊ぶテーマ"><button class="chip" data-t="kokunai">国内旅行</button><button class="chip" data-t="park">テーマパーク</button><button class="chip" data-t="museum">水族館・博物館</button><button class="chip" data-t="onsen">温泉・銭湯</button><button class="chip" data-t="pc">ゲーミングPC</button><button class="chip" data-t="travel">海外旅行</button></nav></div>
+  <div class="grp"><small>暮らし</small><nav class="chips" aria-label="暮らしのテーマ"><button class="chip" data-t="money">資産形成</button><button class="chip" data-t="kakeibo">家計簿</button><button class="chip" data-t="exercise">運動</button><button class="chip" data-t="bousai">防災</button><button class="chip" data-t="organ">臓器提供</button></nav></div>
+
+  <section id="p-kokunai" class="peek" aria-labelledby="h-kokunai" hidden>
+    <p class="lead" id="h-kokunai">47都道府県のうち、<br><em>いくつ行ったこと</em>がある？</p>
+    <div class="stage">
+      <div class="meta"><span>行ったことがある県を押す</span><span id="kkCount">0 / 47</span></div>
+      <div id="kkMap"></div>
+      <div class="res" id="kkRes"></div>
+      <div class="row" style="margin-top:10px"><button class="btn main" id="kkGacha" style="flex:1">次の行き先ガチャを回す</button></div>
+      <div class="wheel" id="kkNext" style="margin-top:10px;min-height:90px" hidden></div>
+      <p class="note">押した内容は、どこにも送られず保存もされません。</p>
+    </div>
+    <p class="stat" style="margin:14px 0 0">国内旅行をしてみたい人は<b>62.6%</b>、実際に1年のうちに行った人は<b>47.7%</b>（<a href="https://cdn.kyodonewsprwire.jp/prwfile/release/M106914/202607142536/_prw_PA1fl_6Sq4p8GI.pdf">レジャー白書2026 速報版</a>、15〜79歳、2025年の1年間）</p>
+    <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
+    <div class="facts">
+      <div class="fact"><b>日帰りでも、立派な旅</b><p>朝に出て夜に帰る日帰り旅なら、宿の予約もいりません。</p></div><div class="fact"><b>連休をはずすと、空いていて安い</b><p>同じ宿でも、休日の前の日や連休は料金が上がることが多いです。平日や連休明けがねらい目です。</p></div><div class="fact"><b>目的を1つ決めると、行き先が決まる</b><p>温泉、食べ物、景色。何をしたいかを1つ決めると、迷わずに選べます。</p></div>
+    </div>
+    <p class="honest">人気の行き先や連休は、早めに予約しないと宿が埋まります。</p>
+    <div class="go">
+      <p>ちょっと気になったら、行く日と行き先を決めるところまでやってみませんか。やることは3つです。</p>
+      <a href="kokunai-1.html">一歩目へ →</a>
+    </div>
+  </section>
+
+  <section id="p-park" class="peek" aria-labelledby="h-park" hidden>
+    <p class="lead" id="h-park">テーマパークの1日、<br>作戦しだいで<em>いくつ乗れる</em>？</p>
+    <div class="stage">
+      <p class="q">いつ行く？</p>
+      <div class="row pk" id="pkDay"><button class="btn" data-v="wd">平日</button><button class="btn" data-v="hd" aria-pressed="true">休日</button></div>
+      <p class="q" style="margin-top:12px">何時に着く？</p>
+      <div class="row pk" id="pkIn"><button class="btn" data-v="open">開園前</button><button class="btn" data-v="noon" aria-pressed="true">お昼</button></div>
+      <p class="q" style="margin-top:12px">最初に乗るのは？</p>
+      <div class="row pk" id="pkPlan"><button class="btn" data-v="pop">いちばん人気</button><button class="btn" data-v="near" aria-pressed="true">近いところから</button></div>
+      <p class="q" style="margin-top:12px">帰るのは？</p>
+      <div class="row pk" id="pkOut"><button class="btn" data-v="18" aria-pressed="true">夕方</button><button class="btn" data-v="21">閉園まで</button></div>
+      <div class="vs" style="margin-top:14px">
+        <div class="inv"><small>乗れた数</small><b class="num" id="pkRides">0</b><span>個</span></div>
+        <div><small>並んでいた時間</small><b class="num" id="pkWait">0</b><span id="pkWaitU">時間</span></div>
+      </div>
+      <div class="pkbar" id="pkBar"></div>
+      <div class="res" id="pkRes"></div>
+      <p class="note">待ち時間は、わかりやすくするための一例です。実際の混み具合はパークや季節、日によって大きく変わります。</p>
+    </div>
+    <p class="stat" style="margin:14px 0 0">遊園地・テーマパークに行きたい人は<b>29.6%</b>、実際に行った人は<b>18.3%</b>（<a href="https://cdn.kyodonewsprwire.jp/prwfile/release/M106914/202607142536/_prw_PA1fl_6Sq4p8GI.pdf">レジャー白書2026 速報版</a>、15〜79歳、2025年の1年間）</p>
+    <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
+    <div class="facts">
+      <div class="fact"><b>平日は空いていることが多い</b><p>同じパークでも、平日と休日では待ち時間が大きく変わります。</p></div><div class="fact"><b>待ち時間はスマホで見られることが多い</b><p>公式アプリやサイトで、今の待ち時間がわかるパークがたくさんあります。</p></div><div class="fact"><b>チケットは前もって買う</b><p>日付を指定するチケットだけのところもあり、当日券がないこともあります。</p></div>
+    </div>
+    <p class="honest">チケット代は安くありません。追加料金で並ぶ時間を短くするサービスもありますが、なくても十分楽しめます。</p>
+    <div class="go">
+      <p>ちょっと気になったら、行く日を決めてチケットを買うところまでやってみませんか。やることは3つです。</p>
+      <a href="park-1.html">一歩目へ →</a>
+    </div>
+  </section>
+
+  <section id="p-museum" class="peek" aria-labelledby="h-museum" hidden>
+    <p class="lead" id="h-museum">水族館や博物館、<br>あなたは<em>どう楽しむ</em>タイプ？</p>
+    <div class="stage">
+      <div id="muQuiz">
+        <div class="meta"><span id="muNo"></span><span>楽しみ方診断</span></div>
+        <p class="q" id="muQ"></p>
+        <div class="ch3" id="muOpts"></div>
+      </div>
+      <div class="res" id="muRes" hidden></div>
+      <p class="note">遊びの診断です。どのタイプでも、楽しみ方はひとつではありません。</p>
+    </div>
+    <p class="stat" style="margin:14px 0 0">動物園・植物園・水族館・博物館に行きたい人は<b>35.8%</b>、実際に行った人は<b>24.3%</b>（<a href="https://cdn.kyodonewsprwire.jp/prwfile/release/M106914/202607142536/_prw_PA1fl_6Sq4p8GI.pdf">レジャー白書2026 速報版</a>、15〜79歳、2025年の1年間）</p>
+    <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
+    <div class="facts">
+      <div class="fact"><b>平日や閉館前は空いていることが多い</b><p>人の少ない時間なら、水槽や展示の前を独り占めできることもあります。</p></div><div class="fact"><b>学生料金がある館が多い</b><p>学生証を持っていくと、入館料が安くなることがあります。</p></div><div class="fact"><b>一人でも楽しみやすい</b><p>自分のペースで見られるので、一人で来ている人も多い場所です。</p></div>
+    </div>
+    <p class="honest">人気の企画展は混んだり、日時を指定する予約が必要だったりします。行く前に公式サイトで確かめます。</p>
+    <div class="go">
+      <p>ちょっと気になったら、近くの1館に1時間だけ行ってみませんか。やることは3つです。</p>
+      <a href="museum-1.html">一歩目へ →</a>
+    </div>
+  </section>
+
+  <section id="p-onsen" class="peek" aria-labelledby="h-onsen" hidden>
+    <p class="lead" id="h-onsen">銭湯やサウナ、<br><em>正しい順番</em>で入れる？</p>
+    <div class="stage">
+      <div class="meta"><span id="osStep">1番目にやることは？</span><span id="osMiss">まちがい 0</span></div>
+      <div class="row os" id="osDone"></div>
+      <div class="ch3" id="osOpts"></div>
+      <div class="res" id="osRes" hidden></div>
+      <p class="note">体調が悪いときや、お酒を飲んだあとは入らないでください。サウナや水風呂は、無理をしないことがいちばんです。</p>
+    </div>
+    <p class="stat" style="margin:14px 0 0">スーパー銭湯などの温浴施設に行きたい人は<b>34.0%</b>、実際に行った人は<b>23.3%</b>（<a href="https://cdn.kyodonewsprwire.jp/prwfile/release/M106914/202607142536/_prw_PA1fl_6Sq4p8GI.pdf">レジャー白書2026 速報版</a>、15〜79歳、2025年の1年間）</p>
+    <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
+    <div class="facts">
+      <div class="fact"><b>手ぶらで行けるところも多い</b><p>スーパー銭湯の多くは、タオルを借りたり買ったりでき、シャンプーなども置いてあります。</p></div><div class="fact"><b>銭湯の料金は都道府県ごとに決まっている</b><p>昔ながらの銭湯の大人の入浴料は、都道府県ごとに決められています。</p></div><div class="fact"><b>空いている時間がある</b><p>平日の昼や夜遅めは、比較的空いていることが多いです。</p></div>
+    </div>
+    <p class="honest">体調が悪いとき、お酒を飲んだあと、お腹がすきすぎているときは入らないようにします。タトゥーがあると入れない施設もあります。</p>
+    <div class="go">
+      <p>ちょっと気になったら、近くのスーパー銭湯に手ぶらで1回行ってみませんか。やることは3つです。</p>
+      <a href="onsen-1.html">一歩目へ →</a>
+    </div>
+  </section>
 
   <!-- 資産形成 -->
   <section id="p-money" class="peek" aria-labelledby="h-money" hidden>
@@ -353,7 +465,8 @@ main.band{padding-top:8px}
 
   <div class="more">
     <h2 class="sec">ほかのテーマでも遊ぶ</h2>
-    <nav class="chips" aria-label="ほかのテーマ"><button class="chip" data-t="money">資産形成</button><button class="chip" data-t="pc">ゲーミングPC</button><button class="chip" data-t="exercise">運動</button><button class="chip" data-t="kakeibo">家計簿</button><button class="chip" data-t="bousai">防災</button><button class="chip" data-t="travel">海外旅行</button><button class="chip" data-t="organ">臓器提供</button></nav>
+    <div class="grp"><small>遊ぶ</small><nav class="chips" aria-label="遊ぶテーマ（ほか）"><button class="chip" data-t="kokunai">国内旅行</button><button class="chip" data-t="park">テーマパーク</button><button class="chip" data-t="museum">水族館・博物館</button><button class="chip" data-t="onsen">温泉・銭湯</button><button class="chip" data-t="pc">ゲーミングPC</button><button class="chip" data-t="travel">海外旅行</button></nav></div>
+  <div class="grp"><small>暮らし</small><nav class="chips" aria-label="暮らしのテーマ（ほか）"><button class="chip" data-t="money">資産形成</button><button class="chip" data-t="kakeibo">家計簿</button><button class="chip" data-t="exercise">運動</button><button class="chip" data-t="bousai">防災</button><button class="chip" data-t="organ">臓器提供</button></nav></div>
   </div>
 
   <footer>
@@ -373,7 +486,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* テーマの切り替え */
-const IDS = ["money","pc","exercise","kakeibo","bousai","travel","organ"];
+const IDS = ["kokunai","park","museum","onsen","pc","travel","money","kakeibo","exercise","bousai","organ"];
 let cur = null, moneyPlay = null, moneyRan = false;
 function show(t, scroll){
   if (!IDS.includes(t)) t = "money";
@@ -780,10 +893,145 @@ $("ogPick").addEventListener("click", e => {
 });
 renderOrgan();
 
+
+/* ───── 国内旅行：47都道府県 ───── */
+{
+const REG = [
+  ["北海道・東北", "北海道 青森 岩手 宮城 秋田 山形 福島"],
+  ["関東", "茨城 栃木 群馬 埼玉 千葉 東京 神奈川"],
+  ["中部", "新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知"],
+  ["近畿", "三重 滋賀 京都 大阪 兵庫 奈良 和歌山"],
+  ["中国", "鳥取 島根 岡山 広島 山口"],
+  ["四国", "徳島 香川 愛媛 高知"],
+  ["九州・沖縄", "福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄"]
+].map(([r, l]) => [r, l.split(" ")]);
+const ALL = REG.flatMap(([r, l]) => l.map(n => ({n, r})));
+const went = new Set();
+$("kkMap").innerHTML = REG.map(([r, l]) => `<div class="reg"><small>${r}</small><div>${l.map(n => `<button class="pf" data-n="${n}" aria-pressed="false">${n}</button>`).join("")}</div></div>`).join("");
+const RANK = [[40, "🗾", "ほぼ制覇", "残りはあと少し。ここまで来たら、全部行きたくなりますね。"], [24, "🧭", "日本通", "半分以上を回っています。まだ行っていない地方に、意外な発見があるかもしれません。"], [10, "🎒", "旅好き", "いろいろ行っています。次は、ふだん行かない地方を選んでみるのもありです。"], [1, "🌱", "旅のはじまり", "これから行ける場所が、まだたくさん残っています。それだけで楽しみが多いということです。"], [0, "✨", "全部がこれから", "47都道府県、どこへ行っても初めて。いちばんワクワクできる状態です。"]];
+function kkRender(){
+  const n = went.size, pct = Math.round(n / 47 * 100);
+  $("kkCount").textContent = `${n} / 47`;
+  document.querySelectorAll(".pf").forEach(b => b.setAttribute("aria-pressed", String(went.has(b.dataset.n))));
+  const [, emo, title, body] = RANK.find(r => n >= r[0]);
+  const rate = REG.map(([r, l]) => [r, l.filter(x => went.has(x)).length, l.length]);
+  const low = rate.filter(x => x[1] < x[2]).sort((a, b) => a[1] / a[2] - b[1] / b[2])[0];
+  $("kkRes").innerHTML = `<div class="emo">${emo}</div><h3>${title}（${pct}%）</h3><p>${body}</p>${low && n ? `<p class="one">いちばん行けていない地方は「${low[0]}」。${low[2] - low[1]}県、まだ行っていません。</p>` : ""}`;
+}
+$("kkMap").addEventListener("click", e => { const b = e.target.closest(".pf"); if (!b) return; const k = b.dataset.n; went.has(k) ? went.delete(k) : went.add(k); kkRender(); });
+$("kkGacha").addEventListener("click", () => {
+  const left = ALL.filter(x => !went.has(x.n));
+  const box = $("kkNext"); box.hidden = false;
+  if (!left.length) { box.innerHTML = "全部制覇！<small>次は、好きな県にもう一度</small>"; return; }
+  let k = 0; const total = reduce ? 0 : 12; let delay = 50;
+  const tick = () => {
+    const x = left[Math.floor(Math.random() * left.length)];
+    box.innerHTML = `${esc(x.n)}<small>${esc(x.r)}</small>`;
+    if (k++ < total) { delay *= 1.15; setTimeout(tick, delay); }
+    else box.innerHTML = `次は「${esc(x.n)}」へ<small>${esc(x.r)}・まだ行ったことのない場所</small>`;
+  };
+  tick();
+});
+kkRender();
+}
+
+/* ───── 水族館・博物館：楽しみ方診断 ───── */
+{
+const MT = {
+  read: ["📖", "じっくり読む派", "説明を読んで「へえ」となるのが好きなタイプ。音声ガイドがある館だと、満足度がぐっと上がります。", "歴史や科学の博物館。閉館前の空いている時間に、気になる展示を1つだけじっくり"],
+  heal: ["🐠", "ぼんやり癒やされ派", "考えずに眺めているのが好きなタイプ。水槽の前や温室で、時間を忘れられます。", "水族館や植物園。混んでいない平日に、ベンチのある場所でゆっくり"],
+  play: ["🔬", "さわって体験派", "見るより、やってみたいタイプ。体験コーナーや実験ショーがあるところが向いています。", "科学館や体験型の展示。ショーやワークショップの時間を先に調べて"],
+  snap: ["📷", "発見して残したい派", "面白いものを見つけて、写真やメモに残したいタイプ。展示の見え方に目が行きます。", "水族館や美術系の展示。写真OKの場所かを確かめてから"]
+};
+const MQ = [
+  {q: "知らない展示の前に来たら？", a: [["説明を最後まで読む", "read"], ["とりあえず眺める", "heal"], ["さわれるものがないか探す", "play"], ["面白い角度を探す", "snap"]]},
+  {q: "いちばん好きな時間は？", a: [["「へえ」と思った瞬間", "read"], ["ぼーっとしている時間", "heal"], ["何かをやってみた瞬間", "play"], ["いい写真が撮れた瞬間", "snap"]]},
+  {q: "友だちと行くなら？", a: [["あとで感想を話したい", "read"], ["静かに一緒に眺めたい", "heal"], ["一緒に体験コーナーへ", "play"], ["写真を撮り合いたい", "snap"]]},
+  {q: "帰り道、覚えているのは？", a: [["説明に書いてあった意外な話", "read"], ["きれいだった景色や光", "heal"], ["自分でやってみたこと", "play"], ["撮った写真", "snap"]]}
+];
+let qi = 0, sc = {};
+function muRender(){ const q = MQ[qi]; $("muNo").textContent = `${qi + 1} / ${MQ.length}`; $("muQ").textContent = q.q; $("muOpts").innerHTML = shuffle(q.a).map(a => `<button class="opt" data-t="${a[1]}">${esc(a[0])}</button>`).join(""); }
+$("muOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  sc[b.dataset.t] = (sc[b.dataset.t] || 0) + 1; qi++;
+  if (qi < MQ.length) return muRender();
+  const top = Object.keys(MT).reduce((a, k) => (sc[k] || 0) > (sc[a] || 0) ? k : a, "heal");
+  const [emo, name, body, how] = MT[top];
+  $("muQuiz").hidden = true;
+  $("muRes").innerHTML = `<div class="emo">${emo}</div><h3>${name}</h3><p>${body}</p><p class="one"><b>あなたに合いそうな行き方：</b>${how}</p><div class="row" style="margin-top:12px"><button class="btn" id="muAgain">もう一度診断する</button></div>`;
+  $("muRes").hidden = false;
+  $("muAgain").addEventListener("click", () => { qi = 0; sc = {}; $("muRes").hidden = true; $("muQuiz").hidden = false; muRender(); });
+});
+muRender();
+}
+
+/* ───── テーマパーク：1日の作戦シミュレーター ───── */
+{
+const pk = {day: "hd", in: "noon", plan: "near", out: "18"};
+function sim(){
+  const W = pk.day === "wd" ? 30 : 70, start = pk.in === "open" ? 0 : 180, end = pk.out === "21" ? 720 : 540;
+  let t = start, rides = 0, wait = 0, first = true;
+  while (true) {
+    let f = 1;
+    if (pk.in === "open" && t < 60) f = pk.plan === "pop" ? 0.3 : 0.6;
+    else if (first && pk.plan === "pop") f = 1.3;
+    if (t >= 540) f = Math.min(f, 0.6);
+    const w = Math.round(W * f);
+    if (t + w + 15 > end) break;
+    t += w + 15; wait += w; rides++; first = false;
+  }
+  return {rides, wait, total: end - start};
+}
+function pkRender(){
+  for (const [id, k] of [["pkDay","day"],["pkIn","in"],["pkPlan","plan"],["pkOut","out"]]) document.querySelectorAll(`#${id} .btn`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === pk[k])));
+  const r = sim(), wp = Math.round(r.wait / r.total * 100), rp = Math.round(r.rides * 15 / r.total * 100);
+  $("pkRides").textContent = r.rides;
+  $("pkWait").textContent = (Math.round(r.wait / 6) / 10);
+  $("pkBar").innerHTML = `<i style="width:${wp}%;background:var(--gray)" title="並んだ時間"></i><i style="width:${rp}%;background:var(--em)" title="乗った時間"></i>`;
+  const R = r.rides >= 12 ? ["🎢", "テーマパークの達人"] : r.rides >= 8 ? ["🎡", "かなり上手な1日"] : r.rides >= 5 ? ["🎠", "ふつうに楽しい1日"] : ["⏳", "待ち時間に負けた1日"];
+  const tip = pk.day === "hd" ? "平日にするだけで、待ち時間はぐっと短くなりやすいです。" : pk.in !== "open" ? "開園前に着くと、最初の1時間が勝負どころになります。" : pk.out !== "21" ? "夕方以降は空いてくることが多いので、閉園までいると数が伸びます。" : pk.plan !== "pop" ? "開園直後に、いちばん人気から乗ると効率が上がります。" : "この作戦なら、ほぼ最強です。";
+  $("pkRes").innerHTML = `<div class="emo">${R[0]}</div><h3>${R[1]}</h3><p>いた時間のうち、${wp}%は並んでいた時間でした。</p><p class="one">${tip}ほかの組み合わせも試してみてください。</p>`;
+}
+for (const [id, k] of [["pkDay","day"],["pkIn","in"],["pkPlan","plan"],["pkOut","out"]]) $(id).addEventListener("click", e => { const b = e.target.closest(".btn"); if (b) { pk[k] = b.dataset.v; pkRender(); } });
+pkRender();
+}
+
+/* ───── 温泉・銭湯：順番ゲーム ───── */
+{
+const ORDER = [
+  {t: "かけ湯をする", w: "湯船に入る前に、体の汚れを軽く流して、お湯の温度に体を慣らします。"},
+  {t: "体と髪を洗う", w: "湯船やサウナに入る前に洗うのがマナーです。"},
+  {t: "サウナに入る", w: "最初は短めに。つらくなる前に出て大丈夫です。"},
+  {t: "汗をシャワーで流す", w: "水風呂に入る前に汗を流すのがマナーです。"},
+  {t: "水風呂に入る", w: "無理せず短く。苦手なら、ぬるめのシャワーでもかまいません。"},
+  {t: "いすに座って休む", w: "ここがいちばん気持ちいい時間、という人も多いです。水分もとりましょう。"}
+];
+let os = 0, miss = 0;
+function osRender(){
+  $("osStep").textContent = os < ORDER.length ? `${os + 1}番目にやることは？` : "完成！";
+  $("osMiss").textContent = `まちがい ${miss}`;
+  $("osDone").innerHTML = ORDER.slice(0, os).map((o, i) => `<span>${i + 1}. ${esc(o.t)}</span>`).join("");
+  const left = ORDER.slice(os);
+  $("osOpts").innerHTML = shuffle(left).map(o => `<button class="opt" data-t="${esc(o.t)}">${esc(o.t)}</button>`).join("");
+}
+$("osOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  if (b.dataset.t !== ORDER[os].t) { miss++; b.classList.add("is-ng"); b.disabled = true; $("osMiss").textContent = `まちがい ${miss}`; return; }
+  os++;
+  if (os < ORDER.length) return osRender();
+  osRender(); $("osOpts").innerHTML = "";
+  const R = miss === 0 ? ["♨️", "常連さんレベル", "一度もまちがえずに並べられました。もう、いつ行っても大丈夫です。"] : miss <= 3 ? ["🧖", "ほぼ完ぺき", "少し迷ったところも、一度行けばすぐ覚えられます。"] : ["🫧", "はじめての人の順番", "まちがえても大丈夫。順番さえ知っていれば、はじめてでも困りません。"];
+  $("osRes").innerHTML = `<div class="emo">${R[0]}</div><h3>${R[1]}</h3><p>${R[2]}</p><ul class="pl" style="margin:10px 0 0;padding-left:1.2em;font-size:14.5px">${ORDER.map(o => `<li><b>${esc(o.t)}</b>：${esc(o.w)}</li>`).join("")}</ul><p class="one">サウナから休むまでを、2〜3回くり返す人が多いです。湯船だけでも、もちろん楽しめます。</p><div class="row" style="margin-top:12px"><button class="btn" id="osAgain">もう一度</button></div>`;
+  $("osRes").hidden = false;
+  $("osAgain").addEventListener("click", () => { os = 0; miss = 0; $("osRes").hidden = true; osRender(); });
+});
+osRender();
+}
+
 /* はじめに表示するテーマ */
-// # で指定がなければ、開くたびに違うテーマから（臓器提供はえらばれたときだけ）
+// # で指定がなければ、開くたびに遊び系のどれかから
 const h = location.hash.slice(1);
-const FIRST = ["money","pc","exercise","kakeibo","bousai","travel"];
+const FIRST = ["kokunai","park","museum","onsen","pc","travel"];
 show(IDS.includes(h) ? h : FIRST[Math.floor(Math.random() * FIRST.length)], false);
 }
 </script>

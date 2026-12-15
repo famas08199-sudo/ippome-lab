@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一歩目：国内旅行｜ゼロ歩目</title>
+<meta name="description" content="国内旅行の一歩目。ゴールは、行く日と行き先を決めて、移動と宿を押さえること。やることは3つだけです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゼロ歩目">
+<meta property="og:title" content="一歩目：国内旅行｜ゼロ歩目">
+<meta property="og:description" content="国内旅行の一歩目。ゴールは、行く日と行き先を決めて、移動と宿を押さえること。やることは3つだけです。">
+<meta property="og:url" content="https://ippome-lab.pages.dev/zero/kokunai-1.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a86b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E0%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<link rel="stylesheet" href="z.css">
+
+
+<header class="band">
+  <div class="wrap">
+    <nav class="steps" aria-label="段階"><a class="back" href="./#kokunai">ゼロ歩目</a><span class="now">一歩目</span><span>二歩目</span></nav>
+    <h1>一歩目</h1>
+    <p>国内旅行の「最初の1回」を決めるところだけ。細かい計画は、行き先が決まってからで間に合います。</p>
+  </div>
+</header>
+
+<main class="band"><div class="wrap peek">
+  <div class="goal"><span class="flag" aria-hidden="true">🗾</span><div><b>ゴール：行く日と行き先を決めて、移動と宿を押さえる</b><p>30分くらいでできます。日帰りなら、宿はいりません。</p></div></div>
+
+  <h2 class="sec">手元に用意するもの</h2>
+  <ul class="need">
+    <li>スマホ</li>
+    <li>カレンダー（予定を見る用）</li>
+    <li>だいたいの予算</li>
+  </ul>
+  
+
+  <h2 class="sec">やることは3つ</h2>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <ol class="list" id="list">
+    <li class="task">
+      <h3><span class="no">1</span>行く日を決める</h3>
+      <p>まず日にちを決めます。行き先より先に決めるほうが、「いつか行きたい」で終わらずにすみます。</p>
+      <p class="tip">連休や休日の前の日は、宿も移動も高く、混みやすくなります。平日や連休明けにできると、ぐっと楽になります。</p>
+      <button class="chk" aria-pressed="false">決めた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">2</span>目的を1つ決めて、行き先を選ぶ</h3>
+      <p>温泉に入りたい、おいしいものを食べたい、景色を見たい。目的を1つだけ決めると、行き先が自然にしぼれます。</p>
+      <div class="opts" id="purpose"></div>
+      <p class="ans" id="purposeAns" aria-live="polite"></p>
+      <details class="you"><summary>遠くまで行く時間がない人</summary><div class="in"><p>片道1〜2時間で行ける場所でも、十分に旅になります。住んでいる県の中で、行ったことがない町を選ぶのもありです。</p></div></details>
+      <button class="chk" aria-pressed="false">決めた</button>
+    </li>
+    <li class="task">
+      <h3><span class="no">3</span>移動と宿を押さえる</h3>
+      <p>電車や高速バス、飛行機の予約と、泊まるなら宿の予約をします。鉄道会社や宿の公式サイトか、予約サイトを使います。</p>
+      <p class="tip">予約するときは、キャンセルの決まり（いつまでなら無料で取り消せるか）を見ておきます。</p>
+      <button class="chk" aria-pressed="false">押さえた</button>
+    </li>
+  </ol>
+
+  <div class="clear" id="clear" hidden>
+    <b>一歩目、おしまい。</b>
+    これで旅が決まりました。予算の立て方、移動の選び方、持ち物、ひとり旅のコツは、二歩目ガイドで説明します。
+    <br><a href="kokunai-2.html">二歩目ガイドへ →</a>
+  </div>
+
+  <h2 class="sec" style="margin-top:28px">ここで止まりやすい</h2>
+  <details><summary>一人で行くのは変？</summary><p>変ではありません。一人用のプランを用意している宿も多く、一人のほうが自由に動けます。</p></details>
+  <details><summary>どこに行けばいいか決められない</summary><p>「行ったことがない県」から選ぶのも手です。ゼロ歩目の行き先ガチャも使ってみてください。</p></details>
+  <details><summary>お金がそんなにない</summary><p>日帰りにする、平日にする、高速バスを使う。この3つだけでも、かなり安くなります。</p></details>
+
+  <footer>
+  <p>国内旅行の数字は<a href="https://cdn.kyodonewsprwire.jp/prwfile/release/M106914/202607142536/_prw_PA1fl_6Sq4p8GI.pdf">レジャー白書2026 速報版（日本生産性本部）</a>によります。</p>
+  <p>ここに書いたことは一般的な目安で、特定の会社や施設、商品をすすめるものではありません。料金や決まりは施設ごとに違うので、行く前に公式の情報で確かめてください。</p>
+  <p>このページで押したボタンは、どこにも送られず、保存もされません。閲覧数を数えるために、Cookieを使わない計測（Cloudflare Web Analytics）を使っています。</p>
+  <p>更新日：2026年12月13日　／　作成：<a href="https://note.com/regal_squid6765">唐沢（note）</a></p>
+</footer>
+</div></main>
+
+<script>
+const tasks = [...document.querySelectorAll(".task")];
+function update(){
+  const n = tasks.filter(t => t.classList.contains("done")).length;
+  document.getElementById("bar").style.width = (n / tasks.length * 100) + "%";
+  document.getElementById("clear").hidden = n < tasks.length;
+}
+tasks.forEach(t => t.querySelector(".chk").addEventListener("click", e => {
+  const on = t.classList.toggle("done");
+  e.currentTarget.setAttribute("aria-pressed", on);
+  update();
+}));
+const P = [["温泉","♨️ 温泉が多い地方から選びます。日帰りで入れる温泉施設がある町なら、宿なしでも楽しめます。"],["食べ物","🍜 「この料理を食べに行く」で決めると、行き先も店もすぐ決まります。"],["景色","🏞️ 海、山、町並み。見たいものを1つ決めて、写真で探すと選びやすいです。"],["まだ決めない","🎲 それなら、行ったことがない県から選ぶのがおすすめです。"]];
+const pb = document.getElementById("purpose");
+pb.innerHTML = P.map((x, i) => `<button class="opt" data-i="${i}">${x[0]}</button>`).join("");
+pb.addEventListener("click", e => { const b = e.target.closest(".opt"); if (!b) return; pb.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("purposeAns").textContent = P[+b.dataset.i][1]; });
+</script>
+</body>
+</html>
