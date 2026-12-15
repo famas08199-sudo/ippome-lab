@@ -109,15 +109,18 @@ main.band{padding-top:8px}
 .res .diff{font:800 clamp(34px,9vw,48px)/1.1 "Schibsted Grotesk",sans-serif;color:var(--em);margin:4px 0}
 .res .diff small{font-size:18px;margin-left:2px}
 
-.grp{display:grid;gap:4px;margin-bottom:4px}
-.grp small{font-size:12px;font-weight:700;color:var(--mut)}
-.grp .chips{padding-bottom:6px;margin:0}
+.grp{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:6px;align-items:start;margin-bottom:6px}
+.grp small{font-size:12px;font-weight:700;color:var(--mut);padding-top:9px}
+.grp .chips{padding:0;margin:0;gap:5px}
+.grp .chip{min-height:32px;font-size:13px;padding:0 10px}
 #kkMap{display:grid;gap:8px}
 .reg small{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
 .reg div{display:flex;flex-wrap:wrap;gap:4px}
 .pf{font-family:inherit;font-weight:700;font-size:13px;min-height:34px;padding:0 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
 .pf[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
-.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pkq{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;align-items:center;margin:0 0 8px}.pkq span{font-weight:700;font-size:14px}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pk .btn{min-height:42px;padding:0 4px;font-size:14px}
+.pkleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin:2px 0 4px}.pkleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .pkbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);margin:4px 0 2px}
 .pkbar i{display:block;height:100%}
 .os{margin:6px 0 4px;min-height:10px}
@@ -155,19 +158,16 @@ main.band{padding-top:8px}
   <section id="p-park" class="peek" aria-labelledby="h-park" hidden>
     <p class="lead" id="h-park">テーマパークの1日、<br>作戦しだいで<em>いくつ乗れる</em>？</p>
     <div class="stage">
-      <p class="q">いつ行く？</p>
-      <div class="row pk" id="pkDay"><button class="btn" data-v="wd">平日</button><button class="btn" data-v="hd" aria-pressed="true">休日</button></div>
-      <p class="q" style="margin-top:12px">何時に着く？</p>
-      <div class="row pk" id="pkIn"><button class="btn" data-v="open">開園前</button><button class="btn" data-v="noon" aria-pressed="true">お昼</button></div>
-      <p class="q" style="margin-top:12px">最初に乗るのは？</p>
-      <div class="row pk" id="pkPlan"><button class="btn" data-v="pop">いちばん人気</button><button class="btn" data-v="near" aria-pressed="true">近いところから</button></div>
-      <p class="q" style="margin-top:12px">帰るのは？</p>
-      <div class="row pk" id="pkOut"><button class="btn" data-v="18" aria-pressed="true">夕方</button><button class="btn" data-v="21">閉園まで</button></div>
+      <div class="pkq"><span>いつ行く？</span><div class="pk" id="pkDay"><button class="btn" data-v="wd">平日</button><button class="btn" data-v="hd">休日</button></div></div>
+      <div class="pkq"><span>何時に着く？</span><div class="pk" id="pkIn"><button class="btn" data-v="open">開園前</button><button class="btn" data-v="noon">お昼</button></div></div>
+      <div class="pkq"><span>最初に乗る</span><div class="pk" id="pkPlan"><button class="btn" data-v="pop">一番人気</button><button class="btn" data-v="near">近いもの</button></div></div>
+      <div class="pkq"><span>帰るのは？</span><div class="pk" id="pkOut"><button class="btn" data-v="18">夕方</button><button class="btn" data-v="21">閉園まで</button></div></div>
       <div class="vs" style="margin-top:14px">
         <div class="inv"><small>乗れた数</small><b class="num" id="pkRides">0</b><span>個</span></div>
         <div><small>並んでいた時間</small><b class="num" id="pkWait">0</b><span id="pkWaitU">時間</span></div>
       </div>
       <div class="pkbar" id="pkBar"></div>
+      <div class="pkleg"><span><i style="background:var(--gray)"></i>並んでいた時間</span><span><i style="background:var(--em)"></i>乗っていた時間</span><span><i style="background:var(--line)"></i>そのほか（歩く・食べる）</span></div>
       <div class="res" id="pkRes"></div>
       <p class="note">待ち時間は、わかりやすくするための一例です。実際の混み具合はパークや季節、日によって大きく変わります。</p>
     </div>
