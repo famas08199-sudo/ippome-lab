@@ -96,6 +96,18 @@ main.band{padding-top:8px}
 .chip[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .more{margin:36px 0 0}
 .more .chips{flex-wrap:wrap;overflow:visible}
+
+#mAmt,#mYrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#mYrs{grid-template-columns:repeat(3,minmax(0,1fr))}#mAmt .btn,#mYrs .btn{padding:0 4px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.vs div{background:var(--bg);border-radius:12px;padding:10px 12px;border:2px solid var(--line)}
+.vs .inv{border-color:var(--em)}
+.vs small{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
+.vs b{font-size:clamp(26px,7vw,38px);line-height:1.1}
+.vs span{font-size:14px;font-weight:700;margin-left:2px}
+.vs .inv b{color:var(--em)}
+#mChart{display:block;width:100%;height:auto;color:var(--ink)}
+.res .diff{font:800 clamp(34px,9vw,48px)/1.1 "Schibsted Grotesk",sans-serif;color:var(--em);margin:4px 0}
+.res .diff small{font-size:18px;margin-left:2px}
 </style>
 
 <div class="band"><div class="wrap top" id="top"><b>ゼロ歩目</b><span>知らないだけで、やってみたら意外といいかも</span></div></div>
@@ -105,43 +117,29 @@ main.band{padding-top:8px}
 
   <!-- 資産形成 -->
   <section id="p-money" class="peek" aria-labelledby="h-money" hidden>
-    <p class="lead" id="h-money">毎月コツコツ20年積み立てたら、<br><em>いくらになる</em>と思う？</p>
+    <p class="lead" id="h-money">同じ金額を、<em>貯金</em>と<em>積み立て</em>で。<br>20年後、どれくらい差がつく？</p>
     <div class="stage">
-      <p class="q">毎月いくら積み立てる？</p>
-      <div class="picks" id="picks">
-        <button class="pick" data-m="10000" data-n="月1万円"><b>月1万円</b><small class="num">1日あたり約330円</small></button>
-        <button class="pick" data-m="20000" data-n="月2万円"><b>月2万円</b><small class="num">1日あたり約660円</small></button>
-        <button class="pick" data-m="30000" data-n="月3万円"><b>月3万円</b><small class="num">1日あたり約1,000円</small></button>
-        <button class="pick" data-m="50000" data-n="月5万円"><b>月5万円</b><small class="num">1日あたり約1,650円</small></button>
+      <p class="q">毎月いくら？</p>
+      <div class="row" id="mAmt">
+        <button class="btn" data-m="10000">月1万円</button><button class="btn" data-m="20000">月2万円</button><button class="btn" data-m="30000" aria-pressed="true">月3万円</button><button class="btn" data-m="50000">月5万円</button>
       </div>
-      <div id="mGuessBox" hidden>
-        <p class="q" id="mQ" style="margin-top:18px"></p>
-        <div class="guess" id="mGuess"></div>
+      <p class="q" style="margin-top:12px">何年続ける？</p>
+      <div class="row" id="mYrs">
+        <button class="btn" data-y="10">10年</button><button class="btn" data-y="20" aria-pressed="true">20年</button><button class="btn" data-y="30">30年</button>
       </div>
-      <div id="mReveal" hidden>
-        <div class="result">
-          <div>
-            <div style="font-weight:700">20年後（年4%で増えた場合）</div>
-            <div class="big num" aria-live="polite"><span id="total">0</span><small>万円</small></div>
-            <div class="split">
-              <div><i style="background:var(--gray)"></i>自分で入れたお金　<b class="num" id="paid">0</b>万円</div>
-              <div><i style="background:var(--em)"></i>増えた分　<b class="num" id="gain">0</b>万円</div>
-            </div>
-          </div>
-          <div class="chart">
-            <svg viewBox="0 0 400 220" role="img" aria-label="20年間の積み立て額と増えた分のグラフ">
-              <line x1="30" y1="190" x2="390" y2="190" stroke="currentColor" stroke-opacity=".25"/>
-              <path id="aGain" fill="var(--em)"/>
-              <path id="aPaid" fill="var(--gray)"/>
-              <g class="num" font-size="12" fill="currentColor" fill-opacity=".6">
-                <text x="30" y="208">今</text><text x="210" y="208" text-anchor="middle">10年後</text><text x="390" y="208" text-anchor="end">20年後</text>
-              </g>
-            </svg>
-          </div>
-        </div>
-        <div class="res" id="mRes"></div>
+      <div class="meta" style="margin-top:16px"><span id="mYear">0年目</span><button class="btn" id="mReplay" style="min-height:34px;font-size:13px">もう一度早送り</button></div>
+      <div class="vs">
+        <div><small>銀行に貯金</small><b class="num" id="vSave">0</b><span>万円</span></div>
+        <div class="inv"><small>積み立て（年4%）</small><b class="num" id="vInv">0</b><span>万円</span></div>
       </div>
-      <p class="note">年4%で毎月積み立てた場合の計算です。実際は年によって上がったり下がったりして、元本を下回ることもあります。税金や手数料は入れていません。</p>
+      <svg id="mChart" viewBox="0 0 400 200" role="img" aria-label="貯金と積み立ての金額の変化のグラフ">
+        <line x1="10" y1="186" x2="390" y2="186" stroke="currentColor" stroke-opacity=".25"/>
+        <path id="mGap" fill="var(--em)" fill-opacity=".18"/>
+        <path id="mLineInv" fill="none" stroke="var(--em)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="mLineSave" fill="none" stroke="var(--gray)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="res" id="mRes" hidden></div>
+      <p class="note">積み立ては、毎月同じ金額を入れて年4%で増えた場合の計算です。実際は年によって上がったり下がったりして、元本を下回ることもあります。貯金は利息をほぼ0として計算しています。税金や手数料は入れていません。</p>
     </div>
     <p class="stat" style="margin:14px 0 0">NISAの口座を作った人のうち、<b>約4割</b>は2024年の1年間に1円も買っていません（<a href="https://www.nomura-am.co.jp/amrc/pdf/reports/2607.pdf">金融庁データを紹介したレポート</a>）</p>
     <h2 class="sec" style="margin-top:28px">意外と知られていないこと</h2>
@@ -376,13 +374,14 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 /* テーマの切り替え */
 const IDS = ["money","pc","exercise","kakeibo","bousai","travel","organ"];
-let cur = null;
+let cur = null, moneyPlay = null, moneyRan = false;
 function show(t, scroll){
   if (!IDS.includes(t)) t = "money";
   cur = t;
   IDS.forEach(k => $("p-" + k).hidden = k !== t);
   document.querySelectorAll(".chips [data-t]").forEach(c => c.setAttribute("aria-current", String(c.dataset.t === t)));
   if (t === "pc") hzSize();
+  if (t === "money" && moneyPlay && !moneyRan) { moneyRan = true; moneyPlay(); }
   if (scroll) $("top").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
 }
 document.addEventListener("click", e => {
@@ -392,66 +391,51 @@ document.addEventListener("click", e => {
 });
 addEventListener("hashchange", () => show(location.hash.slice(1), false));
 
-/* ───── 資産形成：予想して答え合わせ ───── */
+/* ───── 資産形成：貯金と積み立ての早送り比べ ───── */
 {
-const YEARS = 20, R = 0.04 / 12;
-const series = m => { const pts = []; let v = 0; for (let i = 0; i <= YEARS * 12; i++){ if (i) v = v * (1 + R) + m; pts.push({paid: m * i, val: v}); } return pts; };
-function area(pts, key, max, p){
-  const W = 360, H = 170, x0 = 30, y0 = 190, n = pts.length - 1;
-  const shown = pts.slice(0, Math.max(1, Math.round(n * p)) + 1);
-  let d = `M${x0},${y0}`;
-  shown.forEach((q, i) => d += `L${(x0 + W * i / n).toFixed(1)},${(y0 - H * q[key] / max).toFixed(1)}`);
-  return d + `L${(x0 + W * (shown.length - 1) / n).toFixed(1)},${y0}Z`;
-}
+const R = 0.04 / 12;
+let m = 30000, yrs = 20, raf;
 const man = y => Math.round(y / 10000);
-let pick = null, raf;
-function choose(btn){
-  pick = btn;
-  document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-  const m = +btn.dataset.m, pts = series(m), end = pts[pts.length - 1];
-  const paid = man(end.paid), val = man(end.val);
-  const cands = [{v: paid, k: "paid"}, {v: Math.round(val * 0.8), k: "low"}, {v: val, k: "ok"}, {v: Math.round(val * 1.6), k: "high"}];
-  $("mQ").textContent = `${btn.dataset.n}を20年。いくらになると思う？`;
-  $("mGuess").innerHTML = shuffle(cands).map(c => `<button class="opt" data-k="${c.k}">${c.v.toLocaleString()}万円</button>`).join("");
-  $("mGuessBox").hidden = false; $("mReveal").hidden = true;
-  $("mGuessBox").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "nearest"});
+const inv = (mm, n) => mm * (Math.pow(1 + R, n) - 1) / R;
+function path(fn, n, max, upto){
+  let d = "";
+  for (let i = 0; i <= upto; i++) d += `${i ? "L" : "M"}${(10 + 380 * i / n).toFixed(1)},${(186 - 170 * fn(i) / max).toFixed(1)}`;
+  return d;
 }
-const VERDICT = {
-  paid: ["🐢", "慎重派の予想", "入れたお金がそのまま残る、と考えたあなたは堅実です。でも20年あると、増えた分が積み重なります。"],
-  low: ["🙂", "ちょっと控えめ", "惜しい！ 実際は、予想より少し多くなります。増えた分が、さらに増えていくからです。"],
-  ok: ["🎯", "ぴったり正解", "すごい、勘がいいです。増えた分がまた増える「複利」の感覚が、もう身についています。"],
-  high: ["🚀", "夢がある予想", "実際はもう少し少なめです。それでも、入れたお金よりはしっかり多くなっています。"]
-};
-function reveal(k){
-  const m = +pick.dataset.m, pts = series(m), end = pts[pts.length - 1], max = end.val * 1.05;
-  document.querySelectorAll("#mGuess .opt").forEach(b => { b.disabled = true; b.classList.toggle("is-ok", b.dataset.k === "ok"); b.classList.toggle("is-ng", b.dataset.k === k && k !== "ok"); });
-  $("mReveal").hidden = false;
-  const [emo, title, body] = VERDICT[k], v = end.val;
-  const things = [
-    ["合計のうち、増えた分", Math.round((v - end.paid) / v * 100) + "%"],
-    ["あと10年続けて30年なら", "約" + man(m * (Math.pow(1 + R, 360) - 1) / R).toLocaleString() + "万円"],
-    ["月20万円の生活費なら", (Math.floor(v / 200000 / 12 * 10) / 10) + "年分"],
-    ["このあと増えた分だけ使うと", "毎月約" + (Math.round(v * 0.04 / 12 / 1000) / 10) + "万円"]
-  ];
-  $("mRes").innerHTML = `<div class="emo">${emo}</div><h3>${title}</h3><p>${body}</p>
-    <div class="mini">${things.map(t => `<div>${t[0]}<b class="num">${t[1]}</b></div>`).join("")}</div>
-    <p class="one">「増えた分だけ使う」は、残ったお金が年4%で増え続けた場合の計算です。ほかの金額でも試せます。上の4つから、別のものを押してみてください。</p>`;
+function play(){
+  const n = yrs * 12, max = inv(m, n) * 1.04, end = {save: m * n, inv: inv(m, n)};
+  document.querySelectorAll("#mAmt .btn").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.m === m)));
+  document.querySelectorAll("#mYrs .btn").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.y === yrs)));
+  $("mRes").hidden = true;
   cancelAnimationFrame(raf);
-  const t0 = performance.now(), dur = reduce ? 0 : 1400;
+  const t0 = performance.now(), dur = reduce ? 0 : 1800 + yrs * 40;
   const step = now => {
-    const p = dur ? Math.min(1, Math.max(0, (now - t0) / dur)) : 1, e = 1 - Math.pow(1 - p, 3);
-    $("aPaid").setAttribute("d", area(pts, "paid", max, e));
-    $("aGain").setAttribute("d", area(pts, "val", max, e));
-    const q = pts[Math.round((pts.length - 1) * e)];
-    $("total").textContent = man(q.val).toLocaleString();
-    $("paid").textContent = man(q.paid); $("gain").textContent = man(q.val - q.paid);
-    if (p < 1) raf = requestAnimationFrame(step);
+    const p = dur ? Math.min(1, (now - t0) / dur) : 1, k = Math.round(n * p);
+    $("mLineSave").setAttribute("d", path(i => m * i, n, max, k));
+    $("mLineInv").setAttribute("d", path(i => inv(m, i), n, max, k));
+    let g = path(i => inv(m, i), n, max, k);
+    for (let i = k; i >= 0; i--) g += `L${(10 + 380 * i / n).toFixed(1)},${(186 - 170 * m * i / max).toFixed(1)}`;
+    $("mGap").setAttribute("d", g + "Z");
+    $("mYear").textContent = `${Math.floor(k / 12)}年目`;
+    $("vSave").textContent = man(m * k).toLocaleString();
+    $("vInv").textContent = man(inv(m, k)).toLocaleString();
+    if (p < 1) raf = requestAnimationFrame(step); else done(end);
   };
   raf = requestAnimationFrame(step);
-  $("mReveal").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "nearest"});
 }
-$("picks").addEventListener("click", e => { const b = e.target.closest(".pick"); if (b) choose(b); });
-$("mGuess").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b && !b.disabled) reveal(b.dataset.k); });
+function done(end){
+  const diff = end.inv - end.save, pct = Math.round(diff / end.save * 100);
+  const head = pct >= 90 ? ["🚀", "入れたお金の、ほぼ2倍"] : pct >= 35 ? ["🌱", `入れたお金より、${pct}%多い`] : ["🐢", `じわじわ、${pct}%多い`];
+  $("mRes").innerHTML = `<div class="emo">${head[0]}</div><h3>${head[1]}</h3>
+    <p>同じお金を入れたのに、${yrs}年後の差は</p><div class="diff num">${man(diff).toLocaleString()}<small>万円</small></div>
+    <div class="mini"><div>月20万円の生活費なら<b class="num">${Math.floor(diff / 200000 / 12 * 10) / 10}年分</b></div><div>15万円の旅行なら<b class="num">${Math.floor(diff / 150000)}回</b></div></div>
+    <p class="one">この差は、自分で働いて増やしたお金ではありません。${yrs >= 30 ? "長く続けるほど、増えた分がまた増えて、差が大きくなります。" : "年数を30年にすると、差がもっと大きくなります。"}</p>`;
+  $("mRes").hidden = false;
+}
+$("mAmt").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { m = +b.dataset.m; play(); } });
+$("mYrs").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (b) { yrs = +b.dataset.y; play(); } });
+$("mReplay").addEventListener("click", play);
+moneyPlay = play;
 }
 
 /* ───── ゲーミングPC：なめらかさ見抜きテスト ───── */
